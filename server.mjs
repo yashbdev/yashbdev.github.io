@@ -31,6 +31,7 @@ function loadDotEnv(envPath) {
 loadDotEnv(path.join(ROOT_DIR, '.env'));
 
 const PORT = Number.parseInt(process.env.PORT || '3000', 10);
+const HOST = process.env.HOST?.trim() || undefined;
 const ALLOWED_ORIGIN = (process.env.ALLOWED_ORIGIN || '').trim();
 
 const MIME_TYPES = {
@@ -138,6 +139,10 @@ async function handleChat(req, res) {
     env: process.env,
   });
 
+  if (result.status === 204) {
+    res.writeHead(204, { 'Cache-Control': 'no-store' });
+    return res.end();
+  }
   return sendJson(res, result.status, result.payload, result.headers);
 }
 
@@ -225,7 +230,7 @@ const server = http.createServer((req, res) => {
   handleStatic(req, res, reqUrl.pathname);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   const hasKey = Boolean(apiKey && apiKey !== 'your_gemini_api_key_here');
   const model = resolveFreeTierModel(process.env.GEMINI_MODEL);
