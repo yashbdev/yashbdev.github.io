@@ -2,58 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://yashb1832-dev.github.io/</loc>
+    <loc>https://yashbdev.github.io/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/og-portfolio.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/og-portfolio.jpg</image:loc>
       <image:title>Yash Bhardwaj — UI/UX Designer &amp; Creative Design Portfolio</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/hero-designer.png</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/hero-designer.png</image:loc>
       <image:title>Yash Bhardwaj UI/UX Designer Portfolio Illustration</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://yashb1832-dev.github.io/projects/therapy/</loc>
+    <loc>https://yashbdev.github.io/projects/therapy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/therapy-showcase.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/therapy-showcase.jpg</image:loc>
       <image:title>THERAPY Health and Wellness Mobile App UI/UX Case Study</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/therapy-wireframes.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/therapy-wireframes.jpg</image:loc>
       <image:title>THERAPY Mobile App Wireframe Exploration</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://yashb1832-dev.github.io/projects/apex-agency/</loc>
+    <loc>https://yashbdev.github.io/projects/apex-agency/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/apex-agency-hero.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/apex-agency-hero.jpg</image:loc>
       <image:title>APEX Agency Performance and Leadership Mobile App UI/UX Case Study</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/apex-final-design.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/apex-final-design.jpg</image:loc>
       <image:title>APEX Agency Mobile App Final Design Showcase</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://yashb1832-dev.github.io/projects/fyle-my-style/</loc>
+    <loc>https://yashbdev.github.io/projects/fyle-my-style/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/fylemystyle-showcase.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/fylemystyle-showcase.jpg</image:loc>
       <image:title>FyleMyStyle Fashion and E-Commerce Web Platform UI/UX Case Study</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashb1832-dev.github.io/assets/fylemystyle-wireframes.jpg</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/fylemystyle-wireframes.jpg</image:loc>
       <image:title>FyleMyStyle Desktop Wireframe Exploration</image:title>
     </image:image>
   </url>
