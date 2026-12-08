@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v5';
+const CACHE_VERSION = 'yb-portfolio-v10';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -10,7 +10,7 @@ const CORE_PRECACHE = [
   './assistant.css?v=4',
   './pwa.css?v=1',
   './script.js?v=5',
-  './assistant.js?v=7',
+  './assistant.js?v=11',
   './pwa.js?v=1',
   './projects/therapy/',
   './projects/apex-agency/',
@@ -200,7 +200,10 @@ async function handleStaticAsset(request) {
   const targetCacheName = reqUrl.pathname.includes('/assets/') ? ASSET_CACHE : CORE_CACHE;
   const cache = await caches.open(targetCacheName);
 
-  const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
+  // A new chatbot script version must never resolve to an older cached version.
+  const cached = (await cache.match(request)) || (reqUrl.pathname.endsWith('/assistant.js')
+    ? undefined
+    : await cache.match(request, { ignoreSearch: true }));
 
   const networkFetch = fetch(request)
     .then((response) => {

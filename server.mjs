@@ -38,6 +38,7 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -58,9 +59,10 @@ const BLOCKED_FILES = new Set([
   'portfolio-knowledge.json',
   'package.json',
   'vercel.json',
+  'wrangler.jsonc',
 ]);
 
-const BLOCKED_DIRS = new Set(['lib', 'api', 'node_modules']);
+const BLOCKED_DIRS = new Set(['lib', 'api', 'node_modules', '.wrangler']);
 
 function sendJson(res, status, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload);
@@ -76,8 +78,8 @@ function sendJson(res, status, payload, extraHeaders = {}) {
 function applyCors(req, res) {
   const origin = req.headers.origin;
   if (!origin) return true;
-  if (!ALLOWED_ORIGIN || ALLOWED_ORIGIN === '*' || origin === ALLOWED_ORIGIN) {
-    res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN === '*' ? '*' : origin);
+  if (origin === ALLOWED_ORIGIN || origin === `http://${req.headers.host}` || origin === `https://${req.headers.host}`) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -86,20 +88,21 @@ function applyCors(req, res) {
   return false;
 }
 
-function readJsonBody(req, maxBytes = 16384) {
+function readJsonBody(req, maxBytes = 32768) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
     req.on('data', (chunk) => {
+      if (size > maxBytes) return;
       size += chunk.length;
       if (size > maxBytes) {
         reject(Object.assign(new Error('Payload too large'), { status: 413 }));
-        req.destroy();
         return;
       }
       chunks.push(chunk);
     });
     req.on('end', () => {
+      if (size > maxBytes) return;
       try {
         const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
         resolve(parsed);
@@ -236,6 +239,6 @@ server.listen(PORT, HOST, () => {
   const model = resolveFreeTierModel(process.env.GEMINI_MODEL);
   console.log(`Portfolio server running at http://localhost:${PORT}`);
   console.log(
-    `AI status: ${hasKey ? `Gemini free-tier (${model}) enabled` : 'Local fallback mode (add GEMINI_API_KEY in .env for live AI)'}`
+    `AI status: ${hasKey ? `Gemini configured (${model}); upstream access has not been checked` : 'Gemini key missing; chat will report that it is unavailable'}`
   );
 });

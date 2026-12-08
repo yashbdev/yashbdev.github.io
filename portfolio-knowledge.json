@@ -4,15 +4,24 @@
     "role": "UI/UX & Graphic Designer, Video Editor, and AI-Assisted Developer",
     "portfolioYears": "2024-2026",
     "tagline": "DESIGN / Figma / Adobe / Premiere Pro & After Effects",
-    "summary": "Multidisciplinary creative specializing in UI/UX design, graphic design, video editing, and AI-assisted development. Combines creative thinking, visual storytelling, and modern technology to craft intuitive digital experiences, impactful visuals, engaging videos, and functional web solutions with a focus on simplicity, usability, and innovation."
+    "summary": "Multidisciplinary creative specializing in UI/UX design, graphic design, video editing, and AI-assisted development. Combines creative thinking, visual storytelling, and modern technology to craft intuitive digital experiences, impactful visuals, engaging videos, and functional web solutions with a focus on simplicity, usability, and innovation.",
+    "portfolioUrl": "https://yashbdev.github.io/",
+    "professionalDesignExperience": "5+ years",
+    "employment": {
+      "company": "SachTech Solution Pvt. Ltd.",
+      "start": "June 2021",
+      "end": "Present"
+    },
+    "education": null,
+    "developmentExperience": "Emerging AI-assisted development and vibe coding skills. Building responsive web interfaces with HTML, CSS, JavaScript, React, and AI coding tools. The 5+ years refers to professional design experience."
   },
   "contact": {
     "email": "yb500789@gmail.com",
-    "phone": "(935)070-8106",
+    "phone": "+91 9350708106",
     "location": "SachTech Solution Pvt. Ltd., C-86, Phase 7, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055, India",
     "instagram": "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
     "linkedin": "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    "resumeNote": "Visitors can download the resume using the Get Resume button in the top header."
+    "resumeNote": "The public resume download currently points to a placeholder. Education and qualifications are unverified."
   },
   "skills": [
     {
@@ -25,7 +34,11 @@
     },
     {
       "name": "Video Editing",
-      "details": "Video production, motion graphics, color grading, visual effects, and creative storytelling."
+      "details": "Video production, color grading, visual effects, and creative storytelling."
+    },
+    {
+      "name": "Motion Graphics",
+      "details": "Motion graphics and visual storytelling within video editing workflows."
     },
     {
       "name": "AI-Assisted Development",
@@ -53,8 +66,13 @@
     },
     {
       "name": "Therapy",
-      "category": "Mobile UI Design",
-      "description": "Two mobile app mockups showing a stress response questionnaire and a dashboard for health metrics."
+      "category": "Health & Wellness Mobile App",
+      "description": "A dark-mode wellness app UI that brings biometric tracking, a guided Stress Response & Coping check-in, and a Body Impact Explorer together. The case study shows a health dashboard, organ-level exploration, and optional food, breathwork, and mood guidance.",
+      "role": "UI/UX Designer",
+      "tools": [
+        "Figma"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/therapy/"
     },
     {
       "name": "Video Editing Workspace",
@@ -63,13 +81,23 @@
     },
     {
       "name": "Apex Agency",
-      "category": "Mobile UI Design",
-      "description": "Mobile UI mockup featuring a gold-accented August leaderboard and a landscape splash screen."
+      "category": "Agency Performance & Leadership App",
+      "description": "A black-and-gold mobile UI for sales performance and team communication, with a performance overview, market breakdown, leaderboards, and structured team navigation.",
+      "role": "UI/UX Designer",
+      "tools": [
+        "Figma"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/apex-agency/"
     },
     {
-      "name": "Fyle My Style",
-      "category": "Web UI Design",
-      "description": "Black-and-gold fashion website mockups showing a landing page and styles for recommendations and shopping."
+      "name": "FyleMyStyle",
+      "category": "Fashion, Lifestyle & E-commerce Web Platform",
+      "description": "A fashion and social discovery UI with the Style Your World landing page, a curated Shop hub with account and wishlist controls, and a visual Shop by Categories directory.",
+      "role": "UI/UX Designer",
+      "tools": [
+        "Figma"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/fyle-my-style/"
     },
     {
       "name": "Design & Development Workspace",
@@ -100,11 +128,26 @@
     }
   ],
   "sections": {
-    "projects": { "selector": "#projects-title", "label": "View Recent Projects" },
-    "skills": { "selector": "#skills-title", "label": "Explore Skills" },
-    "tools": { "selector": "#tools-title", "label": "See Tools & Tech" },
-    "faq": { "selector": "#faq-title", "label": "Read FAQs" },
-    "contact": { "selector": "#contact-title", "label": "Go to Contact" }
+    "projects": {
+      "selector": "#projects-title",
+      "label": "View Recent Projects"
+    },
+    "skills": {
+      "selector": "#skills-title",
+      "label": "Explore Skills"
+    },
+    "tools": {
+      "selector": "#tools-title",
+      "label": "See Tools & Tech"
+    },
+    "faq": {
+      "selector": "#faq-title",
+      "label": "Read FAQs"
+    },
+    "contact": {
+      "selector": "#contact-title",
+      "label": "Go to Contact"
+    }
   },
   "ctaActions": [
     "discuss-project",

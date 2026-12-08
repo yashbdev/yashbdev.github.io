@@ -49,166 +49,6 @@
     },
   };
 
-  function isClientUnintelligible(text) {
-    const normalized = text.normalize('NFKC').trim();
-    if (!normalized) return true;
-    if (/[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3\p{N}]/u.test(normalized)) return false;
-    if (/^(?:\?{1,2}|\.{1,3}|…)$/u.test(normalized)) return false;
-    if (![...normalized].every((char) => !/\p{L}/u.test(char) || /\p{Script=Latin}/u.test(char))) return false;
-    const words = normalized.match(/\p{L}+/gu) || [];
-    if (words.length === 0) return true;
-    return words.every((word) => {
-      const lower = word.toLowerCase();
-      if (word.length < 3 || /^(?:h+m+|mhm+|ps+s*t+|ok+|hey+|hii+|yoo+)$/.test(lower)) return false;
-      return (
-        /^(.)\1{2,}$/u.test(lower) ||
-        /^(?:(?:asdf|qwer|zxcv|jkl|hjkl|uiop)){1,}$/.test(lower) ||
-        /^(?:(?:asd|sdf|qwe|zxc)){2,}$/.test(lower) ||
-        ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].some((row) => lower.length >= 5 && row.includes(lower)) ||
-        (lower.length >= 5 && /^[bcdfghjklmnpqrstvwxz]+$/.test(lower)) ||
-        (lower.length >= 8 && /^[a-z]+$/.test(lower) && /[bcdfghjklmnpqrstvwxz]{5}/.test(lower))
-      );
-    });
-  }
-
-  function getStaticFallback(rawMessage, currentHistory = []) {
-    const q = rawMessage.trim().toLowerCase();
-    const isHinglish = /\b(kya|kaise|kaisa|namaste|shukriya|dhanyawad|bhai|yaar|btao|batao|chahiye|kitna|hoga|kharcha|kaam|aap|tum|mujhe|haan|nahi|hai|karo|karna|banwana)\b/i.test(q);
-
-    if (isClientUnintelligible(rawMessage)) {
-      return {
-        reply: isHinglish
-          ? 'Oops! 😅 Yeh samajh nahi aaya. Ek baar simple shabdon mein phir se likhoge?'
-          : "Oops! 😅 I didn't quite catch that. Could you try saying it another way?",
-        suggestions: [],
-        suggestedLinks: [],
-        mode: 'clarification',
-      };
-    }
-
-    if (/^(hi+|hii+|he+y+|hello+|helo+|hola|yo+|sup|gm|good\s*(morning|afternoon|evening))\b[!.\s]*$/i.test(q)) {
-      return {
-        reply: isHinglish ? 'Hey! 👋 Batao aaj din kaisa chal raha hai?' : "Hey there! 👋 How's your day going?",
-        suggestions: [],
-        suggestedLinks: [],
-      };
-    }
-
-    if (/^(namaste|kaise\s*ho|kya\s*haal(\s*hai)?)\b[!.\s?]*$/i.test(q)) {
-      return { reply: 'Namaste! 😊 Sab badhiya—aap batao, aaj kya chal raha hai?', suggestions: [], suggestedLinks: [] };
-    }
-
-    if (/^(नमस्ते|नमस्कार|हाय)(?:$|[!.\s?])/u.test(q)) {
-      return { reply: 'नमस्ते! 😊 कैसे हैं आप? आज क्या चल रहा है?', suggestions: [], suggestedLinks: [] };
-    }
-
-    if (/^(thanks?|thank\s*you|thx|ty|cool|nice|awesome|great|ok+|okay|shukriya|dhanyawad|badhiya)\b[!.\s]*$/i.test(q)) {
-      return {
-        reply: isHinglish ? 'Anytime! 😊 Aur kuch mind mein aaye toh bata dena.' : 'Anytime! 😊 Let me know if anything else comes to mind.',
-        suggestions: [],
-        suggestedLinks: [],
-      };
-    }
-
-    if (q.includes('discuss an idea') || /\b(have an idea|got an idea|idea in mind|share my idea)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Ooh, interesting! 👀 Thoda batao—kya banane ka plan hai?'
-          : 'Ooh, interesting! 👀 Tell me more. What are you thinking of building?',
-        suggestions: ['Website Design', 'Mobile App', 'Branding / Video'],
-        suggestedLinks: [],
-      };
-    }
-
-    if (q.includes('explore a collaboration') || /\b(collaborat|partner|team up|opportunit|hiring|hire|recruiter|full-?time|freelance)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Awesome! 🤝 Kis tarah ki opportunity ya collaboration aap explore kar rahe ho?'
-          : 'Awesome! 🤝 What kind of opportunity or collaboration do you have in mind?',
-        suggestions: ['Full-time Opportunity', 'Freelance Project', 'Creative Collaboration'],
-        suggestedLinks: [],
-      };
-    }
-
-    if (q.includes('connect with yash') || /\b(contact|reach yash|send a message|connect over a call|call yash|email|phone)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Bilkul! 😊 Aap Yash ko yb500789@gmail.com par message kar sakte ho ya (935)070-8106 par call kar sakte ho.'
-          : 'Happy to help you connect! 😊 You can message Yash at yb500789@gmail.com or reach him on (935)070-8106.',
-        suggestions: [],
-        suggestedLinks: ['send-message', 'schedule-call', 'discuss-project'],
-      };
-    }
-
-    if (/\b(website|webstie|web\s*design|landing\s*page|e-?commerce|business\s*website)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Nice! ✨ Yash modern UI/UX aur responsive websites design aur build karta hai. Kis tarah ki website chahiye?'
-          : 'Nice! ✨ Yash designs and builds modern websites. What kind of website are you thinking of?',
-        suggestions: ['Landing Page', 'Business Website', 'E-commerce'],
-        suggestedLinks: [],
-      };
-    }
-
-    if (/\b(fitness|wellness|health|therapy|mobile\s*app|app\s*design)\b/i.test(q)) {
-      return {
-        reply:
-          'That sounds exciting! 💪 Yash has worked on wellness app design too. Are you starting from scratch or improving an existing app?',
-        suggestions: ['Share My Idea', 'Discuss Requirements', 'Discuss Budget'],
-        suggestedLinks: ['explore-work'],
-      };
-    }
-
-    if (/\b(cost|price|pricing|quote|rate|budget|kitna|kharcha|paisa)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Project ke requirements par depend karega 😊 Thoda apne idea ke baare mein batao, phir hum aage discuss kar sakte hain.'
-          : "It depends on your project's requirements 😊 Tell me a little about your idea, and we can go from there.",
-        suggestions: ['Share My Idea', 'Discuss Requirements', 'Discuss Budget'],
-        suggestedLinks: [],
-      };
-    }
-
-    if (/\b(scratch|existing|redesign|requirements|timeline|week|month)\b/i.test(q)) {
-      return {
-        reply: isHinglish
-          ? 'Got it! 👍 Aap chaho toh Yash ke saath directly apni requirements share kar sakte ho—woh best next step suggest kar denge.'
-          : 'Got it! 👍 Whenever you’re ready, you can share those details directly with Yash so he can map out the next steps.',
-        suggestions: [],
-        suggestedLinks: ['discuss-project', 'send-message', 'schedule-call'],
-      };
-    }
-
-    if (/\b(projects?|work|portfolio)\b/i.test(q)) {
-      return {
-        reply:
-          "Yash's recent work spans brand identity sketches, the THERAPY wellness app, Apex Agency, Fyle My Style web UI, and video editing setups. Want to explore them?",
-        suggestions: ['Discuss an Idea', 'Explore Skills'],
-        suggestedLinks: ['explore-work'],
-      };
-    }
-
-    if (/\b(skills?|tools?|figma|react|adobe)\b/i.test(q)) {
-      return {
-        reply:
-          'Yash works across UI/UX design, graphic design, video editing, and AI-assisted development—using Figma, Adobe Creative Cloud, React, and AI coding tools.',
-        suggestions: ['Explore Yash\'s Work', 'Discuss an Idea'],
-        suggestedLinks: ['skills'],
-      };
-    }
-
-    // Never repeat suggestions already selected by the user
-    const used = new Set(currentHistory.filter((t) => t.role === 'user').map((t) => t.text.trim().toLowerCase()));
-    used.add(q);
-    return {
-      reply: isHinglish
-        ? 'Interesting! 😊 Thoda aur detail batao—kya aap koi idea discuss karna chahte ho, collaboration explore kar rahe ho, ya Yash ka work dekhna chahte ho?'
-        : "Gotcha! 😊 Tell me a bit more—are you exploring an idea, a collaboration, or checking out Yash's work?",
-      suggestions: ['Discuss an Idea', 'Explore a Collaboration', "Explore Yash's Work"].filter((s) => !used.has(s.toLowerCase())),
-      suggestedLinks: [],
-    };
-  }
-
   function createRobotSvg(idPrefix) {
     return `
       <svg class="ai-robot-svg" viewBox="-14 -14 148 154" fill="none" aria-hidden="true">
@@ -426,6 +266,7 @@
     let welcomeTimer = null;
     let starterHideTimer = null;
     let history = [];
+    let failedTurn = null;
     const askedLower = new Set();
 
     const STATUS_LABELS = {
@@ -583,6 +424,7 @@
 
       messagesEl.appendChild(wrapper);
       scrollMessagesToBottom();
+      return wrapper;
     }
 
     function showTypingIndicator() {
@@ -626,6 +468,7 @@
       input.value = '';
       messagesEl.replaceChildren();
       history = [];
+      failedTurn = null;
       askedLower.clear();
       appendMessage('assistant', WELCOME_TEXT);
       renderStarterActions();
@@ -673,58 +516,60 @@
     }
 
     function connectionMessage(message) {
-      if (/\p{Script=Devanagari}/u.test(message)) return 'अभी कनेक्शन में थोड़ी दिक्कत है। क्या आप फिर से कोशिश करेंगे?';
-      if (/\b(kya|kaise|bhai|yaar|chahiye|aap|mujhe|haan|nahi|hai)\b/i.test(message)) {
-        return 'Abhi connect karne mein thodi dikkat aa rahi hai 😅 Ek baar phir try karoge?';
+      if (/\p{Script=Devanagari}/u.test(message)) return 'अभी Gemini से कनेक्ट नहीं हो पा रहा है। थोड़ी देर में फिर कोशिश करेंगे?';
+      if (/\b(kya|kaise|bhai|yaar|chahiye|aap|mujhe|haan|nahi|hai|kitna)\b/i.test(message)) {
+        return 'Abhi Gemini se connect nahi ho paa raha. Thodi der mein phir try karoge?';
       }
-      return "Looks like I'm having a little trouble connecting right now. 😅 Could you try again?";
+      return "I can't reach Gemini right now. Could you try again in a bit?";
     }
 
     class ChatReplyError extends Error {}
 
     async function requestReply(message, signal) {
-      if (window.YBPWA?.isOffline?.() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-        window.YBPWA?.showToast?.('chatbot');
-        throw new ChatReplyError('Reconnect to the internet to chat with my AI companion. 🤖');
-      }
-
-      if (window.location.protocol === 'file:') {
-        return getStaticFallback(message, history);
+      const { protocol, hostname } = window.location;
+      const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(hostname) || hostname.endsWith('.localhost');
+      const hostedEndpoint = localHost ? '' : document.querySelector('meta[name="portfolio-chat-api"]')?.content.trim();
+      const offline = window.YBPWA?.isOffline?.() || navigator.onLine === false;
+      if (offline) window.YBPWA?.showToast?.('chatbot');
+      if (offline || protocol === 'file:' || (!hostedEndpoint && hostname.endsWith('.github.io'))) {
+        throw new ChatReplyError(connectionMessage(message));
       }
 
       let response;
       try {
-        response = await fetch('/api/chat', {
+        response = await fetch(hostedEndpoint || '/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message, history }),
+          credentials: 'omit',
+          redirect: 'error',
           signal,
         });
-      } catch (networkError) {
-        if (networkError?.name === 'AbortError') {
-          throw networkError;
-        }
-        const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('chatbot') ?? Promise.resolve(false));
-        if (!stillOnline) {
-          throw new ChatReplyError('Reconnect to the internet to chat with my AI companion. 🤖');
-        }
-        throw networkError;
-      }
-
-      if (response.status === 404 || response.status === 405) {
-        return getStaticFallback(message, history);
+      } catch (error) {
+        if (!signal.aborted) await window.YBPWA?.reportNetworkFailure?.('chatbot');
+        throw new ChatReplyError(connectionMessage(message));
       }
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || typeof data?.reply !== 'string' || !data.reply.trim()) {
-        throw new ChatReplyError(typeof data?.reply === 'string' ? data.reply : connectionMessage(message));
+      if (!response.ok && typeof data?.reply === 'string' && data.reply.trim()) {
+        throw new ChatReplyError(data.reply);
       }
-      return data;
+      if (response.ok && ['gemini', 'clarification'].includes(data?.mode) &&
+        typeof data.reply === 'string' && data.reply.trim()) {
+        return data;
+      }
+      throw new ChatReplyError(connectionMessage(message));
     }
 
     async function sendMessage(rawText) {
       const message = rawText.trim();
       if (!message || isBusy) return;
+      if (message.length > 500) {
+        appendMessage('assistant', 'Could you shorten that to 500 characters?', { isError: true });
+        input.value = message;
+        syncComposer();
+        return;
+      }
 
       const request = new AbortController();
       activeRequest = request;
@@ -736,7 +581,12 @@
       askedLower.add(message.toLowerCase());
 
       syncComposer();
-      appendMessage('user', message);
+      if (failedTurn?.message === message) {
+        failedTurn.errorBubble.remove();
+      } else {
+        appendMessage('user', message);
+      }
+      failedTurn = null;
       setRobotState('thinking');
       const typingEl = showTypingIndicator();
 
@@ -756,14 +606,15 @@
         });
 
         if (result.mode !== 'clarification') {
-          history = [...history, { role: 'user', text: message }, { role: 'assistant', text: result.reply }].slice(-8);
+          history = [...history, { role: 'user', text: message }, { role: 'assistant', text: result.reply.slice(0, 500) }].slice(-12);
         }
         setRobotState('answering', 1800);
       } catch (error) {
         if (activeRequest !== request) return;
         typingEl.remove();
         const reply = error instanceof ChatReplyError ? error.message : connectionMessage(message);
-        appendMessage('assistant', reply, { isError: true });
+        const errorBubble = appendMessage('assistant', reply, { isError: true });
+        failedTurn = { message, errorBubble };
         if (!input.value) input.value = message;
         setRobotState('error', 2600);
       } finally {

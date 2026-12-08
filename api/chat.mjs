@@ -4,8 +4,8 @@ function applyCors(req, res) {
   const allowedOrigin = (process.env.ALLOWED_ORIGIN || '').trim();
   const origin = req.headers?.origin;
   if (!origin) return true;
-  if (!allowedOrigin || allowedOrigin === '*' || origin === allowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', allowedOrigin === '*' ? '*' : origin);
+  if (origin === allowedOrigin || origin === `https://${req.headers.host}`) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -31,6 +31,9 @@ export default async function handler(req, res) {
   }
 
   let body = req.body;
+  if (Number(req.headers?.['content-length']) > 32768) {
+    return res.status(413).json({ error: 'Payload too large' });
+  }
   if (typeof body === 'string') {
     try {
       body = JSON.parse(body);

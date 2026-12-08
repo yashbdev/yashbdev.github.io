@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/chat.mjs": { "includeFiles": "portfolio-knowledge.json" }
+  },
   "redirects": [
     { "source": "/projects/therapy", "destination": "/projects/therapy/", "permanent": true },
     { "source": "/projects/apex-agency", "destination": "/projects/apex-agency/", "permanent": true },

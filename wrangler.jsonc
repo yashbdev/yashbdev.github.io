@@ -1,0 +1,16 @@
+{
+  "name": "yash-portfolio-chat",
+  "main": "lib/chat-worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "secrets": { "required": ["GEMINI_API_KEY"] },
+  "durable_objects": {
+    "bindings": [{ "name": "CHAT_QUOTA", "class_name": "ChatQuota" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatQuota"] }],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://yashbdev.github.io",
+    "GEMINI_MODEL": "gemini-3.1-flash-lite"
+  }
+}

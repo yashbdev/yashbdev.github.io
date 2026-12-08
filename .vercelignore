@@ -1,4 +1,8 @@
 .env
+.env.*
+.dev.vars*
+.wrangler/
+.vercel/
 .env.example
 .gitignore
 .DS_Store
