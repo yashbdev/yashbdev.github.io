@@ -1,4 +1,119 @@
 window.PORTFOLIO_CASE_STUDIES = {
+  'logo-design': {
+    layout: 'branding',
+    indexLabel: 'FEATURED PROJECT / 01',
+    title: 'Logo & Brand Identity',
+    tagline: 'Transforming ideas into distinctive and memorable visual identities.',
+    category: 'Graphic Design & Branding',
+    role: 'Graphic & Brand Designer',
+    tools: 'Adobe Illustrator, Adobe Photoshop & Figma',
+    heroImage: '../../assets/logo-sketches-showcase.jpg',
+    heroAlt:
+      'Original pencil logo design showcase featuring STYLISTIC, TravelMedVault, Paw Logo, and TROPHY QR identity concepts',
+    overview:
+      'A collection of logo designs exploring distinctive visual identities through creative concepts, thoughtful typography, meaningful symbols, and refined compositions. Each design focuses on simplicity, recognition, and visual consistency.',
+    designApproach: [
+      {
+        icon: 'compass',
+        title: 'Brand Understanding',
+        description: 'Clarifying brand personality, domain context, and core visual direction before sketching.',
+      },
+      {
+        icon: 'sparkles',
+        title: 'Concept Exploration',
+        description: 'Generating multiple symbolic directions that communicate meaning at a single glance.',
+      },
+      {
+        icon: 'pencil',
+        title: 'Sketching & Ideation',
+        description: 'Translating raw ideas onto paper to test structure, line weight, and balance freely.',
+      },
+      {
+        icon: 'type',
+        title: 'Typography & Symbol Development',
+        description: 'Pairing distinctive letterforms with bespoke icons into cohesive mark lockups.',
+      },
+      {
+        icon: 'sliders',
+        title: 'Visual Refinement',
+        description: 'Polishing proportions, spacing, contrast, and scalability across light and dark formats.',
+      },
+      {
+        icon: 'layers',
+        title: 'Final Logo Presentation',
+        description: 'Presenting cohesive brand marks and real-world identity mockups with clarity.',
+      },
+    ],
+    sketches: {
+      heading: 'From Concept to Identity',
+      supportingText: 'Exploring visual ideas through sketches, symbols, and creative experimentation.',
+      image: '../../assets/logo-sketches-showcase.jpg',
+      alt: 'Hand-drawn logo design concept sheets showing annotations and structural explorations for STYLISTIC, TravelMedVault, Paw Logo, and TROPHY QR',
+      caption:
+        'Original concept sheets exploring proportions, line weight, typography, color bars, and symbol placement across all four identity concepts.',
+    },
+    logoCollection: [
+      {
+        id: 'stylistic',
+        title: 'STYLISTIC',
+        tag: 'Fashion & Apparel Mark',
+        description:
+          'Concept mark pairing a stylized coat hanger silhouette and color-bar accents above tracked geometric uppercase wordmark lettering.',
+        image: '../../assets/logo-sketches-showcase.jpg',
+        alt: 'STYLISTIC logo concept sketch featuring a coat hanger emblem and clean uppercase typography',
+        focusOrigin: '68% 12%',
+        focusScale: 2.05,
+      },
+      {
+        id: 'travelmedvault',
+        title: 'TravelMedVault',
+        tag: 'Healthcare & Travel Logotype',
+        description:
+          'Combined wordmark integrating a continuous stethoscope pulse line and keyhole V-emblem to unite travel, medicine, and security.',
+        image: '../../assets/logo-sketches-showcase.jpg',
+        alt: 'TravelMedVault wordmark concept sketch featuring stethoscope tubing, heartbeat pulse, and keyhole symbol',
+        focusOrigin: '42% 37%',
+        focusScale: 1.85,
+      },
+      {
+        id: 'paw-logo',
+        title: 'Paw Logo',
+        tag: 'Pet & Lifestyle Emblem',
+        description:
+          'Diamond-framed paw symbol constructed within diagonal symmetry guidelines, combining clean outer geometry with organic pad forms.',
+        image: '../../assets/logo-sketches-showcase.jpg',
+        alt: 'Diamond-framed Paw Logo pencil concept sketch constructed on geometric guidelines',
+        focusOrigin: '18% 65%',
+        focusScale: 2.2,
+      },
+      {
+        id: 'trophy-qr',
+        title: 'TROPHY QR',
+        tag: 'Crest & Scannable Badge',
+        description:
+          'Heraldic shield and antler crest framing a centered QR matrix with serif wordmark typography for trophy and outdoor gear identification.',
+        image: '../../assets/logo-sketches-showcase.jpg',
+        alt: 'TROPHY QR shield crest logo sketch featuring antlers, centered QR code, and serif typography',
+        focusOrigin: '68% 76%',
+        focusScale: 1.95,
+      },
+    ],
+    applications: {
+      heading: 'Brand Applications',
+      supportingText:
+        'Real-world corporate stationery and identity collateral showcasing logo placement across print and digital touchpoints.',
+      image: '../../assets/logo-brand-applications.jpg',
+      alt: 'Black and gold corporate identity and stationery mockup displaying folders, notebooks, business cards, letterheads, envelopes, pens, mug, and tablet',
+      caption:
+        'Stationery and collateral application suite for Ceramica Cleopatra Group featuring cohesive black-and-gold branding across print materials, packaging, and digital surfaces.',
+    },
+    cta: {
+      heading: "Let's Create Something Iconic",
+      subheading: "Have a brand idea in mind? Let's turn it into a distinctive visual identity.",
+      label: "Let's Work Together",
+      href: '../../#contact-title',
+    },
+  },
   therapy: {
     indexLabel: 'FEATURED PROJECT / 01',
     title: 'THERAPY',

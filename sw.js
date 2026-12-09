@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v13';
+const CACHE_VERSION = 'yb-portfolio-v14';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -14,12 +14,16 @@ const CORE_PRECACHE = [
   './chat-fallback.js?v=1',
   './portfolio-knowledge.json?v=1',
   './pwa.js?v=2',
+  './projects/logo-design/',
   './projects/therapy/',
   './projects/apex-agency/',
   './projects/fyle-my-style/',
   './projects/case-study.css?v=4',
+  './projects/case-study.css?v=5',
   './projects/case-study-data.js?v=3',
+  './projects/case-study-data.js?v=4',
   './projects/case-study.js?v=2',
+  './projects/case-study.js?v=3',
 ];
 
 const ASSET_PRECACHE = [
@@ -67,6 +71,8 @@ const ASSET_PRECACHE = [
   './assets/highlight-apex.png',
   './assets/highlight-fyle-my-style.webp',
   './assets/highlight-development-workspace.webp',
+  './assets/logo-sketches-showcase.jpg',
+  './assets/logo-brand-applications.jpg',
   './assets/therapy-logo.png',
   './assets/therapy-showcase.jpg',
   './assets/therapy-wireframes.jpg',

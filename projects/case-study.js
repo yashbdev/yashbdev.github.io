@@ -18,54 +18,148 @@
       .replaceAll("'", '&#39;');
   }
 
-  root.innerHTML = `
-    <header class="cs-topbar">
-      <div class="cs-container cs-topbar-inner">
-        <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-          </svg>
-          <span>Back to Portfolio</span>
-        </a>
-        <span class="cs-topbar-index">${escapeHtml(project.indexLabel)}</span>
-      </div>
-    </header>
+  const APPROACH_ICONS = {
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
+    pencil: '<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+    type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  };
 
-    <main class="cs-container cs-main">
-      <section class="cs-hero" aria-labelledby="cs-project-title">
-        <div class="cs-hero-head">
-          <div>
-            <p class="cs-eyebrow">${escapeHtml(project.category)}</p>
-            <h1 class="cs-title" id="cs-project-title">${escapeHtml(project.title)}</h1>
-            <p class="cs-tagline">${escapeHtml(project.tagline)}</p>
-          </div>
-          ${
-            project.logo
-              ? `<img class="cs-hero-logo" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.logoAlt || project.title)}">`
-              : ''
-          }
-        </div>
-
-        <figure class="cs-showcase-frame">
-          <img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroAlt)}">
-        </figure>
-
-        <div class="cs-meta-strip" aria-label="Project details">
-          <div class="cs-meta-item">
-            <p class="cs-meta-label">ROLE</p>
-            <p class="cs-meta-value">${escapeHtml(project.role)}</p>
-          </div>
-          <div class="cs-meta-item">
-            <p class="cs-meta-label">CATEGORY</p>
-            <p class="cs-meta-value">${escapeHtml(project.category)}</p>
-          </div>
-          <div class="cs-meta-item">
-            <p class="cs-meta-label">TOOLS</p>
-            <p class="cs-meta-value">${escapeHtml(project.tools)}</p>
-          </div>
+  function renderBrandingSections() {
+    const approachHtml = `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
+        <h2 id="cs-overview-title"><span class="cs-section-num">01.</span>Project Overview</h2>
+        <div class="cs-surface-box">
+          <p class="cs-lead">${escapeHtml(project.overview)}</p>
         </div>
       </section>
 
+      <section class="cs-section cs-reveal" aria-labelledby="cs-approach-title">
+        <h2 id="cs-approach-title"><span class="cs-section-num">02.</span>Design Approach</h2>
+        <div class="cs-brand-approach-grid">
+          ${project.designApproach
+            .map(
+              (item, idx) => `
+              <article class="cs-brand-step">
+                <div class="cs-brand-step-top">
+                  <span class="cs-cs-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      ${APPROACH_ICONS[item.icon] || APPROACH_ICONS.sparkles}
+                    </svg>
+                  </span>
+                  <span class="cs-feature-index">0${idx + 1}</span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.description)}</p>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-sketches-title">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-sketches-title"><span class="cs-section-num">03.</span>${escapeHtml(project.sketches.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(project.sketches.supportingText)}</p>
+        </div>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="${escapeHtml(project.sketches.image)}"
+            data-zoom-alt="${escapeHtml(project.sketches.alt)}"
+            data-zoom-title="Concept & Sketches"
+            aria-label="Zoom concept and sketches showcase"
+          >
+            <img loading="lazy" src="${escapeHtml(project.sketches.image)}" alt="${escapeHtml(project.sketches.alt)}">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          <figcaption class="cs-caption-note">${escapeHtml(project.sketches.caption)}</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-logos-title">
+        <div class="cs-section-heading">
+          <h2 id="cs-logos-title"><span class="cs-section-num">04.</span>Final Logo Collection</h2>
+          <span class="cs-exploration-note">Original Provided Concepts · Click Any Mark to Zoom</span>
+        </div>
+        <div class="cs-logo-gallery">
+          ${project.logoCollection
+            .map(
+              (item) => `
+              <article class="cs-logo-card">
+                <button
+                  class="cs-logo-thumb"
+                  type="button"
+                  data-zoom-trigger
+                  data-zoom-src="${escapeHtml(item.image)}"
+                  data-zoom-alt="${escapeHtml(item.alt)}"
+                  data-zoom-title="${escapeHtml(item.title)}"
+                  aria-label="Zoom ${escapeHtml(item.title)} logo preview"
+                >
+                  <img
+                    loading="lazy"
+                    src="${escapeHtml(item.image)}"
+                    alt="${escapeHtml(item.alt)}"
+                    style="transform-origin: ${escapeHtml(item.focusOrigin)}; transform: scale(${Number(item.focusScale) || 1});"
+                  >
+                  <span class="cs-zoom-badge" aria-hidden="true">Zoom ↗</span>
+                </button>
+                <div class="cs-logo-meta">
+                  <span class="cs-logo-tag">${escapeHtml(item.tag)}</span>
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <p>${escapeHtml(item.description)}</p>
+                </div>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+    `;
+
+    const appsHtml = project.applications?.image
+      ? `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-final-title">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-final-title"><span class="cs-section-num">05.</span>${escapeHtml(project.applications.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(project.applications.supportingText)}</p>
+        </div>
+        <figure>
+          <div class="cs-landscape-frame">
+            <div class="cs-viewer-toolbar">
+              <div class="cs-zoom-controls" aria-label="Image zoom controls">
+                <button class="cs-tool-btn" type="button" data-inline-zoom="out" aria-label="Zoom out">−</button>
+                <span class="cs-zoom-label" data-inline-zoom-label>100%</span>
+                <button class="cs-tool-btn" type="button" data-inline-zoom="in" aria-label="Zoom in">+</button>
+                <button class="cs-tool-btn" type="button" data-inline-zoom="reset">Reset</button>
+              </div>
+              <button class="cs-tool-btn" type="button" data-open-fullscreen>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                </svg>
+                <span>Fullscreen Preview</span>
+              </button>
+            </div>
+            <div class="cs-final-stage" data-final-stage>
+              <img src="${escapeHtml(project.applications.image)}" alt="${escapeHtml(project.applications.alt)}" data-final-image>
+            </div>
+          </div>
+          <figcaption class="cs-caption-note">${escapeHtml(project.applications.caption)}</figcaption>
+        </figure>
+      </section>
+    `
+      : '';
+
+    return approachHtml + appsHtml;
+  }
+
+  function renderCaseStudySections() {
+    return `
       <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
         <h2 id="cs-overview-title"><span class="cs-section-num">01.</span>Project Overview</h2>
         <div class="cs-surface-box">
@@ -177,6 +271,62 @@
           <figcaption class="cs-caption-note">${escapeHtml(project.finalDesign.caption)}</figcaption>
         </figure>
       </section>
+    `;
+  }
+
+  const defaultModalImage = project.finalDesign?.image || project.applications?.image || project.heroImage;
+  const defaultModalAlt = project.finalDesign?.alt || project.applications?.alt || project.heroAlt;
+  const defaultModalLabel = project.layout === 'branding' ? 'Brand Applications' : 'Final Design';
+
+  root.innerHTML = `
+    <header class="cs-topbar">
+      <div class="cs-container cs-topbar-inner">
+        <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
+        <span class="cs-topbar-index">${escapeHtml(project.indexLabel)}</span>
+      </div>
+    </header>
+
+    <main class="cs-container cs-main">
+      <section class="cs-hero" aria-labelledby="cs-project-title">
+        <div class="cs-hero-head">
+          <div>
+            <p class="cs-eyebrow">${escapeHtml(project.category)}</p>
+            <h1 class="cs-title" id="cs-project-title">${escapeHtml(project.title)}</h1>
+            <p class="cs-tagline">${escapeHtml(project.tagline)}</p>
+          </div>
+          ${
+            project.logo
+              ? `<img class="cs-hero-logo" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.logoAlt || project.title)}">`
+              : ''
+          }
+        </div>
+
+        <figure class="cs-showcase-frame">
+          <img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroAlt)}">
+        </figure>
+
+        <div class="cs-meta-strip" aria-label="Project details">
+          <div class="cs-meta-item">
+            <p class="cs-meta-label">ROLE</p>
+            <p class="cs-meta-value">${escapeHtml(project.role)}</p>
+          </div>
+          <div class="cs-meta-item">
+            <p class="cs-meta-label">CATEGORY</p>
+            <p class="cs-meta-value">${escapeHtml(project.category)}</p>
+          </div>
+          <div class="cs-meta-item">
+            <p class="cs-meta-label">TOOLS</p>
+            <p class="cs-meta-value">${escapeHtml(project.tools)}</p>
+          </div>
+        </div>
+      </section>
+
+      ${project.layout === 'branding' ? renderBrandingSections() : renderCaseStudySections()}
 
       <section class="cs-section cs-reveal" aria-labelledby="cs-cta-title">
         <div class="cs-cta-card">
@@ -193,7 +343,7 @@
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
         <div class="cs-lightbox-bar">
-          <span class="cs-lightbox-title">${escapeHtml(project.title)} · Final Design</span>
+          <span class="cs-lightbox-title" data-modal-title>${escapeHtml(project.title)} · ${escapeHtml(defaultModalLabel)}</span>
           <div class="cs-zoom-controls">
             <button class="cs-tool-btn" type="button" data-modal-zoom="out" aria-label="Zoom out">−</button>
             <span class="cs-zoom-label" data-modal-zoom-label>100%</span>
@@ -203,7 +353,7 @@
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img src="${escapeHtml(project.finalDesign.image)}" alt="${escapeHtml(project.finalDesign.alt)}" data-modal-image>
+          <img src="${escapeHtml(defaultModalImage)}" alt="${escapeHtml(defaultModalAlt)}" data-modal-image>
         </div>
       </div>
     </dialog>
@@ -233,29 +383,13 @@
     reveals.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  // Inline zoom controls
+  // Inline zoom controls (when final-stage section exists)
   const finalStage = root.querySelector('[data-final-stage]');
   const finalImg = root.querySelector('[data-final-image]');
   const inlineLabel = root.querySelector('[data-inline-zoom-label]');
   const inlineOutBtn = root.querySelector('[data-inline-zoom="out"]');
   const inlineInBtn = root.querySelector('[data-inline-zoom="in"]');
   let inlineScale = 100;
-
-  function applyInlineZoom(next) {
-    inlineScale = Math.min(250, Math.max(100, next));
-    finalImg.style.width = `${inlineScale}%`;
-    finalStage.classList.toggle('is-zoomed', inlineScale > 100);
-    inlineLabel.textContent = `${inlineScale}%`;
-    inlineOutBtn.disabled = inlineScale <= 100;
-    inlineInBtn.disabled = inlineScale >= 250;
-    if (inlineScale === 100) {
-      finalStage.scrollTo({ top: 0, left: 0 });
-    }
-  }
-
-  applyInlineZoom(100);
-
-  // Drag-to-pan when inline image is zoomed
   let isPanning = false;
   let panMoved = false;
   let panStartX = 0;
@@ -263,41 +397,58 @@
   let panScrollLeft = 0;
   let panScrollTop = 0;
 
-  finalStage.addEventListener('pointerdown', (event) => {
-    if (inlineScale <= 100 || event.button !== 0) return;
-    isPanning = true;
-    panMoved = false;
-    panStartX = event.clientX;
-    panStartY = event.clientY;
-    panScrollLeft = finalStage.scrollLeft;
-    panScrollTop = finalStage.scrollTop;
-  });
+  if (finalStage && finalImg) {
+    const applyInlineZoom = (next) => {
+      inlineScale = Math.min(250, Math.max(100, next));
+      finalImg.style.width = `${inlineScale}%`;
+      finalStage.classList.toggle('is-zoomed', inlineScale > 100);
+      inlineLabel.textContent = `${inlineScale}%`;
+      inlineOutBtn.disabled = inlineScale <= 100;
+      inlineInBtn.disabled = inlineScale >= 250;
+      if (inlineScale === 100) {
+        finalStage.scrollTo({ top: 0, left: 0 });
+      }
+    };
 
-  window.addEventListener('pointermove', (event) => {
-    if (!isPanning) return;
-    const dx = event.clientX - panStartX;
-    const dy = event.clientY - panStartY;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true;
-    finalStage.scrollLeft = panScrollLeft - dx;
-    finalStage.scrollTop = panScrollTop - dy;
-  });
+    applyInlineZoom(100);
 
-  window.addEventListener('pointerup', () => {
-    isPanning = false;
-  });
-
-  root.querySelectorAll('[data-inline-zoom]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const action = btn.dataset.inlineZoom;
-      if (action === 'in') applyInlineZoom(inlineScale + 25);
-      else if (action === 'out') applyInlineZoom(inlineScale - 25);
-      else applyInlineZoom(100);
+    finalStage.addEventListener('pointerdown', (event) => {
+      if (inlineScale <= 100 || event.button !== 0) return;
+      isPanning = true;
+      panMoved = false;
+      panStartX = event.clientX;
+      panStartY = event.clientY;
+      panScrollLeft = finalStage.scrollLeft;
+      panScrollTop = finalStage.scrollTop;
     });
-  });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isPanning) return;
+      const dx = event.clientX - panStartX;
+      const dy = event.clientY - panStartY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true;
+      finalStage.scrollLeft = panScrollLeft - dx;
+      finalStage.scrollTop = panScrollTop - dy;
+    });
+
+    window.addEventListener('pointerup', () => {
+      isPanning = false;
+    });
+
+    root.querySelectorAll('[data-inline-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.inlineZoom;
+        if (action === 'in') applyInlineZoom(inlineScale + 25);
+        else if (action === 'out') applyInlineZoom(inlineScale - 25);
+        else applyInlineZoom(100);
+      });
+    });
+  }
 
   // Fullscreen lightbox & zoom
   const lightbox = root.querySelector('[data-lightbox]');
   const modalImg = root.querySelector('[data-modal-image]');
+  const modalTitle = root.querySelector('[data-modal-title]');
   const modalLabel = root.querySelector('[data-modal-zoom-label]');
   const modalOutBtn = root.querySelector('[data-modal-zoom="out"]');
   const modalInBtn = root.querySelector('[data-modal-zoom="in"]');
@@ -324,18 +475,39 @@
     modalInBtn.disabled = modalScale >= 250;
   }
 
-  function openLightbox() {
-    if (typeof lightbox.showModal === 'function') {
-      lightbox.showModal();
+  function openLightbox(customSrc = null, customAlt = null, customTitle = null) {
+    if (typeof lightbox.showModal !== 'function') return;
+    if (customSrc) modalImg.src = customSrc;
+    else modalImg.src = defaultModalImage;
+    modalImg.alt = customAlt || defaultModalAlt;
+    if (modalTitle) {
+      modalTitle.textContent = `${project.title} · ${customTitle || defaultModalLabel}`;
+    }
+    lightbox.showModal();
+    if (modalImg.complete) {
       applyModalZoom(100);
+    } else {
+      applyModalZoom(100);
+      modalImg.addEventListener('load', () => applyModalZoom(100), { once: true });
     }
   }
 
-  openFsBtn.addEventListener('click', openLightbox);
-  finalStage.addEventListener('click', () => {
-    if (inlineScale === 100 && !panMoved) {
-      openLightbox();
-    }
+  if (openFsBtn) openFsBtn.addEventListener('click', () => openLightbox());
+  if (finalStage) {
+    finalStage.addEventListener('click', () => {
+      if (inlineScale === 100 && !panMoved) {
+        openLightbox();
+      }
+    });
+  }
+  root.querySelectorAll('[data-zoom-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openLightbox(
+        trigger.dataset.zoomSrc,
+        trigger.dataset.zoomAlt,
+        trigger.dataset.zoomTitle
+      );
+    });
   });
   closeFsBtn.addEventListener('click', () => lightbox.close());
 
