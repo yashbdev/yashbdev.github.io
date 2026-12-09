@@ -25,7 +25,177 @@
     type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
     sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
     layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    film: '<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
+    waveform: '<path d="M2 12h3l2-5 3 10 3-14 3 14 2-5h4"/>',
+    share: '<rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/>',
   };
+
+  function renderVideoSections() {
+    const videosHtml =
+      Array.isArray(project.videos) && project.videos.length > 0
+        ? `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-video-gallery-title">
+        <div class="cs-section-heading">
+          <h2 id="cs-video-gallery-title"><span class="cs-section-num">05.</span>Video Showcase</h2>
+          <span class="cs-exploration-note">Click Any Edit to Watch</span>
+        </div>
+        <div class="cs-video-grid">
+          ${project.videos
+            .map(
+              (video) => `
+              <article class="cs-video-card ${video.aspect === '9/16' ? 'is-portrait' : 'is-landscape'}">
+                <button
+                  class="cs-video-thumb"
+                  type="button"
+                  data-video-trigger
+                  data-video-src="${escapeHtml(video.src)}"
+                  data-video-poster="${escapeHtml(video.poster || '')}"
+                  data-video-title="${escapeHtml(video.title)}"
+                  data-video-aspect="${escapeHtml(video.aspect === '9/16' ? '9/16' : '16/9')}"
+                  aria-label="Play video: ${escapeHtml(video.title)}"
+                >
+                  ${video.poster ? `<img loading="lazy" src="${escapeHtml(video.poster)}" alt="${escapeHtml(video.alt || video.title)}">` : ''}
+                  <span class="cs-video-play" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="7 4 20 12 7 20 7 4"/>
+                    </svg>
+                  </span>
+                  ${video.duration ? `<span class="cs-video-duration">${escapeHtml(video.duration)}</span>` : ''}
+                </button>
+                <div class="cs-logo-meta">
+                  ${video.category ? `<span class="cs-logo-tag">${escapeHtml(video.category)}</span>` : ''}
+                  <h3>${escapeHtml(video.title)}</h3>
+                </div>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+    `
+        : '';
+
+    const beforeAfterHtml =
+      project.beforeAfter?.beforeSrc && project.beforeAfter?.afterSrc
+        ? `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-ba-title">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-ba-title"><span class="cs-section-num">06.</span>Before &amp; After</h2>
+          <p class="cs-section-subtitle">Drag the handle to compare raw footage with the graded final cut.</p>
+        </div>
+        <div class="cs-ba-compare" data-ba-compare style="--ba-pos: 50%;">
+          <img class="cs-ba-after" src="${escapeHtml(project.beforeAfter.afterSrc)}" alt="${escapeHtml(project.beforeAfter.afterLabel || 'Edited footage')}" loading="lazy">
+          <div class="cs-ba-before-wrap">
+            <img class="cs-ba-before" src="${escapeHtml(project.beforeAfter.beforeSrc)}" alt="${escapeHtml(project.beforeAfter.beforeLabel || 'Original raw footage')}" loading="lazy">
+          </div>
+          <div class="cs-ba-divider" aria-hidden="true"><span>↔</span></div>
+          <span class="cs-ba-badge is-left">${escapeHtml(project.beforeAfter.beforeLabel || 'Before')}</span>
+          <span class="cs-ba-badge is-right">${escapeHtml(project.beforeAfter.afterLabel || 'After')}</span>
+          <input class="cs-ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider" data-ba-range>
+        </div>
+      </section>
+    `
+        : '';
+
+    const visualPreviewsHtml = (project.visualPreviews || [])
+      .map(
+        (preview) => `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-preview-${escapeHtml(preview.num)}">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-preview-${escapeHtml(preview.num)}"><span class="cs-section-num">${escapeHtml(preview.num)}.</span>${escapeHtml(preview.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(preview.supportingText)}</p>
+        </div>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="${escapeHtml(preview.image)}"
+            data-zoom-alt="${escapeHtml(preview.alt)}"
+            data-zoom-title="${escapeHtml(preview.modalTitle || preview.heading)}"
+            aria-label="Zoom ${escapeHtml(preview.heading)}"
+          >
+            <img loading="lazy" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.alt)}">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          ${preview.caption ? `<figcaption class="cs-caption-note">${escapeHtml(preview.caption)}</figcaption>` : ''}
+        </figure>
+      </section>
+    `
+      )
+      .join('');
+
+    return `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
+        <h2 id="cs-overview-title"><span class="cs-section-num">01.</span>Project Overview</h2>
+        <div class="cs-surface-box">
+          <p class="cs-lead">${escapeHtml(project.overview)}</p>
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-expertise-title">
+        <h2 id="cs-expertise-title"><span class="cs-section-num">02.</span>Core Expertise</h2>
+        <div class="cs-expertise-grid">
+          ${project.expertise
+            .map(
+              (item) => `
+              <article class="cs-brand-step">
+                <div class="cs-brand-step-top">
+                  <span class="cs-cs-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      ${APPROACH_ICONS[item.icon] || APPROACH_ICONS.sparkles}
+                    </svg>
+                  </span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.description)}</p>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-tools-title">
+        <h2 id="cs-tools-title"><span class="cs-section-num">03.</span>Software &amp; Tools</h2>
+        <ul class="cs-tools-showcase" aria-label="Editing software and tools">
+          ${project.softwareTools
+            .map(
+              (tool) => `
+              <li class="cs-tool-pill">
+                <img src="${escapeHtml(tool.icon)}" alt="" width="36" height="36" loading="lazy">
+                <span>${escapeHtml(tool.name)}</span>
+              </li>
+            `
+            )
+            .join('')}
+        </ul>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-workflow-title">
+        <h2 id="cs-workflow-title"><span class="cs-section-num">04.</span>Editing Workflow</h2>
+        <div class="cs-video-workflow" aria-label="Post-production editing workflow">
+          ${project.workflow
+            .map(
+              (step) => `
+              <div class="cs-process-step cs-workflow-step">
+                <span>${escapeHtml(step.num)}</span>
+                <strong>${escapeHtml(step.label)}</strong>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      ${videosHtml}
+      ${beforeAfterHtml}
+      ${visualPreviewsHtml}
+    `;
+  }
 
   function renderBrandingSections() {
     const approachHtml = `
@@ -326,7 +496,13 @@
         </div>
       </section>
 
-      ${project.layout === 'branding' ? renderBrandingSections() : renderCaseStudySections()}
+      ${
+        project.layout === 'branding'
+          ? renderBrandingSections()
+          : project.layout === 'video'
+            ? renderVideoSections()
+            : renderCaseStudySections()
+      }
 
       <section class="cs-section cs-reveal" aria-labelledby="cs-cta-title">
         <div class="cs-cta-card">
@@ -339,6 +515,18 @@
         </div>
       </section>
     </main>
+
+    <dialog class="cs-lightbox cs-video-lightbox" aria-label="Video player lightbox" data-video-lightbox>
+      <div class="cs-lightbox-shell">
+        <div class="cs-lightbox-bar">
+          <span class="cs-lightbox-title" data-video-modal-title></span>
+          <button class="cs-tool-btn" type="button" data-close-video aria-label="Close video player">Close ×</button>
+        </div>
+        <div class="cs-video-stage">
+          <video controls playsinline preload="metadata" data-video-player></video>
+        </div>
+      </div>
+    </dialog>
 
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
@@ -525,6 +713,55 @@
       else applyModalZoom(100);
     });
   });
+
+  // Video gallery lightbox & Before/After comparison interactions
+  const videoLightbox = root.querySelector('[data-video-lightbox]');
+  const videoPlayer = root.querySelector('[data-video-player]');
+  const videoModalTitle = root.querySelector('[data-video-modal-title]');
+  const closeVideoBtn = root.querySelector('[data-close-video]');
+
+  function closeVideoPlayer() {
+    if (videoPlayer) {
+      videoPlayer.pause();
+      videoPlayer.removeAttribute('src');
+      videoPlayer.removeAttribute('poster');
+      videoPlayer.load();
+    }
+  }
+
+  if (videoLightbox && videoPlayer) {
+    root.querySelectorAll('[data-video-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.dataset.videoSrc;
+        if (!src || typeof videoLightbox.showModal !== 'function') return;
+        videoPlayer.src = src;
+        if (trigger.dataset.videoPoster) videoPlayer.poster = trigger.dataset.videoPoster;
+        videoPlayer.dataset.aspect = trigger.dataset.videoAspect || '16/9';
+        if (videoModalTitle) videoModalTitle.textContent = trigger.dataset.videoTitle || project.title;
+        videoLightbox.showModal();
+        videoPlayer.muted = true;
+        videoPlayer.play().catch(() => {});
+      });
+    });
+
+    if (closeVideoBtn) {
+      closeVideoBtn.addEventListener('click', () => videoLightbox.close());
+    }
+    videoLightbox.addEventListener('click', (event) => {
+      if (event.target === videoLightbox || event.target.classList.contains('cs-video-stage')) {
+        videoLightbox.close();
+      }
+    });
+    videoLightbox.addEventListener('close', closeVideoPlayer);
+  }
+
+  const baWrap = root.querySelector('[data-ba-compare]');
+  const baRange = root.querySelector('[data-ba-range]');
+  if (baWrap && baRange) {
+    baRange.addEventListener('input', () => {
+      baWrap.style.setProperty('--ba-pos', `${baRange.value}%`);
+    });
+  }
 
   // Back to Portfolio navigation + scroll restoration
   const backBtn = root.querySelector('[data-back-to-portfolio]');

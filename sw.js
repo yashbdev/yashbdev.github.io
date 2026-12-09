@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v14';
+const CACHE_VERSION = 'yb-portfolio-v15';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -15,15 +15,19 @@ const CORE_PRECACHE = [
   './portfolio-knowledge.json?v=1',
   './pwa.js?v=2',
   './projects/logo-design/',
+  './projects/video-editing/',
   './projects/therapy/',
   './projects/apex-agency/',
   './projects/fyle-my-style/',
   './projects/case-study.css?v=4',
   './projects/case-study.css?v=5',
+  './projects/case-study.css?v=6',
   './projects/case-study-data.js?v=3',
   './projects/case-study-data.js?v=4',
+  './projects/case-study-data.js?v=5',
   './projects/case-study.js?v=2',
   './projects/case-study.js?v=3',
+  './projects/case-study.js?v=4',
 ];
 
 const ASSET_PRECACHE = [
@@ -73,6 +77,9 @@ const ASSET_PRECACHE = [
   './assets/highlight-development-workspace.webp',
   './assets/logo-sketches-showcase.jpg',
   './assets/logo-brand-applications.jpg',
+  './assets/video-editing-hero.jpg',
+  './assets/video-showcase-preview.jpg',
+  './assets/video-before-after.jpg',
   './assets/therapy-logo.png',
   './assets/therapy-showcase.jpg',
   './assets/therapy-wireframes.jpg',
@@ -156,14 +163,15 @@ self.addEventListener('message', (event) => {
 function isCacheableSameOrigin(requestUrl) {
   if (requestUrl.origin !== self.location.origin) return false;
   const pathname = requestUrl.pathname;
-  // Never cache API endpoints, env files, or server internals.
+  // Never cache API endpoints, env files, server internals, crawler metadata, or large video files.
   if (
     pathname.includes('/api/') ||
     pathname.endsWith('/.env') ||
     pathname.endsWith('/server.mjs') ||
     pathname.includes('/lib/') ||
     pathname.endsWith('/robots.txt') ||
-    pathname.endsWith('/sitemap.xml')
+    pathname.endsWith('/sitemap.xml') ||
+    /\.(mp4|webm|mov|m4v)$/i.test(pathname)
   ) {
     return false;
   }

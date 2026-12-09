@@ -30,6 +30,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://yashbdev.github.io/projects/video-editing/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/video-editing-hero.jpg</image:loc>
+      <image:title>Video Editing Workspace Hero Showcase — Premiere Pro &amp; Color Scopes</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/video-showcase-preview.jpg</image:loc>
+      <image:title>Video Showcase Preview — Narrative, Horror, Motivational &amp; Cinematic Travel Edits</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/video-before-after.jpg</image:loc>
+      <image:title>Before &amp; After Color Grading &amp; Post-Production Transformation</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://yashbdev.github.io/projects/therapy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

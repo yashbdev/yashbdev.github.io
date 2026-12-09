@@ -1,4 +1,108 @@
 window.PORTFOLIO_CASE_STUDIES = {
+  'video-editing': {
+    layout: 'video',
+    indexLabel: 'FEATURED PROJECT / 02',
+    title: 'Video Editing & Motion Graphics',
+    tagline: 'Turning raw footage into compelling visual stories.',
+    category: 'Video Production & Creative Editing',
+    role: 'Video Editor & Motion Designer',
+    tools: 'Premiere Pro, After Effects, Photoshop, Illustrator',
+    heroImage: '../../assets/video-editing-hero.jpg',
+    heroAlt:
+      'Video Editing Workspace showing multi-track editing timeline, Lumetri color scopes, dual displays, camera, and audio controls',
+    overview:
+      'With 5+ years of multidisciplinary creative experience, I bring ideas to life through engaging video editing, motion graphics, cinematic visuals, and thoughtful storytelling. My approach combines creativity, precise editing, and visual composition to create impactful digital content.',
+    expertise: [
+      {
+        icon: 'scissors',
+        title: 'Professional Video Editing',
+        description: 'Structured narrative pacing, multi-cam assembly, and clean rhythm from rough cut to master export.',
+      },
+      {
+        icon: 'sparkles',
+        title: 'Motion Graphics & Animation',
+        description: 'Kinetic typography, lower thirds, logo stings, and layered compositor animations.',
+      },
+      {
+        icon: 'sliders',
+        title: 'Color Correction & Grading',
+        description: 'Shot matching, exposure balancing, tonal shaping, and cohesive cinematic color moods.',
+      },
+      {
+        icon: 'zap',
+        title: 'Cinematic Transitions',
+        description: 'Seamless scene flow driven by speed ramps, matched framing, and optical timing.',
+      },
+      {
+        icon: 'smartphone',
+        title: 'Short-Form Content',
+        description: 'Retention-focused 9:16 vertical storytelling tailored for Reels, Shorts, and fast-paced hooks.',
+      },
+      {
+        icon: 'film',
+        title: 'Visual Storytelling',
+        description: 'Shaping emotional arc, shot selection, and tempo to keep viewers invested frame to frame.',
+      },
+      {
+        icon: 'waveform',
+        title: 'Audio Synchronization',
+        description: 'Beat-synced cuts, vocal clarity cleanup, layered ambience, and sound design hits.',
+      },
+      {
+        icon: 'share',
+        title: 'Social Media Video Editing',
+        description: 'Platform-ready formatting, safe margins, subtitles, and crisp compression for every channel.',
+      },
+    ],
+    softwareTools: [
+      { name: 'Adobe Premiere Pro', icon: '../../assets/tool-premiere-pro.svg' },
+      { name: 'Adobe After Effects', icon: '../../assets/tool-after-effects.svg' },
+      { name: 'Adobe Photoshop', icon: '../../assets/tool-photoshop.svg' },
+      { name: 'Adobe Illustrator', icon: '../../assets/tool-illustrator.svg' },
+    ],
+    workflow: [
+      { num: '01', label: 'Raw Footage' },
+      { num: '02', label: 'Footage Organization' },
+      { num: '03', label: 'Editing & Composition' },
+      { num: '04', label: 'Color Correction' },
+      { num: '05', label: 'Motion Graphics & Audio' },
+      { num: '06', label: 'Final Export' },
+    ],
+    // Populate with real .mp4/.webm entries (`src`, `poster`, `title`, `category`, `aspect`: '16/9' | '9/16', `duration`) when video files are added.
+    videos: [],
+    // Populate with `{ beforeSrc, afterSrc, beforeLabel, afterLabel }` when separate raw and graded media files are supplied.
+    beforeAfter: null,
+    visualPreviews: [
+      {
+        num: '05',
+        heading: 'Video Showcase Preview',
+        supportingText:
+          'Curated overview highlighting editing styles across Spiritual Story, Horror Story, Emotional Short, Motivational, and Cinematic Travel edits.',
+        image: '../../assets/video-showcase-preview.jpg',
+        alt: 'Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails',
+        modalTitle: 'Video Showcase Preview',
+        caption:
+          'Visual project showcase preview; playable video streams will appear once final exported video files are uploaded.',
+      },
+      {
+        num: '06',
+        heading: 'Color Grading & Post-Production Transformation',
+        supportingText:
+          'Comparing ungraded flat footage against the finished cinematic color grade, contrast shaping, and atmospheric tone.',
+        image: '../../assets/video-before-after.jpg',
+        alt: 'Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish',
+        modalTitle: 'Before & After Color Grade Preview',
+        caption:
+          'Post-production transformation showcase illustrating Color Grading, Exposure & Contrast, Cinematic Look, Detail Enhancement, Audio Sync, and Smooth Transitions.',
+      },
+    ],
+    cta: {
+      heading: "Let's Bring Your Story to Life",
+      subheading: "Have a video project in mind? Let's create something visually impactful.",
+      label: "Let's Work Together",
+      href: '../../#contact-title',
+    },
+  },
   'logo-design': {
     layout: 'branding',
     indexLabel: 'FEATURED PROJECT / 01',
