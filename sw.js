@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v22';
+const CACHE_VERSION = 'yb-portfolio-v23';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
