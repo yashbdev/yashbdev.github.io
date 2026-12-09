@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v18';
+const CACHE_VERSION = 'yb-portfolio-v19';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -48,7 +48,7 @@ const ASSET_PRECACHE = [
   './assets/pwa-icon-192.png',
   './assets/pwa-icon-512.png',
   './assets/pwa-icon-maskable-512.png',
-  './assets/placeholder-cv.pdf',
+  './assets/Yash_Bhardwaj_Resume.pdf',
   './assets/orbitron.woff2',
   './assets/lato-bold.woff2',
   './assets/lato-medium.ttf',
@@ -267,7 +267,7 @@ self.addEventListener('fetch', (event) => {
   // Allow explicit connectivity probe requests to bypass SW cache.
   if (url.searchParams.has('_netcheck')) return;
 
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && !url.pathname.includes('/assets/')) {
     event.respondWith(handleNavigation(request));
     return;
   }
