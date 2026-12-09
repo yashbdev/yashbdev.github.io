@@ -345,7 +345,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       {
         id: 'primepet-looks',
         title: 'PrimePet Looks',
-        tag: 'PREMIUM PET BRAND IDENTITY',
+        tag: 'DOG CARE BRANDING',
         description:
           'A sophisticated gold emblem combining a stylized paw symbol, geometric diamond frame, and elegant typography to create a premium pet brand identity.',
         image: '../../assets/logo-primepet-looks.webp',

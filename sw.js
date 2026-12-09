@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v17';
+const CACHE_VERSION = 'yb-portfolio-v18';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -30,6 +30,7 @@ const CORE_PRECACHE = [
   './projects/case-study-data.js?v=5',
   './projects/case-study-data.js?v=6',
   './projects/case-study-data.js?v=7',
+  './projects/case-study-data.js?v=8',
   './projects/case-study.js?v=2',
   './projects/case-study.js?v=3',
   './projects/case-study.js?v=4',
