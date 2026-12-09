@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v16';
+const CACHE_VERSION = 'yb-portfolio-v17';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -24,14 +24,17 @@ const CORE_PRECACHE = [
   './projects/case-study.css?v=5',
   './projects/case-study.css?v=6',
   './projects/case-study.css?v=7',
+  './projects/case-study.css?v=8',
   './projects/case-study-data.js?v=3',
   './projects/case-study-data.js?v=4',
   './projects/case-study-data.js?v=5',
   './projects/case-study-data.js?v=6',
+  './projects/case-study-data.js?v=7',
   './projects/case-study.js?v=2',
   './projects/case-study.js?v=3',
   './projects/case-study.js?v=4',
   './projects/case-study.js?v=5',
+  './projects/case-study.js?v=6',
 ];
 
 const ASSET_PRECACHE = [
@@ -80,6 +83,10 @@ const ASSET_PRECACHE = [
   './assets/highlight-fyle-my-style.webp',
   './assets/highlight-development-workspace.webp',
   './assets/logo-sketches-showcase.jpg',
+  './assets/logo-stylistic.webp',
+  './assets/logo-travelmedvault.webp',
+  './assets/logo-primepet-looks.webp',
+  './assets/logo-trophy-qr.webp',
   './assets/logo-brand-applications.jpg',
   './assets/video-editing-hero.jpg',
   './assets/video-showcase-preview.jpg',

@@ -22,7 +22,23 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://yashbdev.github.io/assets/logo-sketches-showcase.jpg</image:loc>
-      <image:title>Logo &amp; Brand Identity Concept Sketches — STYLISTIC, TravelMedVault, Paw Logo, TROPHY QR</image:title>
+      <image:title>Logo &amp; Brand Identity Concept Sketches — STYLISTIC, TravelMedVault, PrimePet Looks, TROPHY QR</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/logo-stylistic.webp</image:loc>
+      <image:title>STYLISTIC — Fashion &amp; Apparel Logo Design</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/logo-travelmedvault.webp</image:loc>
+      <image:title>TravelMedVault — Healthcare &amp; Travel Logotype</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/logo-primepet-looks.webp</image:loc>
+      <image:title>PrimePet Looks — Premium Pet Brand Identity</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/logo-trophy-qr.webp</image:loc>
+      <image:title>TROPHY QR — Shield Crest &amp; Scannable Emblem</image:title>
     </image:image>
     <image:image>
       <image:loc>https://yashbdev.github.io/assets/logo-brand-applications.jpg</image:loc>

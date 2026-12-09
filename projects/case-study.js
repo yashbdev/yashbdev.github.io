@@ -443,7 +443,7 @@
       <section class="cs-section cs-reveal" aria-labelledby="cs-logos-title">
         <div class="cs-section-heading">
           <h2 id="cs-logos-title"><span class="cs-section-num">04.</span>Final Logo Collection</h2>
-          <span class="cs-exploration-note">Original Provided Concepts · Click Any Mark to Zoom</span>
+          <span class="cs-exploration-note">Final Identity Showcases · Click Any Logo to Zoom</span>
         </div>
         <div class="cs-logo-gallery">
           ${project.logoCollection
@@ -463,7 +463,11 @@
                     loading="lazy"
                     src="${escapeHtml(item.image)}"
                     alt="${escapeHtml(item.alt)}"
-                    style="transform-origin: ${escapeHtml(item.focusOrigin)}; transform: scale(${Number(item.focusScale) || 1});"
+                    ${
+                      item.focusOrigin
+                        ? `style="transform-origin: ${escapeHtml(item.focusOrigin)}; transform: scale(${Number(item.focusScale) || 1});"`
+                        : ''
+                    }
                   >
                   <span class="cs-zoom-badge" aria-hidden="true">Zoom ↗</span>
                 </button>

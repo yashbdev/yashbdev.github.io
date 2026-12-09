@@ -897,11 +897,12 @@ html:has(.cs-lightbox[open]) {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: filter 260ms var(--cs-ease);
+  object-fit: contain;
+  transition: transform 280ms var(--cs-ease), filter 260ms var(--cs-ease);
 }
 
 .cs-logo-card:hover .cs-logo-thumb img {
+  transform: scale(1.02);
   filter: brightness(1.05);
 }
 

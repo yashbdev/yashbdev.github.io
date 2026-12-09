@@ -280,7 +280,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     tools: 'Adobe Illustrator, Adobe Photoshop & Figma',
     heroImage: '../../assets/logo-sketches-showcase.jpg',
     heroAlt:
-      'Original pencil logo design showcase featuring STYLISTIC, TravelMedVault, Paw Logo, and TROPHY QR identity concepts',
+      'Original pencil logo design showcase featuring STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR identity concepts',
     overview:
       'A collection of logo designs exploring distinctive visual identities through creative concepts, thoughtful typography, meaningful symbols, and refined compositions. Each design focuses on simplicity, recognition, and visual consistency.',
     designApproach: [
@@ -319,7 +319,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       heading: 'From Concept to Identity',
       supportingText: 'Exploring visual ideas through sketches, symbols, and creative experimentation.',
       image: '../../assets/logo-sketches-showcase.jpg',
-      alt: 'Hand-drawn logo design concept sheets showing annotations and structural explorations for STYLISTIC, TravelMedVault, Paw Logo, and TROPHY QR',
+      alt: 'Hand-drawn logo design concept sheets showing annotations and structural explorations for STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR',
       caption:
         'Original concept sheets exploring proportions, line weight, typography, color bars, and symbol placement across all four identity concepts.',
     },
@@ -330,10 +330,8 @@ window.PORTFOLIO_CASE_STUDIES = {
         tag: 'Fashion & Apparel Mark',
         description:
           'Concept mark pairing a stylized coat hanger silhouette and color-bar accents above tracked geometric uppercase wordmark lettering.',
-        image: '../../assets/logo-sketches-showcase.jpg',
-        alt: 'STYLISTIC logo concept sketch featuring a coat hanger emblem and clean uppercase typography',
-        focusOrigin: '68% 12%',
-        focusScale: 2.05,
+        image: '../../assets/logo-stylistic.webp',
+        alt: 'STYLISTIC dimensional 3D showcase featuring a stylized hanger mark, tri-color swatches, and uppercase wordmark',
       },
       {
         id: 'travelmedvault',
@@ -341,21 +339,17 @@ window.PORTFOLIO_CASE_STUDIES = {
         tag: 'Healthcare & Travel Logotype',
         description:
           'Combined wordmark integrating a continuous stethoscope pulse line and keyhole V-emblem to unite travel, medicine, and security.',
-        image: '../../assets/logo-sketches-showcase.jpg',
-        alt: 'TravelMedVault wordmark concept sketch featuring stethoscope tubing, heartbeat pulse, and keyhole symbol',
-        focusOrigin: '42% 37%',
-        focusScale: 1.85,
+        image: '../../assets/logo-travelmedvault.webp',
+        alt: 'TravelMedVault 3D logo showcase combining a stethoscope heartbeat pulse line and golden keyhole V-emblem',
       },
       {
-        id: 'paw-logo',
-        title: 'Paw Logo',
-        tag: 'Pet & Lifestyle Emblem',
+        id: 'primepet-looks',
+        title: 'PrimePet Looks',
+        tag: 'PREMIUM PET BRAND IDENTITY',
         description:
-          'Diamond-framed paw symbol constructed within diagonal symmetry guidelines, combining clean outer geometry with organic pad forms.',
-        image: '../../assets/logo-sketches-showcase.jpg',
-        alt: 'Diamond-framed Paw Logo pencil concept sketch constructed on geometric guidelines',
-        focusOrigin: '18% 65%',
-        focusScale: 2.2,
+          'A sophisticated gold emblem combining a stylized paw symbol, geometric diamond frame, and elegant typography to create a premium pet brand identity.',
+        image: '../../assets/logo-primepet-looks.webp',
+        alt: 'PrimePet Looks golden paw emblem showcase featuring a geometric diamond frame, serif-script typography, and luxury pet branding presentation',
       },
       {
         id: 'trophy-qr',
@@ -363,10 +357,8 @@ window.PORTFOLIO_CASE_STUDIES = {
         tag: 'Crest & Scannable Badge',
         description:
           'Heraldic shield and antler crest framing a centered QR matrix with serif wordmark typography for trophy and outdoor gear identification.',
-        image: '../../assets/logo-sketches-showcase.jpg',
-        alt: 'TROPHY QR shield crest logo sketch featuring antlers, centered QR code, and serif typography',
-        focusOrigin: '68% 76%',
-        focusScale: 1.95,
+        image: '../../assets/logo-trophy-qr.webp',
+        alt: 'TROPHY QR metallic gold antler shield crest showcase with centered QR badge and Premium QR Identity typography',
       },
     ],
     applications: {
