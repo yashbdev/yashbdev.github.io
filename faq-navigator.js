@@ -18,9 +18,21 @@
 
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const DURATION = 440;
+  const HOVER_DELAY_MS = 150;
   let activeIndex = 0;
+  let hoverTimer = null;
 
+  const fineHoverQuery = window.matchMedia?.('(hover: hover) and (pointer: fine)');
   const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  function canHoverSwitch() {
+    return fineHoverQuery ? fineHoverQuery.matches : true;
+  }
+  function clearHoverTimer() {
+    if (hoverTimer) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+  }
   function prefersReducedMotion() {
     return Boolean(reducedMotionQuery?.matches);
   }
@@ -112,6 +124,7 @@
     );
 
     outAnim.onfinish = () => {
+      if (activeIndex !== nextIndex) return;
       counterEl.textContent = nextLabel;
       counterEl.animate(
         [
@@ -136,6 +149,7 @@
   }
 
   function switchQuestion(nextIndex, { focusButton = false } = {}) {
+    clearHoverTimer();
     if (nextIndex < 0 || nextIndex >= total || nextIndex === activeIndex) return;
 
     const prevIndex = activeIndex;
@@ -216,7 +230,20 @@
 
   qButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => switchQuestion(idx));
+    btn.addEventListener('pointerenter', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      if (!canHoverSwitch()) return;
+      clearHoverTimer();
+      if (idx === activeIndex) return;
+      hoverTimer = setTimeout(() => {
+        hoverTimer = null;
+        switchQuestion(idx);
+      }, HOVER_DELAY_MS);
+    });
+    btn.addEventListener('pointerleave', clearHoverTimer);
   });
+
+  listEl?.addEventListener('pointerleave', clearHoverTimer);
 
   diamondButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => switchQuestion(idx));
