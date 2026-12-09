@@ -267,6 +267,9 @@
     let starterHideTimer = null;
     let history = [];
     let failedTurn = null;
+    let lastAnswer = null;
+    let retryUntil = 0;
+    let fallbackKnowledge;
     const askedLower = new Set();
 
     const STATUS_LABELS = {
@@ -469,6 +472,7 @@
       messagesEl.replaceChildren();
       history = [];
       failedTurn = null;
+      lastAnswer = null;
       askedLower.clear();
       appendMessage('assistant', WELCOME_TEXT);
       renderStarterActions();
@@ -525,14 +529,41 @@
 
     class ChatReplyError extends Error {}
 
+    function retryTimeLeft() {
+      try {
+        retryUntil = Math.max(retryUntil, Number(sessionStorage.getItem('yb-chat-retry-until')) || 0);
+      } catch {
+        // Keep the cooldown in memory when storage is restricted.
+      }
+      return Math.max(0, Math.ceil((retryUntil - Date.now()) / 1000));
+    }
+
+    async function offlineReply(message, seconds = 0) {
+      let notice = connectionMessage(message);
+      try {
+        const { portfolioFallback, rateLimitMessage } = await import('./chat-fallback.js?v=1');
+        if (seconds) notice = rateLimitMessage(message, seconds);
+        fallbackKnowledge ??= fetch('./portfolio-knowledge.json?v=1').then(response => {
+          if (!response.ok) throw new Error('Portfolio facts unavailable');
+          return response.json();
+        });
+        const result = portfolioFallback(message, await fallbackKnowledge, notice);
+        if (result) return result;
+      } catch {
+        fallbackKnowledge = undefined;
+      }
+      throw new ChatReplyError(notice);
+    }
+
     async function requestReply(message, signal) {
       const { protocol, hostname } = window.location;
       const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(hostname) || hostname.endsWith('.localhost');
       const hostedEndpoint = localHost ? '' : document.querySelector('meta[name="portfolio-chat-api"]')?.content.trim();
       const offline = window.YBPWA?.isOffline?.() || navigator.onLine === false;
       if (offline) window.YBPWA?.showToast?.('chatbot');
-      if (offline || protocol === 'file:' || (!hostedEndpoint && hostname.endsWith('.github.io'))) {
-        throw new ChatReplyError(connectionMessage(message));
+      const cooldown = retryTimeLeft();
+      if (cooldown || offline || protocol === 'file:' || (!hostedEndpoint && hostname.endsWith('.github.io'))) {
+        return offlineReply(message, cooldown);
       }
 
       let response;
@@ -547,10 +578,26 @@
         });
       } catch (error) {
         if (!signal.aborted) await window.YBPWA?.reportNetworkFailure?.('chatbot');
-        throw new ChatReplyError(connectionMessage(message));
+        return offlineReply(message);
       }
 
       const data = await response.json().catch(() => null);
+      if (response.status === 429) {
+        const fallback = await import('./chat-fallback.js?v=1').catch(() => null);
+        const header = response.headers.get('Retry-After');
+        const seconds = fallback?.retryAfterSeconds(header) || Math.max(0, Number(header)) || 60;
+        retryUntil = Math.max(retryUntil, Date.now() + seconds * 1000);
+        try {
+          sessionStorage.setItem('yb-chat-retry-until', String(retryUntil));
+        } catch {
+          // Keep the cooldown in memory when storage is restricted.
+        }
+        if (!data?.reply) return offlineReply(message, seconds);
+      }
+      if ((response.status === 429 || response.status >= 500) && data?.mode === 'fallback' &&
+        typeof data.reply === 'string' && data.reply.trim()) {
+        return data;
+      }
       if (!response.ok && typeof data?.reply === 'string' && data.reply.trim()) {
         throw new ChatReplyError(data.reply);
       }
@@ -558,12 +605,17 @@
         typeof data.reply === 'string' && data.reply.trim()) {
         return data;
       }
-      throw new ChatReplyError(connectionMessage(message));
+      return offlineReply(message);
     }
 
     async function sendMessage(rawText) {
       const message = rawText.trim();
       if (!message || isBusy) return;
+      const normalized = message.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
+      if (lastAnswer?.message === normalized && Date.now() - lastAnswer.at < 8000) {
+        syncComposer();
+        return;
+      }
       if (message.length > 500) {
         appendMessage('assistant', 'Could you shorten that to 500 characters?', { isError: true });
         input.value = message;
@@ -605,9 +657,10 @@
           suggestions: result.mode === 'clarification' ? [] : validSuggestions,
         });
 
-        if (result.mode !== 'clarification') {
+        if (result.mode === 'gemini') {
           history = [...history, { role: 'user', text: message }, { role: 'assistant', text: result.reply.slice(0, 500) }].slice(-12);
         }
+        lastAnswer = { message: normalized, at: Date.now() };
         setRobotState('answering', 1800);
       } catch (error) {
         if (activeRequest !== request) return;

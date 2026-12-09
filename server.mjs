@@ -56,7 +56,6 @@ const BLOCKED_FILES = new Set([
   '.env.example',
   '.gitignore',
   'server.mjs',
-  'portfolio-knowledge.json',
   'package.json',
   'vercel.json',
   'wrangler.jsonc',
