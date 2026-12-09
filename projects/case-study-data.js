@@ -365,10 +365,10 @@ window.PORTFOLIO_CASE_STUDIES = {
       heading: 'Brand Applications',
       supportingText:
         'Real-world corporate stationery and identity collateral showcasing logo placement across print and digital touchpoints.',
-      image: '../../assets/logo-brand-applications.jpg',
-      alt: 'Black and gold corporate identity and stationery mockup displaying folders, notebooks, business cards, letterheads, envelopes, pens, mug, and tablet',
+      image: '../../assets/logo-brand-applications.jpg?v=2',
+      alt: 'Combined brand applications showcase featuring STYLISTIC apparel packaging, TravelMedVault stationery, PrimePet Looks pet care packaging, and TROPHY QR crystal and metal awards',
       caption:
-        'Stationery and collateral application suite for Ceramica Cleopatra Group featuring cohesive black-and-gold branding across print materials, packaging, and digital surfaces.',
+        'Combined brand application mockups featuring STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR across packaging, stationery, and merchandise.',
     },
     cta: {
       heading: "Let's Create Something Iconic",
