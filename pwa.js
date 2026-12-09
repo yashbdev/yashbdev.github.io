@@ -1,5 +1,4 @@
 (() => {
-  const INSTALL_DISMISSED_KEY = 'yb_pwa_install_dismissed';
   const scriptEl = document.currentScript;
   const ROOT_URL = scriptEl?.src ? new URL('./', scriptEl.src).href : new URL('./', window.location.href).href;
 
@@ -38,8 +37,6 @@
   let mapIframe = null;
   let mapOfflineEl = null;
   let mapSrc = '';
-  let deferredInstallPrompt = null;
-  let installPillEl = null;
 
   function ensureToastStack() {
     if (toastStackEl) return toastStackEl;
@@ -218,76 +215,8 @@
     syncMapState(onlineState);
   }
 
-  function initInstallPrompt() {
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) return;
-
-    try {
-      if (localStorage.getItem(INSTALL_DISMISSED_KEY) === '1') return;
-    } catch {
-      // Ignore storage errors.
-    }
-
-    const pill = document.createElement('div');
-    pill.className = 'pwa-install-pill';
-    pill.hidden = true;
-    pill.innerHTML = `
-      <button class="pwa-install-trigger" type="button">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span>Install App</span>
-      </button>
-      <button class="pwa-install-dismiss" type="button" aria-label="Dismiss install prompt">×</button>
-    `;
-
-    pill.querySelector('.pwa-install-trigger').addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice.catch(() => null);
-      deferredInstallPrompt = null;
-      pill.hidden = true;
-      if (choice?.outcome === 'dismissed') {
-        try {
-          localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
-        } catch {
-          // Ignore storage errors.
-        }
-      }
-    });
-
-    pill.querySelector('.pwa-install-dismiss').addEventListener('click', () => {
-      pill.hidden = true;
-      try {
-        localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
-      } catch {
-        // Ignore storage errors.
-      }
-    });
-
-    document.body.appendChild(pill);
-    installPillEl = pill;
-  }
-
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    if (installPillEl) {
-      try {
-        if (localStorage.getItem(INSTALL_DISMISSED_KEY) !== '1') {
-          installPillEl.hidden = false;
-        }
-      } catch {
-        installPillEl.hidden = false;
-      }
-    }
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    if (installPillEl) installPillEl.hidden = true;
-  });
+  // Suppress automatic install promotion while leaving installation to the browser menu.
+  window.addEventListener('beforeinstallprompt', (event) => event.preventDefault());
 
   window.addEventListener('offline', () => {
     setOnlineState(false, { notify: true });
@@ -326,8 +255,13 @@
   }
 
   function initPwaUi() {
+    document.querySelectorAll('.pwa-install-pill').forEach((node) => node.remove());
+    try {
+      localStorage.removeItem('yb_pwa_install_dismissed');
+    } catch {
+      // Ignore storage errors.
+    }
     initOfflineMapPlaceholder();
-    initInstallPrompt();
     if (!onlineState) {
       setOnlineState(false, { notify: true });
     }

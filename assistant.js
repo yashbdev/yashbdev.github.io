@@ -257,6 +257,9 @@
     const welcomeCloseBtn = root.querySelector('.ai-welcome-close');
     const launcherBtn = root.querySelector('.ai-launcher');
     const statusTextEl = root.querySelector('.ai-status-text');
+    const mobileChat = window.matchMedia('(max-width: 700px), (max-width: 1100px) and (pointer: coarse)');
+    const visualViewport = window.visualViewport;
+    const page = document.documentElement;
 
     let isOpen = false;
     let isBusy = false;
@@ -265,6 +268,9 @@
     let focusTimer = null;
     let welcomeTimer = null;
     let starterHideTimer = null;
+    let viewportFrame = 0;
+    let lockedPageY = null;
+    let followLatest = true;
     let history = [];
     let failedTurn = null;
     let lastAnswer = null;
@@ -311,7 +317,49 @@
     }
 
     function scrollMessagesToBottom() {
+      if (mobileChat.matches) {
+        followLatest = true;
+        messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'instant' });
+        return;
+      }
       messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: 'smooth' });
+    }
+
+    function syncMobileChat() {
+      viewportFrame = 0;
+      if (!isOpen || !mobileChat.matches) {
+        root.style.removeProperty('--ai-visible-height');
+        root.style.removeProperty('--ai-viewport-inset');
+        if (lockedPageY !== null) {
+          page.classList.remove('ai-chat-scroll-locked');
+          page.style.removeProperty('--ai-page-top');
+          window.scrollTo({ top: lockedPageY, behavior: 'instant' });
+          lockedPageY = null;
+        }
+        return;
+      }
+
+      if (lockedPageY === null) {
+        lockedPageY = window.scrollY;
+        page.style.setProperty('--ai-page-top', `${-lockedPageY}px`);
+        page.classList.add('ai-chat-scroll-locked');
+      }
+
+      // Pinch zoom also shrinks the visual viewport. Leave the panel in place while zoomed.
+      if (visualViewport && Math.abs(visualViewport.scale - 1) > 0.01) return;
+
+      const visibleHeight = visualViewport?.height ?? window.innerHeight;
+      if (visibleHeight <= 0) return;
+      const visibleBottom = visibleHeight + (visualViewport?.offsetTop ?? 0);
+      const bottomInset = Math.max(0, page.clientHeight - visibleBottom);
+      root.style.setProperty('--ai-visible-height', `${visibleHeight}px`);
+      root.style.setProperty('--ai-viewport-inset', `${bottomInset}px`);
+    }
+
+    function scheduleViewportSync() {
+      if (isOpen && !viewportFrame) {
+        viewportFrame = requestAnimationFrame(syncMobileChat);
+      }
     }
 
     function triggerAction(actionKey) {
@@ -320,7 +368,7 @@
       const targetEl = document.querySelector(targetMeta.selector);
       if (!targetEl) return;
 
-      if (window.innerWidth <= 700) {
+      if (mobileChat.matches) {
         closePanel(true);
       }
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -495,6 +543,8 @@
       root.classList.add('is-open');
       panel.setAttribute('aria-hidden', 'false');
       launcherBtn.setAttribute('aria-expanded', 'true');
+      syncMobileChat();
+      if (mobileChat.matches) scrollMessagesToBottom();
       playWelcomeWave();
       focusTimer = setTimeout(() => {
         if (isOpen) {
@@ -513,6 +563,8 @@
       root.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
       launcherBtn.setAttribute('aria-expanded', 'false');
+      cancelAnimationFrame(viewportFrame);
+      syncMobileChat();
       if (!minimizeOnly) {
         dismissWelcome(true);
       }
@@ -680,6 +732,29 @@
       }
     }
 
+    window.addEventListener('resize', scheduleViewportSync);
+    visualViewport?.addEventListener('resize', scheduleViewportSync);
+    visualViewport?.addEventListener('scroll', scheduleViewportSync);
+    mobileChat.addEventListener('change', scheduleViewportSync);
+
+    messagesEl.addEventListener('scroll', () => {
+      if (isOpen && mobileChat.matches) {
+        followLatest = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 24;
+      }
+    }, { passive: true });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (isOpen && mobileChat.matches && followLatest) scrollMessagesToBottom();
+      }).observe(messagesEl);
+    } else {
+      panel.addEventListener('transitionend', (event) => {
+        if (isOpen && mobileChat.matches && followLatest && event.propertyName === 'height') {
+          scrollMessagesToBottom();
+        }
+      });
+    }
+
     seedInitialGreeting();
 
     // Welcome bubble after 3 seconds unless already dismissed.
@@ -695,6 +770,16 @@
         if (isOpen) return;
         welcomeEl.classList.add('is-visible');
         setRobotState('welcome', 2400);
+        if (window.matchMedia('(max-width: 1100px)').matches) {
+          const autoDismiss = () => {
+            if (welcomeEl.contains(document.activeElement)) {
+              welcomeTimer = setTimeout(autoDismiss, 1000);
+              return;
+            }
+            dismissWelcome(true);
+          };
+          welcomeTimer = setTimeout(autoDismiss, 6200);
+        }
       }, 3000);
     }
 
@@ -762,6 +847,7 @@
     });
 
     input.addEventListener('focus', () => {
+      if (isOpen && mobileChat.matches) scrollMessagesToBottom();
       if (!isBusy && isOpen && root.dataset.state !== 'welcome') {
         setRobotState('listening');
       }

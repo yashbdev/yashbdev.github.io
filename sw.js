@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v12';
+const CACHE_VERSION = 'yb-portfolio-v13';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,18 +6,18 @@ const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=3',
-  './assistant.css?v=4',
-  './pwa.css?v=1',
+  './styles.css?v=4',
+  './assistant.css?v=6',
+  './pwa.css?v=2',
   './script.js?v=5',
   './assistant.js?v=13',
   './chat-fallback.js?v=1',
   './portfolio-knowledge.json?v=1',
-  './pwa.js?v=1',
+  './pwa.js?v=2',
   './projects/therapy/',
   './projects/apex-agency/',
   './projects/fyle-my-style/',
-  './projects/case-study.css?v=3',
+  './projects/case-study.css?v=4',
   './projects/case-study-data.js?v=3',
   './projects/case-study.js?v=2',
 ];
@@ -202,8 +202,9 @@ async function handleStaticAsset(request) {
   const targetCacheName = reqUrl.pathname.includes('/assets/') ? ASSET_CACHE : CORE_CACHE;
   const cache = await caches.open(targetCacheName);
 
-  // A new chatbot script version must never resolve to an older cached version.
-  const cached = (await cache.match(request)) || (reqUrl.pathname.endsWith('/assistant.js')
+  // A new versioned script or stylesheet must never resolve to an older cached version.
+  const isVersionedAsset = Boolean(reqUrl.search) && (reqUrl.pathname.endsWith('.js') || reqUrl.pathname.endsWith('.css'));
+  const cached = (await cache.match(request)) || (isVersionedAsset
     ? undefined
     : await cache.match(request, { ignoreSearch: true }));
 
