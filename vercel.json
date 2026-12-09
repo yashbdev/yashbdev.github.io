@@ -5,6 +5,7 @@
   "redirects": [
     { "source": "/projects/logo-design", "destination": "/projects/logo-design/", "permanent": true },
     { "source": "/projects/video-editing", "destination": "/projects/video-editing/", "permanent": true },
+    { "source": "/projects/design-development", "destination": "/projects/design-development/", "permanent": true },
     { "source": "/projects/therapy", "destination": "/projects/therapy/", "permanent": true },
     { "source": "/projects/apex-agency", "destination": "/projects/apex-agency/", "permanent": true },
     { "source": "/projects/fyle-my-style", "destination": "/projects/fyle-my-style/", "permanent": true }

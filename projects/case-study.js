@@ -31,7 +31,195 @@
     film: '<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
     waveform: '<path d="M2 12h3l2-5 3 10 3-14 3 14 2-5h4"/>',
     share: '<rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
   };
+
+  const STACK_SVGS = {
+    html: '<path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z" stroke="#e34f26"/><polyline points="8 8 16 8 15.7 11 9.5 11 9.8 14 12 14.7 14.3 14 14.5 12" stroke="#e34f26"/>',
+    css: '<path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z" stroke="#2965f1"/><polyline points="8 8 16 8 15.6 12 10 12" stroke="#2965f1"/><polyline points="9.8 15 12 15.8 14.4 15 14.8 12" stroke="#2965f1"/>',
+    js: '<rect x="4" y="4" width="16" height="16" rx="2" stroke="#f7df1e"/><path d="M11 10v5a2 2 0 0 1-2 2H8" stroke="#f7df1e"/><path d="M14 16c0 .8.6 1 1.5 1s1.5-.3 1.5-1.2c0-.9-.7-1.1-1.5-1.4-.8-.3-1.5-.6-1.5-1.4 0-.8.6-1.2 1.4-1.2.8 0 1.4.3 1.5 1" stroke="#f7df1e"/>',
+    git: '<circle cx="6" cy="6" r="2.2" stroke="#f05033"/><circle cx="18" cy="8" r="2.2" stroke="#f05033"/><circle cx="6" cy="18" r="2.2" stroke="#f05033"/><line x1="6" y1="8.2" x2="6" y2="15.8" stroke="#f05033"/><path d="M18 10.2c0 3-3.5 3.8-12 3.8" stroke="#f05033"/>',
+    gemini: '<path d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10z" stroke="#00e5ff"/>',
+    chatgpt: '<circle cx="12" cy="12" r="8.5" stroke="#10a37f"/><path d="M9.5 8.5L15 11.7v4.6M14.5 15.5L9 12.3V7.7M8.5 14.5L14 11.3" stroke="#10a37f"/>',
+    globe: '<circle cx="12" cy="12" r="9" stroke="#2ab7ff"/><line x1="3" y1="12" x2="21" y2="12" stroke="#2ab7ff"/><path d="M12 3a13.5 13.5 0 0 1 3.5 9 13.5 13.5 0 0 1-3.5 9 13.5 13.5 0 0 1-3.5-9A13.5 13.5 0 0 1 12 3z" stroke="#2ab7ff"/>',
+    cloud: '<path d="M6.5 18h11a4.5 4.5 0 0 0 .8-8.9A5.5 5.5 0 0 0 7.6 7.5 4 4 0 0 0 6.5 18z" stroke="#f38020"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2" stroke="#00e5ff"/><polyline points="3 7 12 13 21 7" stroke="#00e5ff"/>',
+    pwa: '<path d="M4 17l3.5-10h2L13 17M5.2 14h4.6M13.5 17L16 9l2.5 8 2-6" stroke="#00e5ff"/>',
+  };
+
+  function renderDevSections() {
+    const stackHtml = project.techStack
+      .map(
+        (cat) => `
+        <div class="cs-stack-group">
+          <div class="cs-stack-group-head">
+            <h3>${escapeHtml(cat.group)}</h3>
+            <span class="cs-exploration-note">${escapeHtml(cat.note)}</span>
+          </div>
+          <ul class="cs-tools-showcase" aria-label="${escapeHtml(cat.group)}">
+            ${cat.items
+              .map(
+                (item) => `
+                <li class="cs-tool-pill">
+                  ${
+                    item.icon
+                      ? `<img src="${escapeHtml(item.icon)}" alt="" width="34" height="34" loading="lazy">`
+                      : `<svg class="cs-inline-tool-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STACK_SVGS[item.svgKey] || STACK_SVGS.globe}</svg>`
+                  }
+                  <span>${escapeHtml(item.name)}</span>
+                  ${
+                    item.badge
+                      ? `<span class="cs-level-pill ${item.badge === 'Learning' || item.badge === 'Exploring' ? 'is-learning' : ''}">${escapeHtml(item.badge)}</span>`
+                      : ''
+                  }
+                </li>
+              `
+              )
+              .join('')}
+          </ul>
+        </div>
+      `
+      )
+      .join('');
+
+    return `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
+        <h2 id="cs-overview-title"><span class="cs-section-num">01.</span>Project Overview</h2>
+        <div class="cs-surface-box">
+          <p class="cs-lead">${escapeHtml(project.overview)}</p>
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-journey-title">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-journey-title"><span class="cs-section-num">02.</span>${escapeHtml(project.journey.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(project.journey.text)}</p>
+        </div>
+        <div class="cs-features-grid cs-two-by-two">
+          ${project.journey.pillars
+            .map(
+              (pillar) => `
+              <article class="cs-brand-step">
+                <div class="cs-brand-step-top">
+                  <span class="cs-cs-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      ${APPROACH_ICONS[pillar.icon] || APPROACH_ICONS.sparkles}
+                    </svg>
+                  </span>
+                </div>
+                <h3>${escapeHtml(pillar.title)}</h3>
+                <p>${escapeHtml(pillar.description)}</p>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-d2d-title">
+        <div class="cs-section-heading">
+          <div class="cs-section-head-stack">
+            <h2 id="cs-d2d-title"><span class="cs-section-num">03.</span>${escapeHtml(project.designToDev.heading)}</h2>
+            <p class="cs-section-subtitle">${escapeHtml(project.designToDev.description)}</p>
+          </div>
+          <span class="cs-exploration-note">${escapeHtml(project.designToDev.badge)}</span>
+        </div>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="${escapeHtml(project.designToDev.image)}"
+            data-zoom-alt="${escapeHtml(project.designToDev.alt)}"
+            data-zoom-title="Design to Development"
+            aria-label="Zoom Design to Development illustration"
+          >
+            <img loading="lazy" src="${escapeHtml(project.designToDev.image)}" alt="${escapeHtml(project.designToDev.alt)}">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+        </figure>
+        <div class="cs-video-workflow" aria-label="Design to development workflow">
+          ${project.designToDev.steps
+            .map(
+              (step) => `
+              <div class="cs-process-step cs-workflow-step">
+                <span>${escapeHtml(step.num)}</span>
+                <strong>${escapeHtml(step.label)}</strong>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-stack-title">
+        <h2 id="cs-stack-title"><span class="cs-section-num">04.</span>My Tech Stack</h2>
+        <div class="cs-stack-list">${stackHtml}</div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-ai-title">
+        <div class="cs-section-head-stack">
+          <h2 id="cs-ai-title"><span class="cs-section-num">05.</span>${escapeHtml(project.aiCapabilities.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(project.aiCapabilities.description)}</p>
+        </div>
+        <div class="cs-brand-approach-grid">
+          ${project.aiCapabilities.items
+            .map(
+              (item) => `
+              <article class="cs-brand-step">
+                <div class="cs-brand-step-top">
+                  <span class="cs-cs-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      ${APPROACH_ICONS[item.icon] || APPROACH_ICONS.sparkles}
+                    </svg>
+                  </span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.description)}</p>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal" aria-labelledby="cs-live-title">
+        <div class="cs-section-heading">
+          <div class="cs-section-head-stack">
+            <h2 id="cs-live-title"><span class="cs-section-num">06.</span>${escapeHtml(project.liveShowcase.heading)}</h2>
+            <p class="cs-section-subtitle">${escapeHtml(project.liveShowcase.description)}</p>
+          </div>
+          <span class="cs-exploration-note">${escapeHtml(project.liveShowcase.badge)}</span>
+        </div>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="${escapeHtml(project.liveShowcase.image)}"
+            data-zoom-alt="${escapeHtml(project.liveShowcase.alt)}"
+            data-zoom-title="Live Website Showcase (Conceptual Illustration)"
+            aria-label="Zoom Live Website Showcase illustration"
+          >
+            <img loading="lazy" src="${escapeHtml(project.liveShowcase.image)}" alt="${escapeHtml(project.liveShowcase.alt)}">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          <figcaption class="cs-caption-note">${escapeHtml(project.liveShowcase.caption)}</figcaption>
+        </figure>
+        <ul class="cs-verified-feature-list" aria-label="Verified live portfolio features">
+          ${project.liveShowcase.features
+            .map((feat) => `<li class="cs-verified-pill">${escapeHtml(feat)}</li>`)
+            .join('')}
+        </ul>
+        <div class="cs-live-action-row">
+          <a class="cs-cta-button" href="${escapeHtml(project.liveShowcase.liveUrl)}" target="_blank" rel="noopener noreferrer">
+            <span>${escapeHtml(project.liveShowcase.liveLabel)}</span>
+          </a>
+        </div>
+      </section>
+    `;
+  }
 
   function renderVideoSections() {
     const videosHtml =
@@ -490,7 +678,7 @@
             <p class="cs-meta-value">${escapeHtml(project.category)}</p>
           </div>
           <div class="cs-meta-item">
-            <p class="cs-meta-label">TOOLS</p>
+            <p class="cs-meta-label">${escapeHtml(project.metaThirdLabel || 'TOOLS')}</p>
             <p class="cs-meta-value">${escapeHtml(project.tools)}</p>
           </div>
         </div>
@@ -501,7 +689,9 @@
           ? renderBrandingSections()
           : project.layout === 'video'
             ? renderVideoSections()
-            : renderCaseStudySections()
+            : project.layout === 'dev'
+              ? renderDevSections()
+              : renderCaseStudySections()
       }
 
       <section class="cs-section cs-reveal" aria-labelledby="cs-cta-title">

@@ -1,4 +1,171 @@
 window.PORTFOLIO_CASE_STUDIES = {
+  'design-development': {
+    layout: 'dev',
+    indexLabel: 'FEATURED PROJECT / 03',
+    title: 'Design & Development Workspace',
+    tagline: 'Bridging creative design and functional digital experiences through AI-assisted development.',
+    category: 'Design & AI-Assisted Development',
+    role: 'UI/UX Designer & Web Learner',
+    metaThirdLabel: 'FOCUS',
+    tools: 'Figma, Web Tech & AI Workflows',
+    heroImage: '../../assets/design-dev-hero.jpg',
+    heroAlt:
+      'Dual-monitor Design and Development Workspace illustration showing Figma interface layout alongside source code editor and AI workflow tools',
+    overview:
+      'Combining 5+ years of professional design experience with a rapidly growing passion for web development. I am exploring modern technologies and AI-assisted coding workflows to transform creative concepts into functional, interactive, and responsive digital experiences.',
+    journey: {
+      heading: 'Beyond Design, Into Development',
+      text: 'I recently started exploring web development and have quickly gained practical experience through hands-on projects and AI-assisted coding. My learning journey focuses on understanding modern web technologies, responsive layouts, interactive experiences, API integration, and website deployment.',
+      pillars: [
+        {
+          icon: 'zap',
+          title: 'Rapid Learning',
+          description: 'Picking up web fundamentals quickly by building real portfolio pages instead of passive tutorials.',
+        },
+        {
+          icon: 'compass',
+          title: 'Adaptability',
+          description: 'Moving smoothly between visual design systems in Figma and structured HTML, CSS, and JS implementation.',
+        },
+        {
+          icon: 'sparkles',
+          title: 'Curiosity',
+          description: 'Exploring how modern AI tools, Service Workers, and serverless APIs elevate solo creative workflows.',
+        },
+        {
+          icon: 'code',
+          title: 'Practical Implementation',
+          description: 'Shipping functional responsive layouts, interactive galleries, form validation, and live deployments.',
+        },
+      ],
+    },
+    designToDev: {
+      heading: 'From Design to Reality',
+      description:
+        'Transforming visual concepts into functional digital experiences through a structured design and development workflow.',
+      badge: 'Conceptual Workflow Illustration',
+      image: '../../assets/design-to-development.jpg',
+      alt: 'Conceptual Design to Development illustration showing Figma design flowing through VS Code implementation to live yashbdev.github.io website',
+      steps: [
+        { num: '01', label: 'Design & Prototyping' },
+        { num: '02', label: 'AI-Assisted Coding' },
+        { num: '03', label: 'Frontend Development' },
+        { num: '04', label: 'Responsive Optimization' },
+        { num: '05', label: 'Testing & Debugging' },
+        { num: '06', label: 'Website Deployment' },
+      ],
+    },
+    techStack: [
+      {
+        group: 'Design Tools',
+        note: '5+ Years Design Experience',
+        items: [
+          { name: 'Figma', icon: '../../assets/tool-figma.svg', badge: 'Practical' },
+          { name: 'Adobe XD', icon: '../../assets/tool-xd.svg', badge: 'Practical' },
+          { name: 'Adobe Photoshop', icon: '../../assets/tool-photoshop.svg', badge: 'Practical' },
+          { name: 'Adobe Illustrator', icon: '../../assets/tool-illustrator.svg', badge: 'Practical' },
+        ],
+      },
+      {
+        group: 'Development Tools',
+        note: 'Hands-On & Active Learning',
+        items: [
+          { name: 'VS Code', icon: '../../assets/tool-vscode.svg', badge: 'Practical' },
+          { name: 'HTML', svgKey: 'html', badge: 'Practical' },
+          { name: 'CSS', svgKey: 'css', badge: 'Practical' },
+          { name: 'JavaScript', svgKey: 'js', badge: 'Learning' },
+          { name: 'React', icon: '../../assets/tool-react.svg', badge: 'Exploring' },
+          { name: 'Git & GitHub', svgKey: 'git', badge: 'Practical' },
+        ],
+      },
+      {
+        group: 'AI-Powered Tools',
+        note: 'AI-Assisted Workflows',
+        items: [
+          { name: 'Codex', icon: '../../assets/tool-codex.svg' },
+          { name: 'Claude Code', icon: '../../assets/tool-claude.svg' },
+          { name: 'Antigravity', icon: '../../assets/tool-antigravity.svg' },
+          { name: 'Gemini AI', svgKey: 'gemini' },
+          { name: 'ChatGPT', svgKey: 'chatgpt' },
+        ],
+      },
+      {
+        group: 'Deployment & Integration',
+        note: 'Live Portfolio Stack',
+        items: [
+          { name: 'GitHub Pages', svgKey: 'globe' },
+          { name: 'Cloudflare Workers', svgKey: 'cloud' },
+          { name: 'EmailJS', svgKey: 'mail' },
+          { name: 'Progressive Web App (PWA)', svgKey: 'pwa' },
+        ],
+      },
+    ],
+    aiCapabilities: {
+      heading: 'Building Smarter with AI',
+      description:
+        'Leveraging AI-powered development tools to accelerate learning, explore technical solutions, debug code, improve productivity, and bring creative ideas to life.',
+      items: [
+        {
+          icon: 'sparkles',
+          title: 'Vibe Coding',
+          description: 'Translating clear design direction and interactive product prompts into iterative clean code.',
+        },
+        {
+          icon: 'layers',
+          title: 'AI-Assisted Prototyping',
+          description: 'Validating layout interactions, transitions, and responsive breakpoints rapidly in live HTML/CSS.',
+        },
+        {
+          icon: 'smartphone',
+          title: 'Responsive Web Design',
+          description: 'Refining desktop, tablet, and mobile viewports with fluid scaling and accessible controls.',
+        },
+        {
+          icon: 'sliders',
+          title: 'Debugging & Optimization',
+          description: 'Diagnosing console issues, cache edge cases, and performance bottlenecks methodically.',
+        },
+        {
+          icon: 'code',
+          title: 'API Integration',
+          description: 'Connecting EmailJS contact workflows and Gemini-powered backend Worker endpoints securely.',
+        },
+        {
+          icon: 'globe',
+          title: 'Website Deployment',
+          description: 'Publishing static sites, canonical SEO files, and offline Service Workers to GitHub Pages.',
+        },
+      ],
+    },
+    liveShowcase: {
+      heading: 'From Concept to Live Experience',
+      description:
+        'A personal portfolio developed through practical learning, creative experimentation, and AI-assisted development.',
+      badge: 'Conceptual Illustration · Visit Live Site for Real Implementation',
+      image: '../../assets/live-website-showcase.jpg',
+      alt: 'Conceptual multi-device Live Website Showcase illustration featuring desktop, laptop, tablet, mobile views and the white monogram logo',
+      caption:
+        'Conceptual showcase artwork highlighting multi-device responsiveness and visual identity alongside the real deployed portfolio.',
+      features: [
+        'Interactive Project Case Studies',
+        'Responsive Web Design',
+        'Gemini-Powered AI Companion',
+        'Functional Contact Form',
+        'Offline PWA Support',
+        'GitHub Pages Deployment',
+        'SEO Implementation',
+      ],
+      liveUrl: 'https://yashbdev.github.io/',
+      liveLabel: 'Explore Live Website →',
+    },
+    cta: {
+      heading: "Let's Build Something Together",
+      subheading:
+        'Combining creativity, technology, and continuous learning to create meaningful digital experiences.',
+      label: "Let's Work Together",
+      href: '../../#contact-title',
+    },
+  },
   'video-editing': {
     layout: 'video',
     indexLabel: 'FEATURED PROJECT / 02',

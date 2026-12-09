@@ -48,6 +48,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://yashbdev.github.io/projects/design-development/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/design-dev-hero.jpg</image:loc>
+      <image:title>Design &amp; Development Workspace Hero Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/design-to-development.jpg</image:loc>
+      <image:title>Design to Development Workflow Illustration</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/live-website-showcase.jpg</image:loc>
+      <image:title>Live Website Showcase Conceptual Illustration</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://yashbdev.github.io/projects/therapy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

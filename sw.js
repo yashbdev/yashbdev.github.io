@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v15';
+const CACHE_VERSION = 'yb-portfolio-v16';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -16,18 +16,22 @@ const CORE_PRECACHE = [
   './pwa.js?v=2',
   './projects/logo-design/',
   './projects/video-editing/',
+  './projects/design-development/',
   './projects/therapy/',
   './projects/apex-agency/',
   './projects/fyle-my-style/',
   './projects/case-study.css?v=4',
   './projects/case-study.css?v=5',
   './projects/case-study.css?v=6',
+  './projects/case-study.css?v=7',
   './projects/case-study-data.js?v=3',
   './projects/case-study-data.js?v=4',
   './projects/case-study-data.js?v=5',
+  './projects/case-study-data.js?v=6',
   './projects/case-study.js?v=2',
   './projects/case-study.js?v=3',
   './projects/case-study.js?v=4',
+  './projects/case-study.js?v=5',
 ];
 
 const ASSET_PRECACHE = [
@@ -80,6 +84,9 @@ const ASSET_PRECACHE = [
   './assets/video-editing-hero.jpg',
   './assets/video-showcase-preview.jpg',
   './assets/video-before-after.jpg',
+  './assets/design-dev-hero.jpg',
+  './assets/design-to-development.jpg',
+  './assets/live-website-showcase.jpg',
   './assets/therapy-logo.png',
   './assets/therapy-showcase.jpg',
   './assets/therapy-wireframes.jpg',

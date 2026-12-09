@@ -60,9 +60,16 @@
   ],
   "projects": [
     {
-      "name": "Brand Identity Sketches",
-      "category": "Branding",
-      "description": "Pencil studies for Stylistic, TravelMedVault, and Trophy QR, alongside a paw-print concept."
+      "name": "Logo & Brand Identity",
+      "category": "Graphic Design & Branding",
+      "description": "Logo concept sketches and brand identity explorations for STYLISTIC, TravelMedVault, Paw Logo, and TROPHY QR, plus corporate stationery branding applications.",
+      "role": "Graphic & Brand Designer",
+      "tools": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Figma"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/logo-design/"
     },
     {
       "name": "Therapy",
@@ -75,9 +82,17 @@
       "caseStudyUrl": "https://yashbdev.github.io/projects/therapy/"
     },
     {
-      "name": "Video Editing Workspace",
-      "category": "Video Editing",
-      "description": "A workstation scene showing an editing timeline, preview monitor, and color grading controls."
+      "name": "Video Editing & Motion Graphics",
+      "category": "Video Production & Creative Editing",
+      "description": "Video editing, motion graphics, color grading, audio synchronization, and short-form social storytelling using Premiere Pro, After Effects, Photoshop, and Illustrator.",
+      "role": "Video Editor & Motion Designer",
+      "tools": [
+        "Adobe Premiere Pro",
+        "Adobe After Effects",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/video-editing/"
     },
     {
       "name": "Apex Agency",
@@ -101,8 +116,23 @@
     },
     {
       "name": "Design & Development Workspace",
-      "category": "Design & Development",
-      "description": "A dual-monitor setup showing an interface design on one display and source code on the other."
+      "category": "Design & AI-Assisted Development",
+      "description": "Combines 5+ years of design experience with recently started hands-on web development (HTML, CSS, JavaScript learning, React exploring, GitHub Pages, Cloudflare Workers, EmailJS, PWA) and AI-assisted tools (Codex, Claude Code, Antigravity, Gemini AI, ChatGPT).",
+      "role": "UI/UX Designer & Web Learner",
+      "tools": [
+        "Figma",
+        "VS Code",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Codex",
+        "Claude Code",
+        "Antigravity",
+        "Gemini AI",
+        "ChatGPT"
+      ],
+      "caseStudyUrl": "https://yashbdev.github.io/projects/design-development/"
     }
   ],
   "faqs": [
