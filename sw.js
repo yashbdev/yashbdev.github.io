@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v36';
+const CACHE_VERSION = 'yb-portfolio-v37';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -17,7 +17,7 @@ const CORE_PRECACHE = [
   './chat-fallback.js?v=1',
   './portfolio-knowledge.json?v=1',
   './pwa.js?v=2',
-  './resume-modal.js?v=2',
+  './resume-modal.js?v=3',
   './faq-navigator.js?v=2',
   './robot-stage.js?v=6',
   './projects/logo-design/',
@@ -55,7 +55,7 @@ const ASSET_PRECACHE = [
   './assets/pwa-icon-192.png',
   './assets/pwa-icon-512.png',
   './assets/pwa-icon-maskable-512.png',
-  './assets/Yash_Bhardwaj_Resume.pdf',
+  './assets/Yash-Bhardwaj-Resume-2026.pdf',
   './assets/pdfjs/pdf.min.mjs',
   './assets/pdfjs/pdf.worker.min.mjs',
   './assets/orbitron.woff2',

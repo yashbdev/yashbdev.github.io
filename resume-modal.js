@@ -1,6 +1,6 @@
 (() => {
-  const RESUME_PDF_URL = 'assets/Yash_Bhardwaj_Resume.pdf';
-  const RESUME_FILENAME = 'Yash_Bhardwaj_Resume.pdf';
+  const RESUME_PDF_URL = 'assets/Yash-Bhardwaj-Resume-2026.pdf';
+  const RESUME_FILENAME = 'Yash-Bhardwaj-Resume-2026.pdf';
   const PDFJS_MODULE_URL = './assets/pdfjs/pdf.min.mjs';
   const PDFJS_WORKER_URL = './assets/pdfjs/pdf.worker.min.mjs';
 
