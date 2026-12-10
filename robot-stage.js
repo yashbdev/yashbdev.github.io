@@ -36,6 +36,16 @@
   let typingIdleTimer = null;
   let blurResetTimer = null;
   let resultHoldTimer = null;
+  let shootingStarTimer = null;
+  let isShootingStarActive = false;
+
+  const shootingStarEl = stageEl.querySelector('[data-shooting-star]');
+  const parallaxLayers = {
+    far: stageEl.querySelector('[data-parallax-layer="far"]'),
+    dust: stageEl.querySelector('[data-parallax-layer="dust"]'),
+    nebula: stageEl.querySelector('[data-parallax-layer="nebula"]'),
+    near: stageEl.querySelector('[data-parallax-layer="near"]'),
+  };
 
   let lastAppliedStageTransform = '';
   let isSettled = false;
@@ -54,12 +64,117 @@
     curHeadRot: 0,
     curEyeX: 0,
     curEyeY: 0,
+    curPx: 0,
+    curPy: 0,
     targetHeadX: 0,
     targetHeadY: 0,
     targetHeadRot: 0,
     targetEyeX: 0,
     targetEyeY: 0,
+    targetPx: 0,
+    targetPy: 0,
   };
+
+  function populateCosmicStars() {
+    const farLayer = stageEl.querySelector('[data-cosmic-stars="far"]');
+    const nearLayer = stageEl.querySelector('[data-cosmic-stars="near"]');
+    const starColors = [
+      { color: '#ffffff', glow: 'rgba(180, 244, 255, 0.55)' },
+      { color: '#b8f4ff', glow: 'rgba(0, 229, 255, 0.65)' },
+      { color: '#cde2ff', glow: 'rgba(130, 178, 255, 0.6)' },
+      { color: '#e4d6ff', glow: 'rgba(164, 128, 255, 0.5)' },
+    ];
+
+    function buildLayer(container, count, sizeMin, sizeMax, minOpacity, maxOpacity) {
+      if (!container || container.childElementCount > 0) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i += 1) {
+        const star = document.createElement('span');
+        star.className = 'cosmic-star';
+        const palette = starColors[(i * 7) % starColors.length];
+        const size = (sizeMin + ((i * 37) % 100) / 100 * (sizeMax - sizeMin)).toFixed(2);
+        const left = (((i * 67 + 13) % 94) + 3).toFixed(2);
+        const top = (((i * 43 + 9) % 92) + 4).toFixed(2);
+        const dur = (3.4 + ((i * 29) % 34) / 10).toFixed(2);
+        const delay = (-0.3 - ((i * 19) % 72) / 10).toFixed(2);
+        const minOp = (minOpacity + ((i * 11) % 15) / 100).toFixed(2);
+        const maxOp = (maxOpacity - ((i * 7) % 18) / 100).toFixed(2);
+
+        star.style.left = `${left}%`;
+        star.style.top = `${top}%`;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.setProperty('--star-color', palette.color);
+        star.style.setProperty('--star-glow', palette.glow);
+        star.style.setProperty('--twinkle-dur', `${dur}s`);
+        star.style.setProperty('--twinkle-delay', `${delay}s`);
+        star.style.setProperty('--star-min', minOp);
+        star.style.setProperty('--star-max', maxOp);
+        frag.appendChild(star);
+      }
+      container.appendChild(frag);
+    }
+
+    buildLayer(farLayer, 28, 1.0, 1.8, 0.16, 0.68);
+    buildLayer(nearLayer, 16, 1.6, 2.7, 0.28, 0.94);
+  }
+
+  function launchShootingStar() {
+    if (
+      !shootingStarEl ||
+      isShootingStarActive ||
+      !stageInViewport ||
+      document.hidden ||
+      prefersReducedMotion() ||
+      typeof shootingStarEl.animate !== 'function'
+    ) {
+      return;
+    }
+
+    isShootingStarActive = true;
+    const fromLeft = Math.random() < 0.55;
+    const startX = fromLeft ? 8 + Math.random() * 48 : 44 + Math.random() * 46;
+    const startY = 8 + Math.random() * 34;
+    const distance = 185 + Math.random() * 145;
+    const baseAngle = 22 + Math.random() * 22;
+    const travelAngleDeg = fromLeft ? baseAngle : 180 - baseAngle;
+    const rad = (travelAngleDeg * Math.PI) / 180;
+    const dx = Math.cos(rad) * distance;
+    const dy = Math.sin(rad) * distance;
+    const duration = 850 + Math.random() * 620;
+
+    shootingStarEl.style.left = `${startX.toFixed(1)}%`;
+    shootingStarEl.style.top = `${startY.toFixed(1)}%`;
+
+    const anim = shootingStarEl.animate(
+      [
+        { opacity: 0, transform: `translate3d(0, 0, 0) rotate(${travelAngleDeg.toFixed(1)}deg) scaleX(0.45)` },
+        { opacity: 0.95, transform: `translate3d(${(dx * 0.28).toFixed(1)}px, ${(dy * 0.28).toFixed(1)}px, 0) rotate(${travelAngleDeg.toFixed(1)}deg) scaleX(1)`, offset: 0.25 },
+        { opacity: 0.9, transform: `translate3d(${(dx * 0.72).toFixed(1)}px, ${(dy * 0.72).toFixed(1)}px, 0) rotate(${travelAngleDeg.toFixed(1)}deg) scaleX(1)`, offset: 0.72 },
+        { opacity: 0, transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${travelAngleDeg.toFixed(1)}deg) scaleX(0.75)` },
+      ],
+      { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+
+    const finish = () => {
+      isShootingStarActive = false;
+    };
+    anim.onfinish = finish;
+    anim.oncancel = finish;
+  }
+
+  function scheduleNextShootingStar(initialDelayMs = null) {
+    if (shootingStarTimer) {
+      clearTimeout(shootingStarTimer);
+      shootingStarTimer = null;
+    }
+    const delay = initialDelayMs !== null ? initialDelayMs : 6000 + Math.random() * 6000;
+    shootingStarTimer = setTimeout(() => {
+      shootingStarTimer = null;
+      launchShootingStar();
+      scheduleNextShootingStar();
+    }, delay);
+  }
 
   function clamp(val, min, max) {
     return Math.min(max, Math.max(min, val));
@@ -252,6 +367,28 @@
         ? ''
         : `translate3d(${gazeState.curEyeX.toFixed(2)}px, ${gazeState.curEyeY.toFixed(2)}px, 0)`;
     }
+
+    const zeroParallax = Math.abs(gazeState.curPx) < 0.01 && Math.abs(gazeState.curPy) < 0.01;
+    if (parallaxLayers.far) {
+      parallaxLayers.far.style.transform = zeroParallax
+        ? ''
+        : `translate3d(${(gazeState.curPx * 4.5).toFixed(2)}px, ${(gazeState.curPy * 3.2).toFixed(2)}px, 0)`;
+    }
+    if (parallaxLayers.dust) {
+      parallaxLayers.dust.style.transform = zeroParallax
+        ? 'rotate(-18deg)'
+        : `translate3d(${(gazeState.curPx * 7.5).toFixed(2)}px, ${(gazeState.curPy * 5).toFixed(2)}px, 0) rotate(-18deg)`;
+    }
+    if (parallaxLayers.nebula) {
+      parallaxLayers.nebula.style.transform = zeroParallax
+        ? ''
+        : `translate3d(${(gazeState.curPx * 10).toFixed(2)}px, ${(gazeState.curPy * 6.5).toFixed(2)}px, 0)`;
+    }
+    if (parallaxLayers.near) {
+      parallaxLayers.near.style.transform = zeroParallax
+        ? ''
+        : `translate3d(${(gazeState.curPx * 13.5).toFixed(2)}px, ${(gazeState.curPy * 9).toFixed(2)}px, 0)`;
+    }
   }
 
   function stepGaze() {
@@ -263,13 +400,17 @@
     gazeState.curHeadRot = lerp(gazeState.curHeadRot, gazeState.targetHeadRot, ease);
     gazeState.curEyeX = lerp(gazeState.curEyeX, gazeState.targetEyeX, ease * 1.15);
     gazeState.curEyeY = lerp(gazeState.curEyeY, gazeState.targetEyeY, ease * 1.15);
+    gazeState.curPx = lerp(gazeState.curPx, gazeState.targetPx, 0.085);
+    gazeState.curPy = lerp(gazeState.curPy, gazeState.targetPy, 0.085);
 
     const settledDelta =
       Math.abs(gazeState.curHeadX - gazeState.targetHeadX) +
       Math.abs(gazeState.curHeadY - gazeState.targetHeadY) +
       Math.abs(gazeState.curHeadRot - gazeState.targetHeadRot) +
       Math.abs(gazeState.curEyeX - gazeState.targetEyeX) +
-      Math.abs(gazeState.curEyeY - gazeState.targetEyeY);
+      Math.abs(gazeState.curEyeY - gazeState.targetEyeY) +
+      Math.abs(gazeState.curPx - gazeState.targetPx) +
+      Math.abs(gazeState.curPy - gazeState.targetPy);
 
     if (settledDelta < 0.03) {
       gazeState.curHeadX = gazeState.targetHeadX;
@@ -277,6 +418,8 @@
       gazeState.curHeadRot = gazeState.targetHeadRot;
       gazeState.curEyeX = gazeState.targetEyeX;
       gazeState.curEyeY = gazeState.targetEyeY;
+      gazeState.curPx = gazeState.targetPx;
+      gazeState.curPy = gazeState.targetPy;
       applyGazeTransforms();
       return;
     }
@@ -296,6 +439,8 @@
     gazeState.targetHeadRot = 0;
     gazeState.targetEyeX = 0;
     gazeState.targetEyeY = 0;
+    gazeState.targetPx = 0;
+    gazeState.targetPy = 0;
     scheduleGazeStep();
   }
 
@@ -306,7 +451,9 @@
         gazeState.targetHeadX !== 0 ||
         gazeState.targetHeadY !== 0 ||
         gazeState.targetEyeX !== 0 ||
-        gazeState.targetEyeY !== 0
+        gazeState.targetEyeY !== 0 ||
+        gazeState.targetPx !== 0 ||
+        gazeState.targetPy !== 0
       ) {
         resetGaze();
       }
@@ -327,7 +474,7 @@
 
     const stageRect = stageEl.getBoundingClientRect();
     const headOriginX = stageRect.left + stageRect.width * 0.5;
-    const headOriginY = stageRect.top + stageRect.height * 0.44;
+    const headOriginY = stageRect.top + stageRect.height * 0.5;
 
     const normX = clamp((event.clientX - headOriginX) / Math.max(260, contactRect.width * 0.45), -1, 1);
     const normY = clamp((event.clientY - headOriginY) / Math.max(220, contactRect.height * 0.48), -1, 1);
@@ -338,13 +485,19 @@
 
     gazeState.targetEyeX = normX * 4.3;
     gazeState.targetEyeY = normY * 2.7;
+
+    gazeState.targetPx = -normX;
+    gazeState.targetPy = -normY;
     scheduleGazeStep();
   }
 
   function syncIdlePauseState(stageRect, vh) {
-    if (!launcherEl) return;
     const modalOpen = document.documentElement.classList.contains('resume-modal-open');
     const hiddenTab = document.hidden;
+
+    stageEl.classList.toggle('is-stage-paused', hiddenTab || modalOpen || !stageInViewport);
+
+    if (!launcherEl) return;
     const launcherRect = launcherEl.getBoundingClientRect();
     const offscreen =
       launcherRect.bottom < -40 ||
@@ -645,6 +798,9 @@
   }
 
   function init() {
+    populateCosmicStars();
+    scheduleNextShootingStar(2200);
+
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync, { passive: true });
     window.addEventListener('hashchange', scheduleSync);
@@ -675,6 +831,7 @@
       clearTimeout(typingIdleTimer);
       clearTimeout(blurResetTimer);
       clearTimeout(resultHoldTimer);
+      clearTimeout(shootingStarTimer);
       scrollRafId = null;
       gazeRafId = null;
     });
