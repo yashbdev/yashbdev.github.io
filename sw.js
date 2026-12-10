@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-v25';
+const CACHE_VERSION = 'yb-portfolio-v29';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -11,13 +11,15 @@ const CORE_PRECACHE = [
   './pwa.css?v=2',
   './resume-modal.css?v=2',
   './faq-navigator.css?v=1',
-  './script.js?v=5',
-  './assistant.js?v=13',
+  './robot-stage.css?v=4',
+  './script.js?v=6',
+  './assistant.js?v=14',
   './chat-fallback.js?v=1',
   './portfolio-knowledge.json?v=1',
   './pwa.js?v=2',
   './resume-modal.js?v=2',
   './faq-navigator.js?v=2',
+  './robot-stage.js?v=4',
   './projects/logo-design/',
   './projects/video-editing/',
   './projects/design-development/',

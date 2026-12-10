@@ -112,12 +112,17 @@ function validateContactFields() {
   return { valid: true, data: { name, email, message } };
 }
 
+function emitContactState(state) {
+  document.dispatchEvent(new CustomEvent('yb:contact-state', { detail: { state } }));
+}
+
 function setLoadingState(loading) {
   isSubmitting = loading;
   sendButton.disabled = loading;
   sendButton.classList.toggle('is-loading', loading);
   sendButton.setAttribute('aria-busy', String(loading));
   sendButtonLabel.textContent = loading ? 'Sending...' : 'Send Message';
+  if (loading) emitContactState('submitting');
 }
 
 contactForm.addEventListener('submit', async (event) => {
@@ -162,6 +167,7 @@ contactForm.addEventListener('submit', async (event) => {
 
   if (window.YBPWA?.isOffline?.() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
     window.YBPWA?.showToast?.('contact');
+    emitContactState('error');
     showFormError("You're offline. Please reconnect to the internet to send your message.");
     return;
   }
@@ -175,6 +181,7 @@ contactForm.addEventListener('submit', async (event) => {
     if (!window.emailjs || typeof window.emailjs.send !== 'function') {
       const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('contact') ?? Promise.resolve(navigator.onLine !== false));
       if (!stillOnline) {
+        emitContactState('error');
         showFormError("You're offline. Please reconnect to the internet to send your message.");
         return;
       }
@@ -197,8 +204,10 @@ contactForm.addEventListener('submit', async (event) => {
 
     contactForm.reset();
     showFormSuccess();
+    emitContactState('success');
   } catch (error) {
     console.error('[contact-form] Send failed:', error?.status || error?.message || error);
+    emitContactState('error');
     const stillOnline = await (window.YBPWA?.reportNetworkFailure?.('contact') ?? Promise.resolve(navigator.onLine !== false));
     if (!stillOnline) {
       showFormError("You're offline. Please reconnect to the internet to send your message.");

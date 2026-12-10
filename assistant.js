@@ -91,11 +91,6 @@
 
         <g class="ai-robot-float">
           <g class="ai-robot-tilt">
-            <!-- Antenna -->
-            <line x1="60" y1="18" x2="60" y2="9" stroke="#9db2c8" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="60" cy="7.5" r="4.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
-            <circle cx="58.8" cy="6.2" r="1.4" fill="#ffffff" opacity="0.85"/>
-
             <!-- Left Arm -->
             <g class="ai-robot-arm-left">
               <rect x="20" y="72" width="13" height="27" rx="6.5" fill="url(#${idPrefix}-bodyGrad)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.8"/>
@@ -116,58 +111,67 @@
               <circle cx="60" cy="87" r="3" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
             </g>
 
-            <!-- Side Ear Pods -->
-            <rect x="19.5" y="34" width="9" height="20" rx="4.5" fill="#cddae8" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="1"/>
-            <rect x="91.5" y="34" width="9" height="20" rx="4.5" fill="#cddae8" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="1"/>
+            <g class="ai-robot-head">
+              <!-- Antenna -->
+              <line x1="60" y1="18" x2="60" y2="9" stroke="#9db2c8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="60" cy="7.5" r="4.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
+              <circle cx="58.8" cy="6.2" r="1.4" fill="#ffffff" opacity="0.85"/>
 
-            <!-- Rounded 3D Head -->
-            <rect x="24" y="16" width="72" height="54" rx="25" fill="url(#${idPrefix}-headGrad)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2"/>
-            <path d="M37 22 C49 18.5, 71 18.5, 83 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+              <!-- Side Ear Pods -->
+              <rect x="19.5" y="34" width="9" height="20" rx="4.5" fill="#cddae8" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="1"/>
+              <rect x="91.5" y="34" width="9" height="20" rx="4.5" fill="#cddae8" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="1"/>
 
-            <!-- Black Digital Visor -->
-            <rect x="31" y="25" width="58" height="36" rx="16" fill="url(#${idPrefix}-visorGrad)" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.3"/>
-            <!-- Glass Specular Reflection -->
-            <path d="M37 31 C45 27.5, 58 27.5, 68 29.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+              <!-- Rounded 3D Head -->
+              <rect x="24" y="16" width="72" height="54" rx="25" fill="url(#${idPrefix}-headGrad)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2"/>
+              <path d="M37 22 C49 18.5, 71 18.5, 83 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
 
-            <!-- Default Cyan Eyes -->
-            <ellipse class="ai-robot-eye ai-robot-eye-left" cx="47.5" cy="41.5" rx="4.8" ry="6.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
-            <ellipse class="ai-robot-eye ai-robot-eye-right" cx="72.5" cy="41.5" rx="4.8" ry="6.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
+              <!-- Black Digital Visor -->
+              <rect x="31" y="25" width="58" height="36" rx="16" fill="url(#${idPrefix}-visorGrad)" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.3"/>
+              <!-- Glass Specular Reflection -->
+              <path d="M37 31 C45 27.5, 58 27.5, 68 29.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
 
-            <!-- Happy Curved Eyes -->
-            <path class="ai-robot-eye-happy" d="M42.5 42.5 Q47.5 36.5 52.5 42.5" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#${idPrefix}-cyanGlow)"/>
-            <path class="ai-robot-eye-happy" d="M67.5 42.5 Q72.5 36.5 77.5 42.5" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#${idPrefix}-cyanGlow)"/>
+              <g class="ai-robot-eyes-gaze">
+                <!-- Default Cyan Eyes -->
+                <ellipse class="ai-robot-eye ai-robot-eye-left" cx="47.5" cy="41.5" rx="4.8" ry="6.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
+                <ellipse class="ai-robot-eye ai-robot-eye-right" cx="72.5" cy="41.5" rx="4.8" ry="6.2" fill="#00e5ff" filter="url(#${idPrefix}-cyanGlow)"/>
 
-            <!-- Default Smile -->
-            <path class="ai-robot-mouth-smile" d="M53.5 50.5 Q60 55 66.5 50.5" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <!-- Happy Curved Eyes -->
+                <path class="ai-robot-eye-happy" d="M42.5 42.5 Q47.5 36.5 52.5 42.5" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#${idPrefix}-cyanGlow)"/>
+                <path class="ai-robot-eye-happy" d="M67.5 42.5 Q72.5 36.5 77.5 42.5" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#${idPrefix}-cyanGlow)"/>
+              </g>
 
-            <!-- Speaking Bars -->
-            <g class="ai-robot-mouth-speak">
-              <rect class="ai-speak-bar" x="53" y="49" width="3" height="6" rx="1.5" fill="#00e5ff"/>
-              <rect class="ai-speak-bar" x="58.5" y="48" width="3" height="8" rx="1.5" fill="#00e5ff"/>
-              <rect class="ai-speak-bar" x="64" y="49" width="3" height="6" rx="1.5" fill="#00e5ff"/>
-            </g>
+              <!-- Default Smile -->
+              <path class="ai-robot-mouth-smile" d="M53.5 50.5 Q60 55 66.5 50.5" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 
-            <!-- Confused Mouth -->
-            <path class="ai-robot-mouth-confused" d="M53 52 Q56.5 49 60 52 Q63.5 55 67 51" stroke="#ffd27d" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Speaking Bars -->
+              <g class="ai-robot-mouth-speak">
+                <rect class="ai-speak-bar" x="53" y="49" width="3" height="6" rx="1.5" fill="#00e5ff"/>
+                <rect class="ai-speak-bar" x="58.5" y="48" width="3" height="8" rx="1.5" fill="#00e5ff"/>
+                <rect class="ai-speak-bar" x="64" y="49" width="3" height="6" rx="1.5" fill="#00e5ff"/>
+              </g>
 
-            <!-- Hi Greeting Pill (welcome state) -->
-            <g class="ai-robot-hi-badge">
-              <rect x="76" y="1" width="32" height="17" rx="8.5" fill="#0d1826" stroke="#00e5ff" stroke-width="1.3"/>
-              <text x="92" y="12.5" text-anchor="middle" fill="#00e5ff" font-size="9.5" font-weight="700" font-family="Poppins, sans-serif">Hi!</text>
-            </g>
+              <!-- Confused Mouth -->
+              <path class="ai-robot-mouth-confused" d="M53 52 Q56.5 49 60 52 Q63.5 55 67 51" stroke="#ffd27d" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 
-            <!-- Thinking Indicator Pill -->
-            <g class="ai-robot-thinking-badge">
-              <rect x="78" y="4" width="30" height="16" rx="8" fill="#0d1826" stroke="#00e5ff" stroke-width="1.2"/>
-              <circle class="ai-think-dot" cx="86" cy="12" r="2.1" fill="#00e5ff"/>
-              <circle class="ai-think-dot" cx="93" cy="12" r="2.1" fill="#00e5ff"/>
-              <circle class="ai-think-dot" cx="100" cy="12" r="2.1" fill="#00e5ff"/>
-            </g>
+              <!-- Hi Greeting Pill (welcome state) -->
+              <g class="ai-robot-hi-badge">
+                <rect x="76" y="1" width="32" height="17" rx="8.5" fill="#0d1826" stroke="#00e5ff" stroke-width="1.3"/>
+                <text x="92" y="12.5" text-anchor="middle" fill="#00e5ff" font-size="9.5" font-weight="700" font-family="Poppins, sans-serif">Hi!</text>
+              </g>
 
-            <!-- Error / Confused Badge -->
-            <g class="ai-robot-error-badge">
-              <circle cx="96" cy="14" r="10" fill="#17202e" stroke="#ffd27d" stroke-width="1.3"/>
-              <text x="96" y="18" text-anchor="middle" fill="#ffd27d" font-size="12" font-weight="700" font-family="Poppins, sans-serif">?</text>
+              <!-- Thinking Indicator Pill -->
+              <g class="ai-robot-thinking-badge">
+                <rect x="78" y="4" width="30" height="16" rx="8" fill="#0d1826" stroke="#00e5ff" stroke-width="1.2"/>
+                <circle class="ai-think-dot" cx="86" cy="12" r="2.1" fill="#00e5ff"/>
+                <circle class="ai-think-dot" cx="93" cy="12" r="2.1" fill="#00e5ff"/>
+                <circle class="ai-think-dot" cx="100" cy="12" r="2.1" fill="#00e5ff"/>
+              </g>
+
+              <!-- Error / Confused Badge -->
+              <g class="ai-robot-error-badge">
+                <circle cx="96" cy="14" r="10" fill="#17202e" stroke="#ffd27d" stroke-width="1.3"/>
+                <text x="96" y="18" text-anchor="middle" fill="#ffd27d" font-size="12" font-weight="700" font-family="Poppins, sans-serif">?</text>
+              </g>
             </g>
           </g>
         </g>

@@ -1,0 +1,483 @@
+/* Phase 01 + 02 + 03: Contact Glassmorphism Robot Stage, Speech Bubble, Tracking & Form Reactions */
+.contact-robot-stage {
+  position: relative;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 780 / 640;
+  border-radius: calc(30 * var(--u));
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(0, 229, 255, calc(0.06 + var(--stage-energy, 0) * 0.11)), transparent 58%),
+    radial-gradient(circle at 18% 18%, rgba(42, 183, 255, 0.06), transparent 50%),
+    rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 60px rgba(0, 0, 0, 0.42);
+  transition: border-color 280ms ease;
+}
+
+.contact-robot-stage[data-stage-mood="error"] {
+  border-color: rgba(255, 210, 125, 0.36);
+}
+
+.contact-robot-stage[data-stage-mood="success"] {
+  border-color: rgba(0, 229, 255, 0.5);
+}
+
+.contact-robot-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.85), transparent 76%);
+  pointer-events: none;
+}
+
+.robot-stage-rings {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(68%, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, calc(0.12 + var(--stage-energy, 0) * 0.18));
+  box-shadow: inset 0 0 42px rgba(0, 229, 255, calc(0.03 + var(--stage-energy, 0) * 0.09));
+  pointer-events: none;
+  transition: border-color 260ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.robot-stage-rings::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: inherit;
+  border: 1px dashed rgba(0, 229, 255, calc(0.12 + var(--stage-energy, 0) * 0.18));
+}
+
+.contact-robot-stage[data-stage-mood="submitting"] .robot-stage-rings::after {
+  animation: stageOrbitSpin 5s linear infinite;
+}
+
+@keyframes stageOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.robot-stage-pedestal {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: min(52%, 250px);
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 229, 255, calc(0.18 + var(--stage-energy, 0) * 0.28)), transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.robot-stage-target {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Celebration Sparkles (only active on real EmailJS success) */
+.robot-stage-celebration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.contact-robot-stage[data-stage-mood="success"] .robot-stage-celebration {
+  opacity: 1;
+}
+
+.robot-stage-celebration span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+  opacity: 0;
+}
+
+.contact-robot-stage[data-stage-mood="success"] .robot-stage-celebration span {
+  animation: stageSparkleBurst 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.robot-stage-celebration span:nth-child(1) { --tx: -115px; --ty: -95px; animation-delay: 40ms; }
+.robot-stage-celebration span:nth-child(2) { --tx: 118px; --ty: -88px; animation-delay: 80ms; }
+.robot-stage-celebration span:nth-child(3) { --tx: -135px; --ty: 18px; animation-delay: 120ms; }
+.robot-stage-celebration span:nth-child(4) { --tx: 132px; --ty: 24px; animation-delay: 60ms; }
+.robot-stage-celebration span:nth-child(5) { --tx: -68px; --ty: -128px; animation-delay: 140ms; }
+.robot-stage-celebration span:nth-child(6) { --tx: 76px; --ty: -124px; animation-delay: 100ms; }
+
+@keyframes stageSparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.95);
+  }
+}
+
+/* Speech Bubble Inside Glass Stage */
+.stage-welcome-bubble {
+  position: absolute;
+  top: clamp(14px, 3.2%, 26px);
+  left: 50%;
+  z-index: 4;
+  width: min(calc(100% - 32px), 340px);
+  padding: 11px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  background: rgba(13, 19, 29, 0.88);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 22px rgba(0, 229, 255, 0.12);
+  color: #eef5fc;
+  font-family: var(--ui, Poppins, sans-serif);
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  font-weight: 400;
+  line-height: 1.48;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, 10px, 0) scale(0.92);
+  transform-origin: center bottom;
+  pointer-events: none;
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    visibility 320ms;
+}
+
+.stage-welcome-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: rgba(13, 19, 29, 0.94);
+  border-right: 1px solid rgba(0, 229, 255, 0.34);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.34);
+  transform: translateX(-50%) rotate(45deg);
+  transition: border-color 240ms ease;
+}
+
+.contact-robot-stage[data-stage-mood="error"] .stage-welcome-bubble,
+.contact-robot-stage[data-stage-mood="error"] .stage-welcome-bubble::after {
+  border-color: rgba(255, 210, 125, 0.46);
+}
+
+.stage-welcome-bubble.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.stage-welcome-bubble p {
+  margin: 0;
+}
+
+/* Head & Eye Gaze Layers */
+.ai-robot-head,
+.ai-robot-eyes-gaze {
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.ai-robot-head {
+  transform-origin: 50% 82%;
+}
+
+.ai-robot-eyes-gaze {
+  transform-origin: center;
+}
+
+.ai-launcher.is-stage-waving .ai-robot-arm-right {
+  animation: ai-wave 680ms ease-in-out 2 !important;
+}
+
+/* Phase 03 Stage Expressions (Scoped safely when stage active & chat closed) */
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="friendly"] .ai-robot-tilt {
+  transform: translate3d(0, -2px, 0) rotate(2deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="friendly"] .ai-robot-eye {
+  opacity: 0;
+  animation: none;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="friendly"] .ai-robot-eye-happy {
+  opacity: 1;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="connected"] .ai-robot-tilt {
+  transform: translate3d(1px, -2px, 0) rotate(-3deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="connected"] .ai-robot-eye {
+  transform: scale(1.08);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="listening"] .ai-robot-tilt {
+  transform: translate3d(0, -1px, 0) rotate(-5deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="listening"] .ai-robot-eye {
+  animation: none;
+  transform: scale(1.1);
+}
+
+.ai-companion.is-stage-settled:not(.is-open).is-stage-typing .ai-robot-float {
+  animation: ai-float 2.2s ease-in-out infinite;
+}
+
+.ai-companion.is-stage-settled:not(.is-open).is-stage-typing .ai-robot-tilt {
+  animation: stageTypingNod 1.8s ease-in-out infinite;
+}
+
+@keyframes stageTypingNod {
+  0%, 100% { transform: translate3d(0, -1px, 0) rotate(-4deg); }
+  50% { transform: translate3d(0, 1px, 0) rotate(-7deg); }
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="excited"] .ai-robot-tilt {
+  transform: translate3d(0, -5px, 0) scale(1.04);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="excited"] .ai-robot-eye {
+  opacity: 0;
+  animation: none;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="excited"] .ai-robot-eye-happy {
+  opacity: 1;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="excited"] .ai-robot-aura {
+  opacity: 0.72;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-robot-tilt {
+  transform: rotate(3.5deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-robot-eye {
+  animation: ai-eye-scan 1.05s ease-in-out infinite;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-robot-mouth-smile {
+  opacity: 0.4;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-robot-thinking-badge {
+  opacity: 1;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-think-dot {
+  animation: ai-dot-bounce 1s ease-in-out infinite;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-think-dot:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="submitting"] .ai-think-dot:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-tilt {
+  animation: stageCelebrateBounce 760ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes stageCelebrateBounce {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(0, -8px, 0) scale(1.06); }
+  70% { transform: translate3d(0, 1px, 0) scale(0.99); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-arm-right {
+  animation: ai-wave 620ms ease-in-out 2;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-arm-left {
+  transform: rotate(22deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-eye {
+  opacity: 0;
+  animation: none;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-eye-happy {
+  opacity: 1;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-aura {
+  opacity: 0.78;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="error"] .ai-robot-tilt {
+  transform: rotate(-8deg);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="error"] .ai-robot-eye-right {
+  animation: none;
+  transform: scale(0.75, 1.15);
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="error"] .ai-robot-mouth-smile {
+  opacity: 0;
+}
+
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="error"] .ai-robot-mouth-confused,
+.ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="error"] .ai-robot-error-badge {
+  opacity: 1;
+}
+
+.ai-companion.is-stage-settled .ai-robot-aura {
+  opacity: 0.56;
+}
+
+/* Relocated Google Map Section Below Contact */
+.location-section {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.location-section .contact-map,
+.location-section .contact-map-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 6.8;
+  min-height: 280px;
+  max-height: 440px;
+  border-radius: calc(30 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.location-section .contact-map-wrap .contact-map {
+  min-height: 0;
+  max-height: none;
+  border: 0;
+}
+
+/* Single-Robot Scroll Flight Layering */
+.ai-dock {
+  position: relative;
+}
+
+.ai-launcher.is-scroll-moving {
+  transform-origin: center center;
+  will-change: transform;
+  transition: opacity 240ms var(--ai-ease), visibility 240ms;
+}
+
+.ai-launcher.is-idle-paused,
+.ai-launcher.is-idle-paused * {
+  animation-play-state: paused !important;
+}
+
+.ai-companion.is-stage-active .ai-welcome,
+.ai-companion.is-stage-active .ai-robot-hi-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 1100px) {
+  .contact-robot-stage {
+    border-radius: 22px;
+  }
+
+  .location-section .contact-map,
+  .location-section .contact-map-wrap {
+    border-radius: 22px;
+    aspect-ratio: 16 / 8;
+    min-height: 250px;
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-robot-stage {
+    aspect-ratio: 16 / 12;
+    min-height: 268px;
+    max-height: 320px;
+    border-radius: 18px;
+  }
+
+  .robot-stage-target {
+    top: 60%;
+  }
+
+  .robot-stage-rings {
+    top: 14%;
+    width: min(52%, 195px);
+  }
+
+  .robot-stage-pedestal {
+    bottom: 9%;
+    width: min(44%, 170px);
+  }
+
+  .stage-welcome-bubble {
+    top: 12px;
+    width: min(calc(100% - 24px), 300px);
+    padding: 8px 12px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    border-radius: 13px;
+  }
+
+  .location-section {
+    margin-top: 28px;
+  }
+
+  .location-section .contact-map,
+  .location-section .contact-map-wrap {
+    aspect-ratio: 16 / 10;
+    min-height: 210px;
+    max-height: 300px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-stage-rings,
+  .stage-welcome-bubble,
+  .contact-robot-stage {
+    transition: none;
+  }
+
+  .ai-launcher.is-stage-waving .ai-robot-arm-right,
+  .contact-robot-stage[data-stage-mood="submitting"] .robot-stage-rings::after,
+  .contact-robot-stage[data-stage-mood="success"] .robot-stage-celebration span,
+  .ai-companion.is-stage-settled:not(.is-open).is-stage-typing .ai-robot-tilt,
+  .ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-tilt,
+  .ai-companion.is-stage-settled:not(.is-open)[data-stage-mood="success"] .ai-robot-arm-right {
+    animation: none !important;
+  }
+}
