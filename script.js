@@ -27,16 +27,30 @@ function initEmailJs() {
 
 initEmailJs();
 
+function clearFieldError(input) {
+  if (!input) return;
+  input.closest('.field')?.classList.remove('is-invalid');
+  input.removeAttribute('aria-invalid');
+  input.removeAttribute('aria-describedby');
+  const errorEl = contactForm.querySelector(`#${input.id}-error`);
+  if (errorEl) errorEl.textContent = '';
+}
+
 function clearFieldErrors() {
-  contactForm.querySelectorAll('.field.is-invalid').forEach((field) => {
-    field.classList.remove('is-invalid');
-  });
+  [nameInput, emailInput, messageInput].forEach(clearFieldError);
 }
 
 function showFormError(message, invalidField = null) {
   clearFieldErrors();
   if (invalidField) {
     invalidField.closest('.field')?.classList.add('is-invalid');
+    invalidField.setAttribute('aria-invalid', 'true');
+    const errorId = `${invalidField.id}-error`;
+    const errorEl = contactForm.querySelector(`#${errorId}`);
+    if (errorEl) {
+      errorEl.textContent = message;
+      invalidField.setAttribute('aria-describedby', errorId);
+    }
     invalidField.focus({ preventScroll: true });
   }
   formStatus.className = 'form-status is-error';
@@ -55,15 +69,16 @@ function showFormSuccess() {
 }
 
 function isMeaninglessText(text) {
-  const words = text.match(/\p{L}+/gu) || [];
+  const words = text.match(/[\p{L}\p{M}]+/gu) || [];
   if (words.length === 0) return true;
   return words.every((word) => {
     const lower = word.toLowerCase();
+    if (/^(.)\1{3,}$/u.test(lower)) return true;
+    if (!/^[a-z]+$/.test(lower)) return false;
     return (
-      /^(.)\1{3,}$/u.test(lower) ||
       /^(?:asdf|qwer|zxcv|hjkl){1,}$/.test(lower) ||
       ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].some((row) => lower.length >= 5 && row.includes(lower)) ||
-      (lower.length >= 7 && /^[bcdfghjklmnpqrstvwxz]+$/i.test(lower))
+      (lower.length >= 7 && /^[bcdfghjklmnpqrstvwxz]+$/.test(lower))
     );
   });
 }
@@ -72,11 +87,18 @@ function validateContactFields() {
   const name = nameInput.value.trim();
   const email = emailInput.value.trim();
   const message = messageInput.value.trim();
+  const nameLetters = name.match(/\p{L}/gu) || [];
 
   if (!name) {
     return { valid: false, field: nameInput, error: 'Please enter your name.' };
   }
-  if (name.length < 2 || name.length > 80 || !/\p{L}{2}/u.test(name) || isMeaninglessText(name)) {
+  if (
+    name.length < 2 ||
+    name.length > 80 ||
+    nameLetters.length < 2 ||
+    !/^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]*$/u.test(name) ||
+    isMeaninglessText(name)
+  ) {
     return { valid: false, field: nameInput, error: 'Please enter a valid name (2–80 characters).' };
   }
 
@@ -84,6 +106,7 @@ function validateContactFields() {
     return { valid: false, field: emailInput, error: 'Please enter your email address.' };
   }
   if (
+    emailInput.validity?.typeMismatch ||
     email.length > 120 ||
     email.includes('..') ||
     !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)
@@ -220,8 +243,12 @@ contactForm.addEventListener('submit', async (event) => {
 });
 
 contactForm.addEventListener('input', (event) => {
-  const field = event.target.closest?.('.field');
-  if (field) field.classList.remove('is-invalid');
+  const target = event.target;
+  if (target === nameInput || target === emailInput || target === messageInput) {
+    clearFieldError(target);
+  } else {
+    target.closest?.('.field')?.classList.remove('is-invalid');
+  }
   if (formStatus.classList.contains('is-error') || formStatus.querySelector('.form-success-card')) {
     formStatus.className = 'form-status';
     formStatus.textContent = '';

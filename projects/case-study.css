@@ -805,11 +805,15 @@ html:has(.cs-lightbox[open]) {
 .cs-brand-step h3 {
   font: 500 16px/1.35 var(--cs-ui);
   color: #fff;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .cs-brand-step p {
   color: var(--cs-muted);
   font: 400 13.5px/1.6 var(--cs-ui);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .cs-clickable-frame {
@@ -1184,17 +1188,17 @@ html:has(.cs-lightbox[open]) {
   }
 }
 
+/* Design & Development Workspace Additions */
+.cs-two-by-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (max-width: 640px) {
   .cs-expertise-grid,
   .cs-video-workflow,
   .cs-two-by-two {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-/* Design & Development Workspace Additions */
-.cs-two-by-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .cs-stack-list {

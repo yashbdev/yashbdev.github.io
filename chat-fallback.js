@@ -32,7 +32,15 @@ export function portfolioFallback(question, knowledge, notice) {
 
   if (/\b(pric(?:e|ing)|salary|education|degree|certificati(?:on|ons)|tuition|fees|charge)\b|शिक्षा|सैलरी|कीमत/.test(q)) return null;
 
-  if (/\b(coding|developer|development|programming|react|vibe)\b|कोडिंग|डेवलपमेंट/.test(q)) {
+  if (/\b(?:resume|résumé|cv)\b|रिज़्यूमे|सीवी/.test(q)) {
+    fact = text(`The current résumé is available from Get Resume for preview and download: ${contact.resumeUrl}`,
+      `Get Resume से बायोडाटा देख या डाउनलोड कर सकते हैं: ${contact.resumeUrl}`,
+      `Get Resume se résumé preview ya download kar sakte ho: ${contact.resumeUrl}`);
+  } else if (/\b(?:how many|number of|kitne)\b.*\bprojects?\b|कितने.*प्रोजेक्ट/.test(q)) {
+    fact = text(`Yash has completed approximately ${owner.approximateCompletedProjects} projects.`, `यश ने लगभग ${owner.approximateCompletedProjects} प्रोजेक्ट पूरे किए हैं।`, `Yash ne lagbhag ${owner.approximateCompletedProjects} projects complete kiye hain.`);
+  } else if (/\b(phone|mobile number|call number)\b|फ़ोन|फोन/.test(q)) {
+    fact = text(`Yash’s phone number is ${contact.phone}.`, `यश का फ़ोन नंबर ${contact.phone} है।`, `Yash ka phone number ${contact.phone} hai.`);
+  } else if (/\b(coding|developer|development|programming|react|vibe)\b|कोडिंग|डेवलपमेंट/.test(q)) {
     const experience = owner.professionalDesignExperience.split(' ')[0];
     fact = text(owner.developmentExperience,
       `यश HTML, CSS, JavaScript और React से responsive interfaces बनाते हैं और AI-assisted development सीख रहे हैं। ${experience} साल का पेशेवर अनुभव डिज़ाइन में है।`,
@@ -52,6 +60,11 @@ export function portfolioFallback(question, knowledge, notice) {
     fact = text(`His portfolio lists ${tools.join(', ')}.`, `पोर्टफोलियो में ये टूल हैं: ${tools.join(', ')}।`,
       `Unke portfolio mein ye tools listed hain: ${tools.join(', ')}.`);
     suggestedLinks = ['tools'];
+  } else if (/\bskills?\b|कौशल/.test(q)) {
+    fact = text(`Yash’s professional focus is ${owner.role}. ${owner.developmentExperience}`,
+      `यश की पेशेवर भूमिका: ${owner.role}। वे AI-assisted web development सीख रहे हैं।`,
+      `Yash ka professional focus hai ${owner.role}. Abhi AI-assisted web development seekh rahe hain.`);
+    suggestedLinks = ['skills'];
   } else if (/\b(hir(?:e|ing)|availability|email|phone|contact|reach yash|connect with yash)\b|संपर्क/.test(q)) {
     fact = text(`You can email Yash at ${contact.email} to discuss an opportunity and confirm his availability.`,
       `आप ${contact.email} पर यश से अवसर और उनकी उपलब्धता के बारे में पूछ सकते हैं।`,

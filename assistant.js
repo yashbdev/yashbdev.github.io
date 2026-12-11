@@ -32,7 +32,7 @@
     },
     'schedule-call': {
       type: 'link',
-      href: 'tel:9350708106',
+      href: 'tel:+919350708106',
       label: 'Connect Over a Call',
     },
     'explore-work': { type: 'scroll', selector: '#projects-title', label: "Explore Yash's Work" },
@@ -469,7 +469,7 @@
             chip.textContent = label;
             chip.addEventListener('click', () => {
               if (isBusy) return;
-              sendMessage(label);
+              sendMessage(label, { sourceButton: chip });
             });
             sugWrap.appendChild(chip);
           }
@@ -597,9 +597,9 @@
     async function offlineReply(message, seconds = 0) {
       let notice = connectionMessage(message);
       try {
-        const { portfolioFallback, rateLimitMessage } = await import('./chat-fallback.js?v=1');
+        const { portfolioFallback, rateLimitMessage } = await import('./chat-fallback.js?v=2');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('./portfolio-knowledge.json?v=1').then(response => {
+        fallbackKnowledge ??= fetch('./portfolio-knowledge.json?v=2').then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });
@@ -638,15 +638,29 @@
       }
 
       const data = await response.json().catch(() => null);
-      if (response.status === 429) {
-        const fallback = await import('./chat-fallback.js?v=1').catch(() => null);
+      if (response.status === 429 || response.status === 503) {
+        const fallback = await import('./chat-fallback.js?v=2').catch(() => null);
         const header = response.headers.get('Retry-After');
-        const seconds = fallback?.retryAfterSeconds(header) || Math.max(0, Number(header)) || 60;
-        retryUntil = Math.max(retryUntil, Date.now() + seconds * 1000);
-        try {
-          sessionStorage.setItem('yb-chat-retry-until', String(retryUntil));
-        } catch {
-          // Keep the cooldown in memory when storage is restricted.
+        let seconds = fallback?.retryAfterSeconds(header) || 0;
+        if (!seconds && header) {
+          const numeric = Number(header);
+          if (Number.isFinite(numeric) && numeric > 0) {
+            seconds = Math.ceil(numeric);
+          } else {
+            const parsedDate = Date.parse(header);
+            if (Number.isFinite(parsedDate)) {
+              seconds = Math.max(1, Math.ceil((parsedDate - Date.now()) / 1000));
+            }
+          }
+        }
+        if (response.status === 429 && !seconds) seconds = 60;
+        if (seconds > 0) {
+          retryUntil = Math.max(retryUntil, Date.now() + seconds * 1000);
+          try {
+            sessionStorage.setItem('yb-chat-retry-until', String(retryUntil));
+          } catch {
+            // Keep the cooldown in memory when storage is restricted.
+          }
         }
         if (!data?.reply) return offlineReply(message, seconds);
       }
@@ -664,7 +678,8 @@
       return offlineReply(message);
     }
 
-    async function sendMessage(rawText) {
+    async function sendMessage(rawText, options = {}) {
+      const { sourceButton = null } = options;
       const message = rawText.trim();
       if (!message || isBusy) return;
       const normalized = message.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
@@ -684,8 +699,6 @@
       isBusy = true;
       const timeout = setTimeout(() => request.abort(), 14500);
 
-      hideStarterActions();
-      clearDynamicSuggestions();
       askedLower.add(message.toLowerCase());
 
       syncComposer();
@@ -703,10 +716,27 @@
         if (activeRequest !== request) return;
         typingEl.remove();
 
+        if (sourceButton?.classList?.contains('ai-action-card')) {
+          sourceButton.remove();
+          if (starterEl.querySelectorAll('.ai-action-card').length === 0) {
+            hideStarterActions();
+          }
+        } else if (sourceButton?.classList?.contains('ai-chip')) {
+          const parent = sourceButton.parentElement;
+          sourceButton.remove();
+          if (parent && parent.children.length === 0) parent.remove();
+        } else {
+          hideStarterActions();
+          clearDynamicSuggestions();
+        }
+
         const validLinks = Array.isArray(result.suggestedLinks)
           ? result.suggestedLinks.filter((k) => Boolean(ACTION_LINKS[k])).slice(0, 3)
           : [];
         const validSuggestions = Array.isArray(result.suggestions) ? result.suggestions.slice(0, 3) : [];
+        if (validSuggestions.length > 0 && sourceButton?.classList?.contains('ai-chip')) {
+          clearDynamicSuggestions();
+        }
 
         appendMessage('assistant', result.reply, {
           suggestedLinks: validLinks,
@@ -769,23 +799,22 @@
       wasDismissed = false;
     }
 
-    if (!wasDismissed) {
+    const isMobileWelcomeSuppressed = () =>
+      mobileChat.matches || window.matchMedia('(max-width: 1100px)').matches;
+
+    if (!wasDismissed && !isMobileWelcomeSuppressed()) {
       welcomeTimer = setTimeout(() => {
-        if (isOpen) return;
+        if (isOpen || isMobileWelcomeSuppressed()) return;
         welcomeEl.classList.add('is-visible');
         setRobotState('welcome', 2400);
-        if (window.matchMedia('(max-width: 1100px)').matches) {
-          const autoDismiss = () => {
-            if (welcomeEl.contains(document.activeElement)) {
-              welcomeTimer = setTimeout(autoDismiss, 1000);
-              return;
-            }
-            dismissWelcome(true);
-          };
-          welcomeTimer = setTimeout(autoDismiss, 6200);
-        }
       }, 3000);
     }
+
+    mobileChat.addEventListener('change', () => {
+      if (isMobileWelcomeSuppressed()) {
+        dismissWelcome(false);
+      }
+    });
 
     launcherBtn.addEventListener('click', () => {
       if (isOpen) {
@@ -837,7 +866,7 @@
     starterEl.addEventListener('click', (event) => {
       const card = event.target.closest('.ai-action-card');
       if (!card || isBusy) return;
-      sendMessage(card.dataset.prompt || card.textContent);
+      sendMessage(card.dataset.prompt || card.textContent, { sourceButton: card });
     });
 
     input.addEventListener('input', () => {

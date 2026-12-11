@@ -300,6 +300,7 @@ img { display: block; }
 h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
 .about h2 span { color: var(--cyan); }
 .about p { margin-top: calc(12 * var(--u)); font-size: max(16px, 22 * var(--u)); line-height: max(30.4px, 42 * var(--u)); text-align: justify; }
+.about p + p { margin-block-start: .8em; }
 .section { position: relative; margin-top: calc(100 * var(--u)); }
 .section-title { margin: 0 0 calc(60 * var(--u)); text-align: center; text-transform: uppercase; }
 
@@ -347,10 +348,20 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   --stroke-angle: 197.399deg;
   min-height: calc(130 * var(--u));
   padding: calc(23 * var(--u)) calc(12 * var(--u));
-  text-transform: uppercase;
+  container: skill / inline-size;
+  font-size: max(13px, 16 * var(--u));
 }
 .skill-card h3 { color: #e0e0e0; }
-.skill-card p { margin-top: calc(16 * var(--u)); font: 400 max(13px, 16 * var(--u))/1.5 var(--ui); }
+.skill-card p { min-block-size: 2lh; margin-top: calc(16 * var(--u)); font: 400 max(13px, 16 * var(--u))/1.5 var(--ui); }
+
+/* Reserve the original description space as the cards narrow. Text can grow on zoom. */
+@container skill (width < 29.7em) { .skill-card:nth-child(4) p { min-block-size: 3lh; } }
+@container skill (width < 28.35em) { .skill-card:nth-child(2) p { min-block-size: 3lh; } }
+@container skill (width < 27.05em) { .skill-card:nth-child(3) p { min-block-size: 3lh; } }
+@container skill (width < 24.35em) { .skill-card:first-child p { min-block-size: 3lh; } }
+@container skill (width < 20.5em) { .skill-card:nth-child(2) p { min-block-size: 4lh; } }
+@container skill (width < 19.45em) { .skill-card:nth-child(4) p { min-block-size: 4lh; } }
+@container skill (width < 18.55em) { .skill-card:nth-child(3) p { min-block-size: 4lh; } }
 
 .faq-list { display: grid; gap: calc(40 * var(--u)); }
 .faq-item { --fill-angle: 6.14517deg; --stroke-angle: 185.96deg; color: #ebebeb; }
@@ -400,9 +411,10 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   width: 100%;
   height: auto;
   aspect-ratio: 780 / 640;
-  border: 0;
+  border: 1px solid rgba(49, 207, 255, 0.16);
   border-radius: calc(30 * var(--u));
-  background: var(--page);
+  background: #e8eaed;
+  filter: invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%);
 }
 .contact-content h2 { text-transform: uppercase; }
 .contact-content > p { margin-top: calc(20 * var(--u)); color: #B5B5B5; font: 400 max(14px, 16 * var(--u))/1.63636 var(--ui); }
@@ -624,7 +636,7 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   .project-dialog-close { width: 44px; height: 44px; }
 
   .skill-grid { gap: clamp(12px, 2vw, 22px); }
-  .skill-card { padding: clamp(16px, 2vw, 22px); }
+  .skill-card { padding: clamp(16px, 2vw, 22px); font-size: var(--compact-body); }
   .skill-card h3 { font-size: clamp(15px, 1.8vw, 18px); overflow-wrap: anywhere; }
   .skill-card p { margin-top: 8px; }
 

@@ -1,10 +1,9 @@
 {
   "owner": {
     "name": "Yash Bhardwaj",
-    "role": "UI/UX & Graphic Designer, Video Editor, and AI-Assisted Developer",
-    "portfolioYears": "2024-2026",
+    "role": "UI/UX Designer | Graphic Designer | Video Editor",
     "tagline": "DESIGN / Figma / Adobe / Premiere Pro & After Effects",
-    "summary": "Multidisciplinary creative specializing in UI/UX design, graphic design, video editing, and AI-assisted development. Combines creative thinking, visual storytelling, and modern technology to craft intuitive digital experiences, impactful visuals, engaging videos, and functional web solutions with a focus on simplicity, usability, and innovation.",
+    "summary": "UI/UX Designer with 5+ years of professional experience in digital product design, graphic design, and video editing. Contributed to approximately 28 projects, creating visually engaging interfaces, brand identities, and digital content. Experienced in guiding junior designers and currently expanding expertise in AI-assisted web development.",
     "portfolioUrl": "https://yashbdev.github.io/",
     "professionalDesignExperience": "5+ years",
     "employment": {
@@ -13,15 +12,26 @@
       "end": "Present"
     },
     "education": null,
-    "developmentExperience": "Emerging AI-assisted development and vibe coding skills. Building responsive web interfaces with HTML, CSS, JavaScript, React, and AI coding tools. The 5+ years refers to professional design experience."
+    "developmentExperience": "Yash is expanding his skills in AI-assisted web development, HTML, CSS, JavaScript fundamentals, and modern AI-powered development tools through hands-on projects. The 5+ years of professional experience are in design.",
+    "primaryRole": "UI/UX Designer",
+    "approximateCompletedProjects": 28,
+    "softSkills": [
+      "Creative Problem Solving",
+      "Attention to Detail",
+      "Team Collaboration",
+      "Time Management",
+      "Adaptability & Continuous Learning"
+    ]
   },
   "contact": {
     "email": "yb500789@gmail.com",
-    "phone": "+91 9350708106",
-    "location": "SachTech Solution Pvt. Ltd., C-86, Phase 7, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055, India",
+    "phone": "+91 93507 08106",
+    "location": "Mohali, Punjab, India",
     "instagram": "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
     "linkedin": "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    "resumeNote": "The public resume download currently points to a placeholder. Education and qualifications are unverified."
+    "resumeNote": "The current public resume is available for preview and download. The revised A4 edition is pending.",
+    "officeAddress": "SachTech Solution Pvt. Ltd., C-86, Phase 7, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055, India",
+    "resumeUrl": "https://yashbdev.github.io/assets/Yash-Bhardwaj-Resume-2026.pdf"
   },
   "skills": [
     {

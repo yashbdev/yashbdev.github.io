@@ -37,6 +37,7 @@
   let blurResetTimer = null;
   let resultHoldTimer = null;
   let shootingStarTimer = null;
+  let shootingStarAnim = null;
   let isShootingStarActive = false;
 
   const shootingStarEl = stageEl.querySelector('[data-shooting-star]');
@@ -156,8 +157,15 @@
       { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
     );
 
+    shootingStarAnim = anim;
     const finish = () => {
+      if (shootingStarAnim === anim) shootingStarAnim = null;
       isShootingStarActive = false;
+      syncShootingStarLifecycle(
+        document.hidden ||
+          document.documentElement.classList.contains('resume-modal-open') ||
+          !stageInViewport
+      );
     };
     anim.onfinish = finish;
     anim.oncancel = finish;
@@ -168,12 +176,31 @@
       clearTimeout(shootingStarTimer);
       shootingStarTimer = null;
     }
+    if (!stageInViewport || document.hidden || prefersReducedMotion()) return;
     const delay = initialDelayMs !== null ? initialDelayMs : 6000 + Math.random() * 6000;
     shootingStarTimer = setTimeout(() => {
       shootingStarTimer = null;
       launchShootingStar();
       scheduleNextShootingStar();
     }, delay);
+  }
+
+  function syncShootingStarLifecycle(paused) {
+    if (paused || prefersReducedMotion() || !shootingStarEl) {
+      if (shootingStarTimer) {
+        clearTimeout(shootingStarTimer);
+        shootingStarTimer = null;
+      }
+      if (shootingStarAnim) {
+        shootingStarAnim.cancel();
+        shootingStarAnim = null;
+        isShootingStarActive = false;
+      }
+      return;
+    }
+    if (!shootingStarTimer && !isShootingStarActive) {
+      scheduleNextShootingStar(2200);
+    }
   }
 
   function clamp(val, min, max) {
@@ -495,7 +522,9 @@
     const modalOpen = document.documentElement.classList.contains('resume-modal-open');
     const hiddenTab = document.hidden;
 
-    stageEl.classList.toggle('is-stage-paused', hiddenTab || modalOpen || !stageInViewport);
+    const stagePaused = hiddenTab || modalOpen || !stageInViewport;
+    stageEl.classList.toggle('is-stage-paused', stagePaused);
+    syncShootingStarLifecycle(stagePaused);
 
     if (!launcherEl) return;
     const launcherRect = launcherEl.getBoundingClientRect();
@@ -799,7 +828,6 @@
 
   function init() {
     populateCosmicStars();
-    scheduleNextShootingStar(2200);
 
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync, { passive: true });
@@ -832,8 +860,18 @@
       clearTimeout(blurResetTimer);
       clearTimeout(resultHoldTimer);
       clearTimeout(shootingStarTimer);
+      shootingStarTimer = null;
+      if (shootingStarAnim) {
+        shootingStarAnim.cancel();
+        shootingStarAnim = null;
+      }
+      isShootingStarActive = false;
       scrollRafId = null;
       gazeRafId = null;
+    });
+
+    window.addEventListener('pageshow', () => {
+      scheduleSync();
     });
 
     if (window.visualViewport) {

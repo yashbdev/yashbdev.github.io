@@ -698,6 +698,11 @@
               : renderCaseStudySections()
       }
 
+      ${project.reviewSections.map((section, index) => `
+        <section class="cs-section cs-reveal" aria-labelledby="cs-review-${index}">
+          <h2 id="cs-review-${index}">${escapeHtml(section.heading)}</h2>
+          <div class="cs-surface-box"><p class="cs-lead">${escapeHtml(section.text)}</p></div>
+        </section>`).join('')}
       <section class="cs-section cs-reveal" aria-labelledby="cs-cta-title">
         <div class="cs-cta-card">
           <h2 id="cs-cta-title">${escapeHtml(project.cta.heading)}</h2>
@@ -837,6 +842,7 @@
   const openFsBtn = root.querySelector('[data-open-fullscreen]');
   const closeFsBtn = root.querySelector('[data-close-fullscreen]');
   let modalScale = 100;
+  const maxModalScale = project.title === 'FYLEMYSTYLE' ? 400 : 250;
 
   function getModalBaseWidth() {
     const ratio =
@@ -849,12 +855,12 @@
   }
 
   function applyModalZoom(next) {
-    modalScale = Math.min(250, Math.max(100, next));
+    modalScale = Math.min(maxModalScale, Math.max(100, next));
     const baseWidth = getModalBaseWidth();
     modalImg.style.width = `${Math.round(baseWidth * (modalScale / 100))}px`;
     modalLabel.textContent = `${modalScale}%`;
     modalOutBtn.disabled = modalScale <= 100;
-    modalInBtn.disabled = modalScale >= 250;
+    modalInBtn.disabled = modalScale >= maxModalScale;
   }
 
   function openLightbox(customSrc = null, customAlt = null, customTitle = null) {

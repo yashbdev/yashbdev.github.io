@@ -165,6 +165,20 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "Working Implementations",
+        "text": "Responsive grids rearrange the gallery. Shared case-study pages provide fullscreen zoom controls. The FAQ navigator synchronizes hover, tap, and keyboard selection. Scroll moves the robot into its contact stage; pointer tracking animates its gaze while galaxy layers and shooting stars run independently."
+      },
+      {
+        "heading": "Integration Decisions",
+        "text": "The résumé viewer renders the public PDF and downloads the same file. EmailJS handles contact submissions after validation. The browser sends chat history to a Cloudflare Worker, which holds the Gemini credential and applies limits. The service worker caches pages for offline reading; online services still require connectivity."
+      },
+      {
+        "heading": "Practical Learning",
+        "text": "AI-assisted development is an emerging skill. This portfolio provides hands-on practice with layout, event handling, API failures, and cache versions. The 5+ years of professional experience refer to design."
+      }
+    ],
   },
   'video-editing': {
     layout: 'video',
@@ -242,9 +256,9 @@ window.PORTFOLIO_CASE_STUDIES = {
     visualPreviews: [
       {
         num: '05',
-        heading: 'Video Showcase Preview',
+        heading: "Video Showcase Preview · Still Preview",
         supportingText:
-          'Curated overview highlighting editing styles across Spiritual Story, Horror Story, Emotional Short, Motivational, and Cinematic Travel edits.',
+          "Visual presentation board. Open the image to inspect composition and visual tone. Playable footage is pending.",
         image: '../../assets/video-showcase-preview.jpg',
         alt: 'Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails',
         modalTitle: 'Video Showcase Preview',
@@ -253,9 +267,9 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         num: '06',
-        heading: 'Color Grading & Post-Production Transformation',
+        heading: "Color Grading & Post-Production Transformation · Still Preview",
         supportingText:
-          'Comparing ungraded flat footage against the finished cinematic color grade, contrast shaping, and atmospheric tone.',
+          "Visual presentation board. Open the image to inspect composition and visual tone. Playable footage is pending.",
         image: '../../assets/video-before-after.jpg',
         alt: 'Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish',
         modalTitle: 'Before & After Color Grade Preview',
@@ -269,6 +283,16 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "Available Samples",
+        "text": "The boards below are still visual previews. Playable video integration is pending an approved exported sample."
+      },
+      {
+        "heading": "Editing Decisions",
+        "text": "Shot selection and sequence establish the story. Motion graphics explain or emphasize an idea; transitions connect shots. Color correction balances exposure before grading creates a consistent tone. Audio synchronization aligns speech, cuts, and music. These skills need a playable sample for evaluation."
+      }
+    ],
   },
   'logo-design': {
     layout: 'branding',
@@ -364,7 +388,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     applications: {
       heading: 'Brand Applications',
       supportingText:
-        'Real-world corporate stationery and identity collateral showcasing logo placement across print and digital touchpoints.',
+        "Conceptual application mockups showing placement and scale across packaging, stationery, pet-care products, and awards.",
       image: '../../assets/logo-brand-applications.jpg?v=2',
       alt: 'Combined brand applications showcase featuring STYLISTIC apparel packaging, TravelMedVault stationery, PrimePet Looks pet care packaging, and TROPHY QR crystal and metal awards',
       caption:
@@ -376,6 +400,16 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "Identity Details",
+        "text": "STYLISTIC pairs a hanger and color bars with spaced uppercase lettering. TravelMedVault combines a blue mixed-case wordmark, stethoscope, yellow pulse, and keyhole. PrimePet Looks contains a paw in a gold diamond with contrasting serif and script lettering. TROPHY QR frames its square motif with antlers, a shield, and a serif wordmark."
+      },
+      {
+        "heading": "Applications & Scope",
+        "text": "The application board places the marks on apparel packaging, stationery, pet-care packaging, and awards. These are conceptual mockups. Client commissioning, production use, and QR scanning behavior require verification."
+      }
+    ],
   },
   therapy: {
     indexLabel: 'FEATURED PROJECT / 01',
@@ -390,9 +424,9 @@ window.PORTFOLIO_CASE_STUDIES = {
     heroAlt:
       'THERAPY mobile app showcase featuring Body Impact organ analysis, Health Dashboard vitals, and Stress Response & Coping screens',
     overview:
-      'Therapy is a holistic wellness application designed to connect physical health, emotional well-being, nutrition, and daily lifestyle habits through a personalized digital experience.',
+      "Therapy is a wellness mobile UI design bringing a biometric dashboard, stress reflection, and Body Impact Explorer into one presentation.",
     challenge:
-      'Physical vitals, stress indicators, emotional check-ins, and nutrition or lifestyle habits are often scattered across separate apps, making it difficult for people to see how daily choices affect both mental and physical health together.',
+      "The design challenge is to show dense biometric information alongside reflective tasks while keeping labels, units, and time frames understandable.",
     solution:
       'A unified dark-mode mobile experience that pairs a comprehensive biometric dashboard with guided stress reflection, an interactive organ-level Body Impact Explorer, and optional personalized food, breathwork, and mood guidance.',
     features: [
@@ -431,7 +465,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       pillars: [
         {
           heading: 'Visual Design Direction',
-          text: 'Deep charcoal surfaces paired with crisp white typography and selective status accents keep dense biometric metrics calm, legible, and free from visual fatigue.',
+          text: "Deep charcoal surfaces paired with crisp white typography and selective status accents keep dense biometric metrics calm, legible, and organized into distinct groups.",
         },
         {
           heading: 'Information Hierarchy',
@@ -439,7 +473,7 @@ window.PORTFOLIO_CASE_STUDIES = {
         },
         {
           heading: 'User Experience Considerations',
-          text: 'Single-prompt check-in screens reduce emotional friction, and clear confirmation toggles put personalization firmly in the user’s control.',
+          text: "Single-prompt check-in screens focus attention on one response, and clear confirmation toggles put personalization firmly in the user’s control.",
         },
       ],
       processSteps: [
@@ -468,6 +502,24 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "My Role & Responsibilities",
+        "text": "UI/UX Designer. The portfolio shows dashboard composition, the Stress Response & Coping screens, and Body Impact Explorer. Detailed ownership of research and delivery remains to be documented."
+      },
+      {
+        "heading": "Design Challenges",
+        "text": "Biometric readings describe a moment; the stress check-in asks about two weeks. Keeping the time frame and units beside each value helps distinguish these tasks."
+      },
+      {
+        "heading": "Design Decisions",
+        "text": "The dashboard gives heart and sleep readings prominence before secondary metrics. A dedicated question view with progress keeps reflection focused. Organ selection supplies context for Body Impact details. Optional guidance appears after the summary, giving visitors a choice about personalization."
+      },
+      {
+        "heading": "Key Learnings",
+        "text": "Metric labels and time frames carry meaning alongside color. A useful next evaluation would ask visitors to explain a reading and find the next question. Medical validation and usability results are unverified."
+      }
+    ],
   },
   'apex-agency': {
     indexLabel: 'FEATURED PROJECT / 02',
@@ -482,11 +534,11 @@ window.PORTFOLIO_CASE_STUDIES = {
     heroAlt:
       'APEX Agency luxury black and gold mobile app showcase featuring navigation drawer, September Performance Overview, August Leaderboard, and splash screen',
     overview:
-      'APEX Agency is an elite agency performance and leadership mobile platform built around Legacy, Leadership, and Excellence—uniting real-time sales performance, market breakdowns, team communication, and competitive leaderboards in a disciplined black-and-gold experience.',
+      "APEX Agency is a mobile dashboard UI design showing a performance overview, market breakdown, team navigation, and leaderboard. The figures and names are illustrative.",
     challenge:
       'High-performing agency teams often track sales volume, market segments, team communication, and leaderboard rankings across fragmented tools, reducing daily clarity and momentum.',
     solution:
-      'A unified dark-and-gold mobile platform pairing a September Performance Overview dashboard, Market Breakdown metrics, live August Leaderboards, and structured Home, Chat, Leaderboard, and Profile navigation.',
+      "A black-and-gold screen system groups the monthly overview, market table, and ranked leaderboard with structured navigation.",
     features: [
       {
         title: 'Performance Overview Dashboard',
@@ -560,6 +612,24 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "My Role & Responsibilities",
+        "text": "UI/UX Designer. Presented work includes dashboard hierarchy, a market table, navigation drawer, and leaderboard composition. Specific team responsibilities require confirmation."
+      },
+      {
+        "heading": "Project Objectives & Challenges",
+        "text": "Make monthly trends, market totals, and individual rankings distinguishable. The chart establishes the overview; metric cards and table rows support closer comparison."
+      },
+      {
+        "heading": "Design Decisions",
+        "text": "Consistent table columns align volume, deals, and share. Podium trophies emphasize the first three ranks, while labeled rows continue the ranking. The drawer groups dashboard, communication, leaderboard, and profile destinations. Visible month labels distinguish the September dashboard from the August leaderboard."
+      },
+      {
+        "heading": "Key Learnings",
+        "text": "A trophy establishes emphasis; names, ranks, and amounts explain the comparison. All displayed figures and names are illustrative. Production data connections and business results are unverified."
+      }
+    ],
   },
   'fyle-my-style': {
     indexLabel: 'FEATURED PROJECT / 03',
@@ -623,7 +693,7 @@ window.PORTFOLIO_CASE_STUDIES = {
         },
         {
           heading: 'User Experience Considerations',
-          text: 'Fast account dropdown access (My Cart, Wishlist, Settings) and scannable category grids minimize clicks while browsing.',
+          text: "Fast account dropdown access (My Cart, Wishlist, Settings) and scannable category grids group related browsing choices.",
         },
       ],
       processSteps: [
@@ -652,5 +722,23 @@ window.PORTFOLIO_CASE_STUDIES = {
       label: "Let's Work Together",
       href: '../../#contact-title',
     },
+    reviewSections: [
+      {
+        "heading": "My Role & Responsibilities",
+        "text": "UI/UX Designer. The displayed work covers the landing page, Shop header and account dropdown, and category directory. The original brief and detailed ownership require confirmation."
+      },
+      {
+        "heading": "Design Objectives",
+        "text": "Balance a large editorial introduction with faster scanning in Shop and category views. The golden-dress hero establishes the visual direction; repeated category tiles distribute attention across destinations."
+      },
+      {
+        "heading": "Design Decisions",
+        "text": "Shop, Feed, Leaders, and Chat remain in the header. My Account, My Cart, Wishlist, Settings, and Logout share one profile dropdown. Text labels give the circular category icons a clear destination. Dark surfaces, gold accents, and repeated motifs connect the pages."
+      },
+      {
+        "heading": "Key Learnings",
+        "text": "The introduction and directory need different reading speeds. Inspect the original composite using Fullscreen Preview and zoom. The available 1024-pixel image limits how much fine text can be recovered."
+      }
+    ],
   },
 };
