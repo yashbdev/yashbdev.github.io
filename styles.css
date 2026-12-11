@@ -411,10 +411,29 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   width: 100%;
   height: auto;
   aspect-ratio: 780 / 640;
-  border: 1px solid rgba(49, 207, 255, 0.16);
+  border: 0;
   border-radius: calc(30 * var(--u));
   background: #e8eaed;
   filter: invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%);
+}
+.location-section {
+  position: relative;
+  border-radius: calc(30 * var(--u));
+  overflow: hidden;
+  box-shadow: 0 0 28px rgba(49, 207, 255, 0.12);
+  transition: transform 280ms var(--motion-ease), box-shadow 280ms var(--motion-ease);
+}
+.location-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: max(1.5px, 2 * var(--u));
+  background: linear-gradient(135deg, rgba(125, 226, 255, 0.85), rgba(49, 207, 255, 0.28) 50%, rgba(125, 226, 255, 0.72));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  pointer-events: none;
 }
 .contact-content h2 { text-transform: uppercase; }
 .contact-content > p { margin-top: calc(20 * var(--u)); color: #B5B5B5; font: 400 max(14px, 16 * var(--u))/1.63636 var(--ui); }
@@ -714,8 +733,14 @@ h2, h3 { font: 500 max(19px, 30 * var(--u))/1.2666667 var(--display); }
   .about.is-revealed, .contact.is-revealed {
     animation: portfolio-fade 520ms var(--motion-ease);
   }
-  .skill-card.is-revealed {
-    animation: portfolio-rise 450ms var(--motion-ease);
+  .skill-card.is-revealed, .location-section.is-revealed {
+    animation: portfolio-rise 480ms var(--motion-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .location-section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 38px rgba(49, 207, 255, 0.24);
+    }
   }
 
   .cv-button, .send-button, .social-link {

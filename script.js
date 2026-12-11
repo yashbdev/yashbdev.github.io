@@ -267,7 +267,7 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
     }
   }, { rootMargin: '0px 0px -28px 0px' });
 
-  document.querySelectorAll('.about, .skill-card, .contact').forEach((section) => {
+  document.querySelectorAll('.about, .skill-card, .contact, .location-section').forEach((section) => {
     revealObserver.observe(section);
   });
 }
