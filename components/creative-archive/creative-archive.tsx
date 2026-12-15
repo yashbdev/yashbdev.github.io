@@ -1,6 +1,7 @@
 import { archiveBrand, archiveCategories, archiveHeading } from "../../content/creative-archive";
 import { ArchiveBox } from "./archive-box";
 import { ArchiveCard } from "./archive-card";
+import { ArchiveBehavior } from "./archive-behavior";
 import "./creative-archive.css";
 
 /** Replaces the former "Highlights from recent projects" section. */
@@ -16,6 +17,7 @@ export function CreativeArchive() {
             <ArchiveCard key={category.id} category={category} index={index} />
           ))}
         </ArchiveBox>
+        <ArchiveBehavior />
       </div>
     </section>
   );

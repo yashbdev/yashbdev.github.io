@@ -18,17 +18,19 @@ export function ArchiveCard({ category, index }: { category: ArchiveCategory; in
             <h3 className="ca-card-title" id={labelId}>{category.title}</h3>
             <ArchiveIconSvg icon={category.icon} />
           </header>
-          <p className="ca-card-sub">{category.subtitle}</p>
-          <ul className="ca-card-links">
-            {category.projects.map((project) => (
-              <li key={project.href}>
-                <a className="ca-card-link project-case-study-link" href={project.href} aria-label={project.ariaLabel}>
-                  <span>{project.cta}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="ca-card-more">
+            <p className="ca-card-sub">{category.subtitle}</p>
+            <ul className="ca-card-links">
+              {category.projects.map((project) => (
+                <li key={project.href}>
+                  <a className="ca-card-link project-case-study-link" href={project.href} aria-label={project.ariaLabel}>
+                    <span>{project.cta}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <span className="ca-card-back" aria-hidden="true" />
         <span className="ca-card-top" aria-hidden="true" />

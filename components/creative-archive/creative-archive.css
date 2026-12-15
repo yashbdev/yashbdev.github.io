@@ -20,14 +20,16 @@
   --rise: calc(8 * var(--k));          /* how far each card stands above the floor */
   --phi: 14deg;                        /* angle of each card toward the viewer */
   --lean: -2deg;
+  --pop: calc(9 * var(--k));            /* extra lift of the active card */
+  --phi-on: 36deg;                     /* angle of the active card toward the viewer */
   --lid-angle: 0deg;
   --tilt: -27deg;
   --turn: -38deg;
   --ax: calc(-6 * var(--k));            /* centres the projected box in the scene */
-  --ay: calc(63 * var(--k));
+  --ay: calc(55 * var(--k));
 
   position: relative;
-  height: calc(100 * var(--k));
+  height: calc(91 * var(--k));
   perspective: calc(230 * var(--k));
   perspective-origin: 50% 25%;
 }
@@ -41,7 +43,7 @@
   transform-style: preserve-3d;
   transform: rotateX(var(--tilt)) rotateY(var(--turn));
 }
-.ca-stage[data-lid="open"] { --lid-angle: 104deg; }
+.ca-stage[data-lid="open"] { --lid-angle: 134deg; }
 /* Closed: the cards sit on the floor, fully inside the box. */
 .ca-stage[data-lid="closed"] { --rise: 0px; }
 
@@ -87,7 +89,9 @@
 .ca-rim-e { right: 0; top: 0; bottom: 0; width: var(--t); box-shadow: inset 1px 0 0 rgba(0, 217, 255, .55); }
 
 /* ---- Lid: hinged on the back top edge; rotateX lifts the front edge ---- */
-.ca-lid { transform: translate3d(0, calc(var(--h) / -2 - .5px), calc(var(--d) / -2)) rotateX(var(--lid-angle)); }
+.ca-lid { transform: translate3d(0, calc(var(--h) / -2 - .5px), calc(var(--d) / -2)) rotateX(var(--lid-angle)); transition: transform 1.15s cubic-bezier(.22, .7, .2, 1) .1s; }
+/* Armed: lid is closed and waiting for the section to scroll into view (no transition yet). */
+.ca-stage[data-phase="armed"] .ca-lid, .ca-stage[data-phase="armed"] .ca-slot { transition: none; }
 .ca-lid-top   { width: calc(var(--w) + 2 * var(--o)); height: calc(var(--d) + 2 * var(--o)); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(-1 * var(--o))) rotateX(90deg); background: linear-gradient(180deg, #1c2026, #101216); box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .32); }
 .ca-lid-under { width: calc(var(--w) + 2 * var(--o)); height: calc(var(--d) + 2 * var(--o)); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), 0, calc(-1 * var(--o))) rotateX(90deg); background: linear-gradient(0deg, #181c22 0%, #0e1115 55%, #0b0d10 100%); box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .34), inset 0 calc(-3 * var(--k)) calc(5 * var(--k)) rgba(0, 217, 255, .05); }
 .ca-lid-front { width: calc(var(--w) + 2 * var(--o)); height: var(--lt); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(var(--d) + var(--o))); background: #14171c; box-shadow: inset 0 1px 0 rgba(0, 217, 255, .6), inset 0 0 0 1px rgba(0, 217, 255, .2); }
@@ -114,13 +118,24 @@
   margin: calc(-1 * var(--ch)) 0 0 calc(var(--cw) / -2);
   transform-style: preserve-3d;
   transform-origin: 50% 100%;
-  transform: translate3d(var(--x), calc(var(--h) / 2 - var(--t) - var(--lift)), 0) rotateZ(var(--lean)) rotateY(calc(90deg - var(--phi)));
-  transition: transform .3s cubic-bezier(.2, .65, .3, 1);
+  transform: translate3d(var(--x), calc(var(--h) / 2 - var(--t) - var(--lift)), 0) rotateZ(var(--lean)) rotateY(calc(90deg - var(--phi))) scale(var(--s, 1));
+  transition: transform .42s cubic-bezier(.2, .7, .25, 1);
 }
-/* Interim reach for the links hidden behind the front wall (refined in the interaction phase). */
-.ca-stage[data-lid="open"] .ca-slot:hover,
-.ca-stage[data-lid="open"] .ca-slot:has(:focus-visible) { --lift: calc(var(--rise) + 7 * var(--k)); }
-@media (hover: none) { .ca-stage[data-lid="open"] .ca-slot { --lift: calc(var(--rise) + 5 * var(--k)); } }
+/* Entrance: cards rise out of the box one after another once the lid is moving. */
+.ca-stage[data-phase="opening"] .ca-slot { transition: transform .85s cubic-bezier(.2, .7, .25, 1) calc(.55s + var(--i) * .09s); }
+
+/* Active card (hover, keyboard focus, or tapped): lifts clear of the box, turns toward the
+   viewer and grows enough to read. Only while the lid is open. */
+.ca-stage[data-lid="open"] .ca-slot[data-active] {
+  --lift: calc(var(--rise) + var(--pop));
+  --phi: var(--phi-on);
+  --s: 1.14;
+  z-index: 2;
+}
+@media (hover: hover) {
+  .ca-stage[data-lid="open"] .ca-slot:hover,
+  .ca-stage[data-lid="open"] .ca-slot:has(:focus-visible) { --lift: calc(var(--rise) + var(--pop)); --phi: var(--phi-on); --s: 1.14; }
+}
 
 .ca-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
 .ca-card-face {
@@ -135,6 +150,7 @@
   background: linear-gradient(160deg, #181b21 0%, #0c0e12 55%, #08090b 100%);
   color: #ebebeb;
   overflow: hidden;
+  transition: filter .35s ease, box-shadow .35s ease;
 }
 /* Metallic accent bevel around the face */
 .ca-card-face::before {
@@ -168,6 +184,18 @@
 .ca-card-no { font: 500 max(9px, 1.2 * var(--k))/1 var(--display); letter-spacing: .08em; opacity: .9; }
 .ca-card-title { flex: 1; margin: 0; font: 500 max(9.5px, 1.55 * var(--k))/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
 .ca-icon { flex: none; width: max(16px, 2.3 * var(--k)); height: max(16px, 2.3 * var(--k)); }
+.ca-card-more { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; opacity: 0; transform: translateY(calc(.8 * var(--k))); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .25, 1); }
+.ca-slot[data-active] .ca-card-more { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+@media (hover: hover) {
+  .ca-stage[data-lid="open"] .ca-slot:hover .ca-card-more { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+}
+.ca-slot:has(:focus-visible) .ca-card-more { opacity: 1; transform: none; pointer-events: auto; }
+/* While one card is active the others step back. The filter sits on the flat face so the 3D stays intact. */
+.ca-stage[data-active] .ca-slot:not([data-active]) .ca-card-face { filter: brightness(.5) saturate(.7); }
+@media (hover: hover) {
+  .ca-cards:has(.ca-slot:hover) .ca-slot:not(:hover):not([data-active]) .ca-card-face { filter: brightness(.5) saturate(.7); }
+}
+.ca-slot[data-active] .ca-card-face { box-shadow: 0 0 calc(2.2 * var(--k)) color-mix(in srgb, var(--accent) 45%, transparent); }
 .ca-card-sub { position: relative; z-index: 1; margin: calc(.8 * var(--k)) 0 0; font: 400 max(9px, 1.25 * var(--k))/1.35 var(--body); color: #a9b2bc; }
 .ca-card-links { position: relative; z-index: 1; margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: calc(.4 * var(--k)); }
 .ca-card-link { display: flex; justify-content: space-between; gap: .5em; padding: calc(.5 * var(--k)) 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); font: 500 max(9px, 1.1 * var(--k))/1.3 var(--ui); color: var(--accent); text-decoration: none; }
@@ -176,6 +204,8 @@
 /* ---- Tablet ---- */
 @media (max-width: 1100px) {
   .ca-scene { --tilt: -28deg; }
+  .ca-scene { --ax: calc(-7.5 * var(--k)); --ay: calc(59 * var(--k)); height: calc(95 * var(--k)); }
+  .ca-stage[data-lid="open"] { --lid-angle: 106deg; }
 }
 
 /* ---- Mobile: shorter box, turned further so the cards face the viewer ---- */
@@ -188,12 +218,18 @@
     --turn: -52deg;
     --tilt: -30deg;
     --phi: 10deg;
+    --ay: calc(55 * var(--k));
+    height: calc(91 * var(--k));
   }
+  .ca-stage[data-lid="open"] { --lid-angle: 116deg; }
   .ca-brand { letter-spacing: .18em; gap: .8em; font-size: max(6.5px, .95 * var(--k)); }
   .ca-card-face { padding: calc(1.3 * var(--k)) calc(1.5 * var(--k)); }
   .ca-card-head { gap: calc(.9 * var(--k)); }
 }
 
+/* Reduced motion: no lid swing, no travel; the reveal is a plain fade. */
 @media (prefers-reduced-motion: reduce) {
-  .ca-slot { transition: none; }
+  .ca-lid, .ca-slot, .ca-stage[data-phase] .ca-slot { transition: none; }
+  .ca-card-more { transform: none; transition: opacity .15s linear; }
+  .ca-slot[data-active], .ca-stage[data-lid="open"] .ca-slot:hover { --s: 1; }
 }
