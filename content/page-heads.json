@@ -1,0 +1,981 @@
+{
+  "home": {
+    "title": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+    "canonical": "https://yashbdev.github.io/",
+    "meta": {
+      "description": "Yash Bhardwaj — UI/UX designer, graphic designer and video editor. Explore the creative design portfolio, case studies, skills, and contact.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "thumbnail": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+      "og:type": "website",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+      "og:description": "Explore the creative design portfolio of Yash Bhardwaj: UI/UX design case studies (THERAPY, APEX Agency, FyleMyStyle), graphic design, video editing, and AI-assisted development.",
+      "og:url": "https://yashbdev.github.io/",
+      "og:image": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+      "og:image:secure_url": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "1009",
+      "og:image:alt": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+      "twitter:description": "Explore the creative design portfolio of Yash Bhardwaj: UI/UX design case studies, graphic design, video editing, and AI-assisted development.",
+      "twitter:image": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+      "twitter:image:alt": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+      "theme-color": "#111111",
+      "portfolio-chat-api": "https://yash-portfolio-chat.yash-bhardwaj-portfolio.workers.dev/api/chat"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "styles.css?v=7",
+      "assistant.css?v=6",
+      "pwa.css?v=2",
+      "resume-modal.css?v=3",
+      "faq-navigator.css?v=2",
+      "robot-stage.css?v=10"
+    ],
+    "scripts": [
+      "https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js",
+      "pwa.js?v=2",
+      "script.js?v=8",
+      "resume-modal.js?v=3",
+      "faq-navigator.js?v=2",
+      "assistant.js?v=16",
+      "robot-stage.js?v=7"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://yashbdev.github.io/#person",
+          "name": "Yash Bhardwaj",
+          "url": "https://yashbdev.github.io/",
+          "image": "https://yashbdev.github.io/assets/hero-designer.png",
+          "jobTitle": "UI/UX Designer | Graphic Designer | Video Editor",
+          "description": "Multidisciplinary creative specializing in UI/UX design, graphic design, and video editing, currently learning AI-assisted web development.",
+          "email": "mailto:yb500789@gmail.com",
+          "telephone": "+91 93507 08106",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Mohali",
+            "addressRegion": "Punjab",
+            "addressCountry": "IN"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "SachTech Solution Pvt. Ltd."
+          },
+          "knowsAbout": [
+            "UI/UX Design",
+            "Graphic Design",
+            "Video Editing",
+            "AI-Assisted Development",
+            "Figma",
+            "Adobe XD",
+            "Adobe Photoshop",
+            "Adobe Illustrator",
+            "Adobe Premiere Pro",
+            "Adobe After Effects",
+            "React"
+          ],
+          "sameAs": [
+            "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
+            "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://yashbdev.github.io/#website",
+          "name": "Yash Bhardwaj Design Portfolio",
+          "alternateName": [
+            "Yash Bhardwaj",
+            "Yash Bhardwaj UI/UX Designer",
+            "Yash Bhardwaj Creative Portfolio"
+          ],
+          "url": "https://yashbdev.github.io/",
+          "inLanguage": "en",
+          "author": {
+            "@id": "https://yashbdev.github.io/#person"
+          },
+          "publisher": {
+            "@id": "https://yashbdev.github.io/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://yashbdev.github.io/#webpage",
+          "url": "https://yashbdev.github.io/",
+          "name": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
+          "isPartOf": {
+            "@id": "https://yashbdev.github.io/#website"
+          },
+          "mainEntity": {
+            "@id": "https://yashbdev.github.io/#person"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "@id": "https://yashbdev.github.io/#primaryimage",
+            "url": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+            "contentUrl": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
+            "width": 1024,
+            "height": 1009,
+            "caption": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio"
+          },
+          "hasPart": [
+            {
+              "@type": "CreativeWork",
+              "name": "Logo & Brand Identity — Graphic Design & Branding",
+              "url": "https://yashbdev.github.io/projects/logo-design/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "Video Editing & Motion Graphics — Production Portfolio",
+              "url": "https://yashbdev.github.io/projects/video-editing/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "Design & Development Workspace — Web & AI Showcase",
+              "url": "https://yashbdev.github.io/projects/design-development/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "THERAPY — Health & Wellness Mobile App Case Study",
+              "url": "https://yashbdev.github.io/projects/therapy/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "APEX Agency — Performance & Leadership App Case Study",
+              "url": "https://yashbdev.github.io/projects/apex-agency/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "FyleMyStyle — Fashion & E-Commerce Web Case Study",
+              "url": "https://yashbdev.github.io/projects/fyle-my-style/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://yashbdev.github.io/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What services do you offer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "I offer UI/UX design, graphic design, video editing, and AI-assisted development, creating visually engaging and user-focused digital experiences."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do you start a new project?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "I begin by understanding your goals, target audience, and requirements. Then, I explore creative directions and develop a solution tailored to your needs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does a project take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Project timelines depend on complexity, requirements, and feedback. I establish a clear timeline before starting to ensure a smooth workflow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you redesign an existing app or website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, I can redesign existing digital products to improve usability, visual appeal, accessibility, and overall user experience."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you use AI in your creative and development process?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, I integrate AI-powered tools into design, video editing, and development workflows to improve efficiency, explore creative possibilities, and build functional digital solutions."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "apex-agency": {
+    "title": "APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/apex-agency/",
+    "meta": {
+      "description": "UI/UX case study for APEX Agency by Yash Bhardwaj: a luxury black-and-gold agency performance, market breakdown, and leadership mobile app.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj",
+      "og:description": "Explore Yash Bhardwaj's UI/UX case study for APEX Agency — luxury black-and-gold agency performance analytics, market breakdown, and team leaderboards.",
+      "og:url": "https://yashbdev.github.io/projects/apex-agency/",
+      "og:image": "https://yashbdev.github.io/assets/apex-agency-hero.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1376",
+      "og:image:height": "768",
+      "og:image:alt": "APEX Agency luxury black and gold mobile app UI/UX showcase by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj",
+      "twitter:description": "Explore Yash Bhardwaj's UI/UX case study for APEX Agency — performance dashboard, market breakdown, and August leaderboard.",
+      "twitter:image": "https://yashbdev.github.io/assets/apex-agency-hero.jpg",
+      "twitter:image:alt": "APEX Agency luxury black and gold mobile app UI/UX showcase by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=4",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/apex-agency/#case-study",
+          "name": "APEX Agency — Agency Performance & Leadership App Case Study",
+          "headline": "APEX Agency — Building systems and leaders that outlast us.",
+          "description": "Luxury black-and-gold mobile UI/UX case study uniting sales performance overviews, market breakdowns, team communication, and competitive leaderboards.",
+          "url": "https://yashbdev.github.io/projects/apex-agency/",
+          "image": "https://yashbdev.github.io/assets/apex-agency-hero.jpg",
+          "genre": "Agency Performance & Leadership App UI/UX Design",
+          "keywords": [
+            "Yash Bhardwaj",
+            "UI/UX Case Study",
+            "APEX Agency",
+            "Mobile App Design",
+            "Figma"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "APEX Agency Case Study",
+              "item": "https://yashbdev.github.io/projects/apex-agency/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "design-development": {
+    "title": "Design & Development Workspace — Web & AI Showcase | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/design-development/",
+    "meta": {
+      "description": "Design & Development Workspace by Yash Bhardwaj — combining 5+ years of design experience with modern web development and AI-assisted workflows.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "Design & Development Workspace — Web & AI Showcase | Yash Bhardwaj",
+      "og:description": "Bridging creative design and functional digital experiences through AI-assisted development. Explore tech stack, workflow, and live portfolio implementation by Yash Bhardwaj.",
+      "og:url": "https://yashbdev.github.io/projects/design-development/",
+      "og:image": "https://yashbdev.github.io/assets/design-dev-hero.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "576",
+      "og:image:alt": "Dual-monitor Design & Development Workspace illustration by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Design & Development Workspace — Web & AI Showcase | Yash Bhardwaj",
+      "twitter:description": "Bridging creative design and functional digital experiences through AI-assisted development.",
+      "twitter:image": "https://yashbdev.github.io/assets/design-dev-hero.jpg",
+      "twitter:image:alt": "Design & Development Workspace showcase by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=9",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/design-development/#case-study",
+          "name": "Design & Development Workspace — Design & AI-Assisted Development",
+          "headline": "Bridging creative design and functional digital experiences through AI-assisted development.",
+          "description": "Combining 5+ years of professional design experience with hands-on web development and AI-assisted coding workflows.",
+          "url": "https://yashbdev.github.io/projects/design-development/",
+          "image": [
+            "https://yashbdev.github.io/assets/design-dev-hero.jpg",
+            "https://yashbdev.github.io/assets/design-to-development.jpg",
+            "https://yashbdev.github.io/assets/live-website-showcase.jpg"
+          ],
+          "genre": "Design & AI-Assisted Development",
+          "keywords": [
+            "Yash Bhardwaj",
+            "Design and Development",
+            "AI-Assisted Development",
+            "Figma to Code",
+            "Responsive Web Design",
+            "GitHub Pages",
+            "PWA"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Design & Development Workspace",
+              "item": "https://yashbdev.github.io/projects/design-development/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fyle-my-style": {
+    "title": "FyleMyStyle — Fashion & E-Commerce UI/UX Case Study | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/fyle-my-style/",
+    "meta": {
+      "description": "UI/UX case study for FyleMyStyle by Yash Bhardwaj: a black-and-gold fashion, lifestyle, e-commerce, and social discovery web platform.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "FyleMyStyle — Fashion & E-Commerce UI/UX Case Study | Yash Bhardwaj",
+      "og:description": "Explore Yash Bhardwaj's UI/UX case study for FyleMyStyle — luxury black-and-gold fashion discovery, curated shopping, and category browsing.",
+      "og:url": "https://yashbdev.github.io/projects/fyle-my-style/",
+      "og:image": "https://yashbdev.github.io/assets/fylemystyle-showcase.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "576",
+      "og:image:alt": "FyleMyStyle luxury black and gold fashion website UI/UX showcase by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "FyleMyStyle — Fashion & E-Commerce UI/UX Case Study | Yash Bhardwaj",
+      "twitter:description": "Explore Yash Bhardwaj's UI/UX case study for FyleMyStyle — fashion, lifestyle, e-commerce, and social discovery web platform.",
+      "twitter:image": "https://yashbdev.github.io/assets/fylemystyle-showcase.jpg",
+      "twitter:image:alt": "FyleMyStyle luxury black and gold fashion website UI/UX showcase by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=4",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/fyle-my-style/#case-study",
+          "name": "FyleMyStyle — Fashion, Lifestyle & E-Commerce Web Platform Case Study",
+          "headline": "FyleMyStyle — Style Your World.",
+          "description": "Luxury black-and-gold web UI/UX case study for fashion discovery, curated wishlists, shop controls, and category browsing.",
+          "url": "https://yashbdev.github.io/projects/fyle-my-style/",
+          "image": "https://yashbdev.github.io/assets/fylemystyle-showcase.jpg",
+          "genre": "Fashion, Lifestyle & E-Commerce Web UI/UX Design",
+          "keywords": [
+            "Yash Bhardwaj",
+            "UI/UX Case Study",
+            "FyleMyStyle",
+            "Fashion Web Design",
+            "E-Commerce UI",
+            "Figma"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "FyleMyStyle Case Study",
+              "item": "https://yashbdev.github.io/projects/fyle-my-style/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "logo-design": {
+    "title": "Logo & Brand Identity — Graphic Design & Branding | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/logo-design/",
+    "meta": {
+      "description": "Logo & Brand Identity showcase by Yash Bhardwaj featuring STYLISTIC, TravelMedVault, PrimePet Looks, TROPHY QR logos, sketches, and corporate branding applications.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "Logo & Brand Identity — Graphic Design & Branding | Yash Bhardwaj",
+      "og:description": "Transforming ideas into distinctive and memorable visual identities. Explore STYLISTIC, TravelMedVault, PrimePet Looks, TROPHY QR logos, and brand applications by Yash Bhardwaj.",
+      "og:url": "https://yashbdev.github.io/projects/logo-design/",
+      "og:image": "https://yashbdev.github.io/assets/logo-sketches-showcase.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "768",
+      "og:image:alt": "Logo & Brand Identity concept sketches featuring STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Logo & Brand Identity — Graphic Design & Branding | Yash Bhardwaj",
+      "twitter:description": "Transforming ideas into distinctive and memorable visual identities by Yash Bhardwaj.",
+      "twitter:image": "https://yashbdev.github.io/assets/logo-sketches-showcase.jpg",
+      "twitter:image:alt": "Logo & Brand Identity concept sketches by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=8",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/logo-design/#case-study",
+          "name": "Logo & Brand Identity — Graphic Design & Branding",
+          "headline": "Transforming ideas into distinctive and memorable visual identities.",
+          "description": "A collection of logo designs exploring distinctive visual identities through creative concepts, thoughtful typography, meaningful symbols, and refined compositions.",
+          "url": "https://yashbdev.github.io/projects/logo-design/",
+          "image": [
+            "https://yashbdev.github.io/assets/logo-sketches-showcase.jpg",
+            "https://yashbdev.github.io/assets/logo-stylistic.webp",
+            "https://yashbdev.github.io/assets/logo-travelmedvault.webp",
+            "https://yashbdev.github.io/assets/logo-primepet-looks.webp",
+            "https://yashbdev.github.io/assets/logo-trophy-qr.webp",
+            "https://yashbdev.github.io/assets/logo-brand-applications.jpg"
+          ],
+          "genre": "Graphic Design & Branding",
+          "keywords": [
+            "Yash Bhardwaj",
+            "Logo Design",
+            "Brand Identity",
+            "Graphic Design",
+            "STYLISTIC",
+            "TravelMedVault",
+            "PrimePet Looks",
+            "TROPHY QR",
+            "Adobe Illustrator",
+            "Figma"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Logo & Brand Identity",
+              "item": "https://yashbdev.github.io/projects/logo-design/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "therapy": {
+    "title": "THERAPY — Health & Wellness App UI/UX Case Study | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/therapy/",
+    "meta": {
+      "description": "UI/UX case study for THERAPY, a holistic health and wellness mobile app designed by Yash Bhardwaj featuring a health dashboard, stress coping flows, and Body Impact Explorer.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "THERAPY — Health & Wellness App UI/UX Case Study | Yash Bhardwaj",
+      "og:description": "Explore Yash Bhardwaj's UI/UX case study for THERAPY — combining biometric tracking, stress response reflection, functional nutrition, and Body Impact analysis.",
+      "og:url": "https://yashbdev.github.io/projects/therapy/",
+      "og:image": "https://yashbdev.github.io/assets/therapy-showcase.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "576",
+      "og:image:alt": "THERAPY mobile app UI/UX case study showcase by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "THERAPY — Health & Wellness App UI/UX Case Study | Yash Bhardwaj",
+      "twitter:description": "Explore Yash Bhardwaj's UI/UX case study for THERAPY — health dashboard, stress response coping, and Body Impact Explorer.",
+      "twitter:image": "https://yashbdev.github.io/assets/therapy-showcase.jpg",
+      "twitter:image:alt": "THERAPY mobile app UI/UX case study showcase by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=4",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/therapy/#case-study",
+          "name": "THERAPY — Health & Wellness Mobile App Case Study",
+          "headline": "THERAPY — Awaken your body, calm your mind.",
+          "description": "Holistic wellness mobile app UI/UX case study connecting physical health vitals, emotional well-being, functional nutrition, and lifestyle habits.",
+          "url": "https://yashbdev.github.io/projects/therapy/",
+          "image": "https://yashbdev.github.io/assets/therapy-showcase.jpg",
+          "genre": "Health & Wellness Mobile App UI/UX Design",
+          "keywords": [
+            "Yash Bhardwaj",
+            "UI/UX Case Study",
+            "THERAPY App",
+            "Health and Wellness Mobile App",
+            "Figma"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "THERAPY Case Study",
+              "item": "https://yashbdev.github.io/projects/therapy/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "video-editing": {
+    "title": "Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj",
+    "canonical": "https://yashbdev.github.io/projects/video-editing/",
+    "meta": {
+      "description": "Video Editing & Motion Graphics portfolio showcase by Yash Bhardwaj featuring Premiere Pro, After Effects, color grading, audio sync, and cinematic visual storytelling.",
+      "author": "Yash Bhardwaj",
+      "robots": "index, follow, max-image-preview:large",
+      "og:type": "article",
+      "og:site_name": "Yash Bhardwaj Design Portfolio",
+      "og:locale": "en_US",
+      "og:title": "Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj",
+      "og:description": "Turning raw footage into compelling visual stories. Explore Yash Bhardwaj's video editing, motion graphics, color grading, and post-production workflow.",
+      "og:url": "https://yashbdev.github.io/projects/video-editing/",
+      "og:image": "https://yashbdev.github.io/assets/video-editing-hero.jpg",
+      "og:image:type": "image/jpeg",
+      "og:image:width": "1024",
+      "og:image:height": "576",
+      "og:image:alt": "Video Editing Workspace showcasing multi-track timeline and color grading scopes by Yash Bhardwaj",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj",
+      "twitter:description": "Turning raw footage into compelling visual stories. Video editing and motion graphics by Yash Bhardwaj.",
+      "twitter:image": "https://yashbdev.github.io/assets/video-editing-hero.jpg",
+      "twitter:image:alt": "Video Editing Workspace showcase by Yash Bhardwaj",
+      "theme-color": "#111111"
+    },
+    "links": [
+      {
+        "rel": "manifest",
+        "href": "../../manifest.webmanifest"
+      },
+      {
+        "rel": "icon",
+        "href": "../../favicon.ico?v=2",
+        "sizes": "48x48"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-32x32.png?v=2",
+        "type": "image/png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-16x16.png?v=2",
+        "type": "image/png",
+        "sizes": "16x16"
+      },
+      {
+        "rel": "icon",
+        "href": "../../assets/favicon-192x192.png?v=2",
+        "type": "image/png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "../../assets/apple-touch-icon.png?v=2",
+        "sizes": "180x180"
+      }
+    ],
+    "styles": [
+      "../case-study.css?v=6",
+      "../../pwa.css?v=2"
+    ],
+    "scripts": [
+      "../../pwa.js?v=2",
+      "../case-study-data.js?v=10",
+      "../case-study.js?v=8"
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": "https://yashbdev.github.io/projects/video-editing/#case-study",
+          "name": "Video Editing & Motion Graphics — Production & Creative Editing",
+          "headline": "Turning raw footage into compelling visual stories.",
+          "description": "Engaging video editing, motion graphics, cinematic color grading, audio synchronization, and social media storytelling built in Adobe Premiere Pro and After Effects.",
+          "url": "https://yashbdev.github.io/projects/video-editing/",
+          "image": [
+            "https://yashbdev.github.io/assets/video-editing-hero.jpg",
+            "https://yashbdev.github.io/assets/video-showcase-preview.jpg",
+            "https://yashbdev.github.io/assets/video-before-after.jpg"
+          ],
+          "genre": "Video Production & Creative Editing",
+          "keywords": [
+            "Yash Bhardwaj",
+            "Video Editing",
+            "Motion Graphics",
+            "Color Grading",
+            "Adobe Premiere Pro",
+            "Adobe After Effects",
+            "Short-Form Content"
+          ],
+          "author": {
+            "@type": "Person",
+            "@id": "https://yashbdev.github.io/#person",
+            "name": "Yash Bhardwaj",
+            "url": "https://yashbdev.github.io/"
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://yashbdev.github.io/#website",
+            "url": "https://yashbdev.github.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Yash Bhardwaj Portfolio",
+              "item": "https://yashbdev.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Video Editing & Motion Graphics",
+              "item": "https://yashbdev.github.io/projects/video-editing/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

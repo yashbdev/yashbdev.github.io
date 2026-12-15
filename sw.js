@@ -40,6 +40,7 @@ const CORE_PRECACHE = [
   './projects/case-study-data.js?v=8',
   './projects/case-study-data.js?v=9',
   './projects/case-study.js?v=7',
+  './projects/case-study-render.mjs',
   './projects/case-study.js?v=3',
   './projects/case-study.js?v=4',
   './projects/case-study.js?v=5',

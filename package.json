@@ -4,9 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "dev": "node scripts/static-files.mjs prepare && next dev",
+    "build": "node scripts/static-files.mjs prepare && next build && node scripts/static-files.mjs finalize",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "7.0.2"
   }
 }

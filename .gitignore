@@ -6,3 +6,8 @@
 .vercel/
 .DS_Store
 node_modules/
+.next/
+out/
+public/
+next-env.d.ts
+*.tsbuildinfo
