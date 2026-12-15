@@ -600,7 +600,7 @@ export function renderCaseStudy(project) {
         </div>
         <figure>
           <div class="cs-landscape-frame">
-            <img loading="lazy" src="${escapeHtml(project.wireframes.image)}" alt="${escapeHtml(project.wireframes.alt)}">
+            <img loading="lazy" width="1024" height="576" src="${escapeHtml(project.wireframes.image)}" alt="${escapeHtml(project.wireframes.alt)}">
           </div>
           <figcaption class="cs-caption-note">${escapeHtml(project.wireframes.caption)}</figcaption>
         </figure>

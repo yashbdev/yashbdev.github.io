@@ -107,6 +107,8 @@ async function finalize() {
     throw new Error("The static export is missing its Next.js client chunks");
   }
   await exportWorker(exportDir, paths);
+  // GitHub Pages' Jekyll step drops underscore-prefixed folders (_next, _not-found) without this marker.
+  await writeFile(join(exportDir, ".nojekyll"), "");
 }
 
 switch (process.argv[2]) {
