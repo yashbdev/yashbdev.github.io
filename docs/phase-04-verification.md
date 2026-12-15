@@ -92,9 +92,9 @@ All 7 pages: **Pass** for title, description, canonical (`https://yashbdev.githu
 1. **Firefox** (launch failure in this sandbox) and **physical Android/iOS** install and touch: untested, accepted for now. Safari was approximated by Playwright WebKit.
 2. **Google Search Console / indexing**: after deployment.
 3. **Pages source setting and Pages serving our `404.html`**: check at deployment. Record the deployed artifact identifier then (Phase 05 gate).
-5. Live Google Maps drag/zoom, install prompt, and open-tab HTML/chunk pairing during an upgrade: not exercised.
-6. The Gemini and EmailJS evidence comes from the existing production services reached through an intercepted origin. The deployed candidate itself has not yet made those calls.
+4. Live Google Maps drag/zoom, install prompt, and open-tab HTML/chunk pairing during an upgrade: not exercised.
+5. The Gemini and EmailJS evidence comes from the existing production services reached through an intercepted origin. The deployed candidate itself has not yet made those calls.
 
 ## Deployment readiness
 
-All acceptance gates are closed or explicitly accepted, (EmailJS inbox delivery was confirmed). No known migration regression remains. I will not start Phase 05, push, or deploy without your explicit approval.
+All acceptance gates are closed or explicitly accepted; EmailJS inbox delivery was confirmed. No known migration regression remains. I will not start Phase 05, push, or deploy without your explicit approval.
