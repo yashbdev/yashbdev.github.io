@@ -124,8 +124,11 @@
     rotateY(90deg)
     rotateX(var(--glean));
 }
+/* The slot is only a positioning frame; the card inside takes the pointer so links are always the tap target. */
+.ca-slot { pointer-events: none; }
 .ca-card {
   position: relative;
+  pointer-events: auto;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
