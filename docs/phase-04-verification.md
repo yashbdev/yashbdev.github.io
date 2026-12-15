@@ -2,7 +2,7 @@
 
 15 December 2026 · Branch `migration/nextjs` · Baseline `af939ab` (Phase 03 source `34d930d`) plus the follow-up fixes committed on top (see [Source changes](#source-changes))
 
-**Verdict: ready for Phase 05 once you confirm the test email arrived in your inbox.** The one confirmed layout difference is fixed, the real Gemini and EmailJS paths work, and the rollback rehearsal passes with a safer worker. Firefox and physical devices remain untested (accepted). Nothing was pushed, deployed, or merged; `main` and the production Worker were not modified. Phase 05 has not started.
+**Verdict: ready for Phase 05.** The one confirmed layout difference is fixed, the real Gemini and EmailJS paths work, and the rollback rehearsal passes with a safer worker. Firefox and physical devices remain untested (accepted). Nothing was pushed, deployed, or merged; `main` and the production Worker were not modified. Phase 05 has not started.
 
 ## Method and tooling
 
@@ -47,7 +47,7 @@ All 7 pages: **Pass** for title, description, canonical (`https://yashbdev.githu
 | --- | --- | --- |
 | **Production site Worker, real Gemini** (request 1 of 2): POST to the existing endpoint with `Origin: https://yashbdev.github.io` | **Pass**: HTTP 200, `mode: "gemini"`, `model: "gemini-3.5-flash-lite"`, correct CORS header, relevant reply | [S] tests the existing Worker, not the candidate |
 | **Next.js candidate chat UI against the production Worker** (request 2 of 2): candidate `out/` served locally under the intercepted origin `https://yashbdev.github.io`, so the browser sent the real allowed Origin | **Pass**: exactly 1 POST, HTTP 200, `mode: "gemini"`; the reply, suggestion chips and links rendered in the panel | [S] tests the candidate's client code. Nothing was deployed. |
-| **Real EmailJS email** through the candidate contact form (same intercepted origin) | **Provider returned HTTP 200 `OK`** from `api.emailjs.com/api/v1.0/email/send`; success card shown; `yb_contact_last_sent_at`/`yb_contact_last_sig` stored. Sender was `release-test@example.invalid`, subject name "Release Verification Test". **Inbox delivery is not yet confirmed by you.** | [S] |
+| **Real EmailJS email** through the candidate contact form (same intercepted origin) | **Provider returned HTTP 200 `OK`** from `api.emailjs.com/api/v1.0/email/send`; success card shown; `yb_contact_last_sent_at`/`yb_contact_last_sig` stored. Sender was `release-test@example.invalid`, subject name "Release Verification Test". **Inbox delivery confirmed by the owner (received in Gmail): Pass.** No further email testing is required. | [S] |
 | Chat reply, history sent with the second message, HTTP 429 → `yb-chat-retry-until` stored, cooldown blocks further network calls | **Pass**, Chrome and WebKit | [F] stubbed `/api/chat` |
 | Chat offline fallback (service worker active, network off) | **Pass**, identical output to legacy for 3 questions | [F] |
 | Contact: empty validation, payload (`service_aim9atc`/`template_kvwzz3r`), success card, `yb_contact_last_sent_at`/`yb_contact_last_sig` stored, duplicate blocked, cooldown blocked, offline message | **Pass**, Chrome and WebKit | [F] EmailJS SDK stubbed; `api.emailjs.com` was aborted, with 0 attempts |
@@ -89,13 +89,12 @@ All 7 pages: **Pass** for title, description, canonical (`https://yashbdev.githu
 
 ## Remaining gaps and limitations
 
-1. **Inbox confirmation** of the EmailJS test message (subject/name "Release Verification Test"). The provider accepted it; delivery is yours to confirm.
-2. **Firefox** (launch failure in this sandbox) and **physical Android/iOS** install and touch: untested, accepted for now. Safari was approximated by Playwright WebKit.
-3. **Google Search Console / indexing**: after deployment.
-4. **Pages source setting and Pages serving our `404.html`**: check at deployment. Record the deployed artifact identifier then (Phase 05 gate).
+1. **Firefox** (launch failure in this sandbox) and **physical Android/iOS** install and touch: untested, accepted for now. Safari was approximated by Playwright WebKit.
+2. **Google Search Console / indexing**: after deployment.
+3. **Pages source setting and Pages serving our `404.html`**: check at deployment. Record the deployed artifact identifier then (Phase 05 gate).
 5. Live Google Maps drag/zoom, install prompt, and open-tab HTML/chunk pairing during an upgrade: not exercised.
 6. The Gemini and EmailJS evidence comes from the existing production services reached through an intercepted origin. The deployed candidate itself has not yet made those calls.
 
 ## Deployment readiness
 
-All acceptance gates are closed or explicitly accepted, apart from your inbox confirmation. No known migration regression remains. I will not start Phase 05, push, or deploy without your explicit approval.
+All acceptance gates are closed or explicitly accepted, (EmailJS inbox delivery was confirmed). No known migration regression remains. I will not start Phase 05, push, or deploy without your explicit approval.
