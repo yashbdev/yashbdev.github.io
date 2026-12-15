@@ -301,7 +301,7 @@ export function mountHome(scope) {
 
   const projectDialog = document.querySelector('.project-dialog');
 
-  if (typeof projectDialog.showModal === 'function') {
+  if (projectDialog && typeof projectDialog.showModal === 'function') {
     const dialogTitle = projectDialog.querySelector('#project-detail-title');
     const dialogCategory = projectDialog.querySelector('#project-detail-category');
     const dialogDescription = projectDialog.querySelector('#project-detail-description');

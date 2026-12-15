@@ -1,3 +1,5 @@
+import { CreativeArchive } from "./creative-archive/creative-archive";
+
 export function HomeContent() {
   return (
     <div className="site">
@@ -56,84 +58,7 @@ export function HomeContent() {
           <p>I've contributed to approximately 28 projects, creating intuitive digital interfaces, distinctive brand identities, and engaging visual content. Alongside my design expertise, I'm exploring AI-assisted development to transform creative ideas into functional digital experiences.</p>
         </section>
 
-        <section className="section projects" aria-labelledby="projects-title">
-          <h2 className="section-title" id="projects-title">Highlights from <span className="accent">recent projects</span></h2>
-          <div className="project-grid glass">
-            <figure className="project-workspace">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-therapy.webp" alt="THERAPY health and wellness mobile app UI/UX mockups by Yash Bhardwaj" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/therapy/" aria-label="View Case Study: Therapy">
-                <span className="project-caption">
-                  <span className="project-category">Mobile UI Design</span>
-                  <span className="project-name">Therapy</span>
-                  <span className="project-cta">View Case Study ↗</span>
-                </span>
-              </a>
-            </figure>
-            <figure className="project-wireframes">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-apex.png" alt="APEX Agency luxury black and gold mobile app UI/UX mockups by Yash Bhardwaj" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/apex-agency/" aria-label="View Case Study: Apex Agency">
-                <span className="project-caption">
-                  <span className="project-category">Mobile UI Design</span>
-                  <span className="project-name">Apex Agency</span>
-                  <span className="project-cta">View Case Study ↗</span>
-                </span>
-              </a>
-            </figure>
-            <figure className="project-screen">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-fyle-my-style.webp" alt="FyleMyStyle fashion and e-commerce web UI/UX design mockups by Yash Bhardwaj" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/fyle-my-style/" aria-label="View Case Study: Fyle My Style">
-                <span className="project-caption">
-                  <span className="project-category">Web UI Design</span>
-                  <span className="project-name">Fyle My Style</span>
-                  <span className="project-cta">View Case Study ↗</span>
-                </span>
-              </a>
-            </figure>
-            <figure className="project-branding">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-sketches.webp?v=2" alt="Brand identity pencil sketches by Yash Bhardwaj for Stylistic, TravelMedVault, and Trophy QR concepts" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/logo-design/" aria-label="View Project: Logo &amp; Brand Identity">
-                <span className="project-caption">
-                  <span className="project-category">GRAPHIC DESIGN</span>
-                  <span className="project-name">Logo &amp; Brand Identity</span>
-                  <span className="project-cta">View Project</span>
-                </span>
-              </a>
-            </figure>
-            <figure className="project-board">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-video-editing.webp" alt="Video editing workstation featuring timeline and color grading controls by Yash Bhardwaj" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/video-editing/" aria-label="View Project: Video Editing &amp; Motion Graphics">
-                <span className="project-caption">
-                  <span className="project-category">VIDEO EDITING</span>
-                  <span className="project-name">Video Editing &amp; Motion Graphics</span>
-                  <span className="project-cta">View Project</span>
-                </span>
-              </a>
-            </figure>
-            <figure className="project-studio">
-              <div className="project-image"><img loading="lazy" src="assets/highlight-development-workspace.webp" alt="Dual-monitor UI/UX design and AI-assisted development workspace showcase by Yash Bhardwaj" /></div>
-              <a className="project-trigger project-case-study-link" href="projects/design-development/" aria-label="View Project: Design &amp; Development Workspace">
-                <span className="project-caption">
-                  <span className="project-category">DESIGN &amp; DEVELOPMENT</span>
-                  <span className="project-name">Design &amp; Development Workspace</span>
-                  <span className="project-cta">View Project</span>
-                </span>
-              </a>
-            </figure>
-          </div>
-          <dialog className="project-dialog" aria-labelledby="project-detail-title" aria-describedby="project-detail-description">
-            <div className="project-dialog-panel">
-              <form method="dialog">
-                <button className="project-dialog-close" type="submit" aria-label="Close project details" autoFocus>×</button>
-              </form>
-              <div className="project-dialog-copy">
-                <p className="project-category" id="project-detail-category"></p>
-                <h2 id="project-detail-title"></h2>
-                <p id="project-detail-description"></p>
-              </div>
-              <img className="project-dialog-image" alt="" />
-            </div>
-          </dialog>
-        </section>
+        <CreativeArchive />
 
         <section className="section skills" aria-labelledby="skills-title">
           <h2 className="section-title" id="skills-title">Skills &amp; <span className="accent">Expertise</span></h2>

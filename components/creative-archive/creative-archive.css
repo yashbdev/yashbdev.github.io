@@ -1,0 +1,199 @@
+/* Creative Archive: a physical box built from CSS 3D planes. All sizes derive from --k.
+   Transform order for every plane: <position> <orientation> translateZ(<distance>) translate(-50%, -50%)
+   so the plane is centred first, pushed along its own normal, then oriented and placed. */
+
+.ca { container-type: inline-size; width: 100%; }
+
+.ca-scene {
+  --k: min(9px, calc(100cqw / 96));
+  --w: calc(72 * var(--k));            /* box length  (x) */
+  --d: calc(38 * var(--k));            /* box depth   (z) */
+  --h: calc(19 * var(--k));            /* box height  (y) */
+  --t: calc(1.2 * var(--k));           /* wall thickness */
+  --lt: calc(1.6 * var(--k));          /* lid thickness */
+  --o: calc(.6 * var(--k));            /* lid overhang */
+  --cw: calc(30 * var(--k));           /* card width (runs front to back) */
+  --ch: calc(18 * var(--k));           /* card height */
+  --th: calc(.7 * var(--k));           /* card thickness */
+  --r: calc(1.3 * var(--k));           /* card corner radius */
+  --pitch: calc(16 * var(--k));        /* spacing between cards along the box */
+  --rise: calc(8 * var(--k));          /* how far each card stands above the floor */
+  --phi: 14deg;                        /* angle of each card toward the viewer */
+  --lean: -2deg;
+  --lid-angle: 0deg;
+  --tilt: -27deg;
+  --turn: -38deg;
+  --ax: calc(-6 * var(--k));            /* centres the projected box in the scene */
+  --ay: calc(63 * var(--k));
+
+  position: relative;
+  height: calc(100 * var(--k));
+  perspective: calc(230 * var(--k));
+  perspective-origin: 50% 25%;
+}
+
+.ca-stage {
+  position: absolute;
+  left: calc(50% + var(--ax));
+  top: var(--ay);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt)) rotateY(var(--turn));
+}
+.ca-stage[data-lid="open"] { --lid-angle: 104deg; }
+/* Closed: the cards sit on the floor, fully inside the box. */
+.ca-stage[data-lid="closed"] { --rise: 0px; }
+
+.ca-box, .ca-cards, .ca-lid { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.ca-cards { margin: 0; padding: 0; list-style: none; }
+
+/* ---- Shared surface: matte black with a hairline cyan edge ---- */
+.ca-face, .ca-rim, .ca-lid-face, .ca-reflect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: linear-gradient(180deg, #15181d, #0b0d10);
+  box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .16);
+}
+
+/* ---- Outer surfaces ---- */
+.ca-front  { width: var(--w); height: var(--h); transform: translate3d(0, 0, calc(var(--d) / 2)) translate(-50%, -50%);
+  background: linear-gradient(180deg, #1a1d23 0%, #0f1115 45%, #090a0c 100%);
+  box-shadow: inset 0 1px 0 rgba(0, 217, 255, .65), inset 0 0 0 1px rgba(0, 217, 255, .18), 0 0 calc(2.4 * var(--k)) rgba(0, 217, 255, .10);
+  display: grid; place-items: center; }
+.ca-back   { width: var(--w); height: var(--h); transform: translate3d(0, 0, calc(var(--d) / -2)) translate(-50%, -50%); }
+.ca-left   { width: var(--d); height: var(--h); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)) translate(-50%, -50%); background: linear-gradient(180deg, #14171b, #08090b); }
+.ca-right  { width: var(--d); height: var(--h); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)) translate(-50%, -50%);  background: linear-gradient(180deg, #181b21, #0a0b0d); box-shadow: inset 0 1px 0 rgba(0, 217, 255, .45), inset 0 0 0 1px rgba(0, 217, 255, .16); }
+.ca-bottom { width: var(--w); height: var(--d); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)) translate(-50%, -50%); background: #050607; }
+
+/* Lettering on the front wall */
+.ca-brand { display: flex; gap: 1.6em; align-items: center; font: 500 max(7px, 1.15 * var(--k))/1 var(--display); letter-spacing: .5em; text-transform: uppercase; color: #cfd8df; white-space: nowrap; }
+.ca-brand-sep { color: #00d9ff; letter-spacing: 0; }
+
+/* ---- Inner surfaces ---- */
+.ca-in-floor { width: calc(var(--w) - 2 * var(--t)); height: calc(var(--d) - 2 * var(--t)); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - var(--t))) translate(-50%, -50%); background: radial-gradient(ellipse at 50% 50%, #12151a 0%, #06070a 80%); box-shadow: none; }
+.ca-in-back  { width: calc(var(--w) - 2 * var(--t)); height: calc(var(--h) - var(--t)); transform: translateY(calc(var(--t) / -2)) translate3d(0, 0, calc(var(--d) / -2 + var(--t))) translate(-50%, -50%); background: linear-gradient(180deg, #0e1014, #050608); box-shadow: inset 0 1px 0 rgba(0, 217, 255, .3); }
+.ca-in-left  { width: calc(var(--d) - 2 * var(--t)); height: calc(var(--h) - var(--t)); transform: translateY(calc(var(--t) / -2)) rotateY(-90deg) translateZ(calc(var(--w) / 2 - var(--t))) translate(-50%, -50%); background: linear-gradient(90deg, #0c0e12, #07080a); box-shadow: none; }
+.ca-in-right { width: calc(var(--d) - 2 * var(--t)); height: calc(var(--h) - var(--t)); transform: translateY(calc(var(--t) / -2)) rotateY(90deg) translateZ(calc(var(--w) / 2 - var(--t))) translate(-50%, -50%);  background: linear-gradient(270deg, #0c0e12, #07080a); box-shadow: none; }
+
+/* ---- Rim: the visible thickness of the four walls ---- */
+.ca-rim { width: var(--w); height: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)) translate(-50%, -50%); background: none; box-shadow: none; }
+.ca-rim > span { position: absolute; background: linear-gradient(180deg, #232830, #14171c); }
+.ca-rim-n { left: 0; right: 0; top: 0; height: var(--t); box-shadow: inset 0 -1px 0 rgba(0, 217, 255, .55); }
+.ca-rim-s { left: 0; right: 0; bottom: 0; height: var(--t); box-shadow: inset 0 1px 0 rgba(0, 217, 255, .55); }
+.ca-rim-w { left: 0; top: 0; bottom: 0; width: var(--t); box-shadow: inset -1px 0 0 rgba(0, 217, 255, .55); }
+.ca-rim-e { right: 0; top: 0; bottom: 0; width: var(--t); box-shadow: inset 1px 0 0 rgba(0, 217, 255, .55); }
+
+/* ---- Lid: hinged on the back top edge; rotateX lifts the front edge ---- */
+.ca-lid { transform: translate3d(0, calc(var(--h) / -2 - .5px), calc(var(--d) / -2)) rotateX(var(--lid-angle)); }
+.ca-lid-top   { width: calc(var(--w) + 2 * var(--o)); height: calc(var(--d) + 2 * var(--o)); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(-1 * var(--o))) rotateX(90deg); background: linear-gradient(180deg, #1c2026, #101216); box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .32); }
+.ca-lid-under { width: calc(var(--w) + 2 * var(--o)); height: calc(var(--d) + 2 * var(--o)); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), 0, calc(-1 * var(--o))) rotateX(90deg); background: linear-gradient(0deg, #181c22 0%, #0e1115 55%, #0b0d10 100%); box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .34), inset 0 calc(-3 * var(--k)) calc(5 * var(--k)) rgba(0, 217, 255, .05); }
+.ca-lid-front { width: calc(var(--w) + 2 * var(--o)); height: var(--lt); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(var(--d) + var(--o))); background: #14171c; box-shadow: inset 0 1px 0 rgba(0, 217, 255, .6), inset 0 0 0 1px rgba(0, 217, 255, .2); }
+.ca-lid-back  { width: calc(var(--w) + 2 * var(--o)); height: var(--lt); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(-1 * var(--o))); background: #0a0b0d; }
+.ca-lid-left  { width: calc(var(--d) + 2 * var(--o)); height: var(--lt); transform: translate3d(calc((var(--w) + 2 * var(--o)) / -2), calc(-1 * var(--lt)), calc(-1 * var(--o))) rotateY(-90deg); background: #101317; box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .22); }
+.ca-lid-right { width: calc(var(--d) + 2 * var(--o)); height: var(--lt); transform: translate3d(calc((var(--w) + 2 * var(--o)) / 2), calc(-1 * var(--lt)), calc(-1 * var(--o))) rotateY(-90deg); background: #14171c; box-shadow: inset 0 0 0 1px rgba(0, 217, 255, .3); }
+
+/* ---- Floor: contact shadow, faint cyan ambient light, and a faded reflection ---- */
+.ca-shadow, .ca-ambient { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.ca-shadow  { width: calc(var(--w) + 12 * var(--k)); height: calc(var(--d) + 12 * var(--k)); transform: translateY(calc(var(--h) / 2 + 1px)) rotateX(90deg) translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(0, 0, 0, .95) 0%, rgba(0, 0, 0, .6) 42%, rgba(0, 0, 0, 0) 72%); filter: blur(calc(1.4 * var(--k))); }
+.ca-ambient { width: calc(var(--w) + 40 * var(--k)); height: calc(var(--d) + 40 * var(--k)); transform: translateY(calc(var(--h) / 2 + 2px)) rotateX(90deg) translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(0, 217, 255, .13) 0%, rgba(0, 217, 255, .04) 45%, rgba(0, 217, 255, 0) 70%); }
+.ca-reflect { width: var(--w); height: var(--h); transform: translate3d(0, var(--h), calc(var(--d) / 2)) scaleY(-1) translate(-50%, -50%); display: grid; place-items: center; opacity: .5; box-shadow: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 62%); mask-image: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 62%); }
+
+/* ---- Cards: thin slabs standing across the box like dividers in a crate ---- */
+.ca-slot {
+  --x: calc((var(--i) - 1.5) * var(--pitch));
+  --lift: var(--rise);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  margin: calc(-1 * var(--ch)) 0 0 calc(var(--cw) / -2);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--x), calc(var(--h) / 2 - var(--t) - var(--lift)), 0) rotateZ(var(--lean)) rotateY(calc(90deg - var(--phi)));
+  transition: transform .3s cubic-bezier(.2, .65, .3, 1);
+}
+/* Interim reach for the links hidden behind the front wall (refined in the interaction phase). */
+.ca-stage[data-lid="open"] .ca-slot:hover,
+.ca-stage[data-lid="open"] .ca-slot:has(:focus-visible) { --lift: calc(var(--rise) + 7 * var(--k)); }
+@media (hover: none) { .ca-stage[data-lid="open"] .ca-slot { --lift: calc(var(--rise) + 5 * var(--k)); } }
+
+.ca-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.ca-card-face {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--th) / 2));
+  display: flex;
+  flex-direction: column;
+  padding: calc(1.5 * var(--k)) calc(1.8 * var(--k));
+  box-sizing: border-box;
+  border-radius: var(--r);
+  background: linear-gradient(160deg, #181b21 0%, #0c0e12 55%, #08090b 100%);
+  color: #ebebeb;
+  overflow: hidden;
+}
+/* Metallic accent bevel around the face */
+.ca-card-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: max(1.5px, .24 * var(--k));
+  border-radius: inherit;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 70%, #fff) 0%, color-mix(in srgb, var(--accent) 30%, #0b0d10) 38%, color-mix(in srgb, var(--accent) 80%, #0b0d10) 72%, color-mix(in srgb, var(--accent) 55%, #fff) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* Soft wash of accent light across the face */
+.ca-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 18%, color-mix(in srgb, var(--accent) 13%, transparent) 48%, transparent 76%);
+  pointer-events: none;
+}
+.ca-card-back { position: absolute; inset: 0; transform: translateZ(calc(var(--th) / -2)) rotateY(180deg); border-radius: var(--r); background: #07080a; }
+.ca-card-top, .ca-card-side { position: absolute; transform-origin: 0 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 85%, #fff), color-mix(in srgb, var(--accent) 45%, #0b0d10)); }
+.ca-card-top { left: var(--r); top: 0; width: calc(100% - 2 * var(--r)); height: var(--th); transform: translateZ(calc(var(--th) / -2)) rotateX(90deg); }
+.ca-card-side { top: var(--r); width: var(--th); height: calc(100% - 2 * var(--r)); transform: translateZ(calc(var(--th) / -2)) rotateY(-90deg); background: color-mix(in srgb, var(--accent) 55%, #0b0d10); }
+.ca-card-side-l { left: 0; }
+.ca-card-side-r { left: 100%; }
+
+.ca-card-head { position: relative; z-index: 1; display: flex; align-items: center; gap: calc(1.2 * var(--k)); color: var(--accent); }
+.ca-card-no { font: 500 max(9px, 1.2 * var(--k))/1 var(--display); letter-spacing: .08em; opacity: .9; }
+.ca-card-title { flex: 1; margin: 0; font: 500 max(9.5px, 1.55 * var(--k))/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+.ca-icon { flex: none; width: max(16px, 2.3 * var(--k)); height: max(16px, 2.3 * var(--k)); }
+.ca-card-sub { position: relative; z-index: 1; margin: calc(.8 * var(--k)) 0 0; font: 400 max(9px, 1.25 * var(--k))/1.35 var(--body); color: #a9b2bc; }
+.ca-card-links { position: relative; z-index: 1; margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: calc(.4 * var(--k)); }
+.ca-card-link { display: flex; justify-content: space-between; gap: .5em; padding: calc(.5 * var(--k)) 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); font: 500 max(9px, 1.1 * var(--k))/1.3 var(--ui); color: var(--accent); text-decoration: none; }
+.ca-card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Tablet ---- */
+@media (max-width: 1100px) {
+  .ca-scene { --tilt: -28deg; }
+}
+
+/* ---- Mobile: shorter box, turned further so the cards face the viewer ---- */
+@media (max-width: 700px) {
+  .ca-scene {
+    --k: min(9px, calc(100cqw / 80));
+    --w: calc(56 * var(--k));
+    --pitch: calc(12.5 * var(--k));
+    --ax: calc(-7.5 * var(--k));
+    --turn: -52deg;
+    --tilt: -30deg;
+    --phi: 10deg;
+  }
+  .ca-brand { letter-spacing: .18em; gap: .8em; font-size: max(6.5px, .95 * var(--k)); }
+  .ca-card-face { padding: calc(1.3 * var(--k)) calc(1.5 * var(--k)); }
+  .ca-card-head { gap: calc(.9 * var(--k)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-slot { transition: none; }
+}
