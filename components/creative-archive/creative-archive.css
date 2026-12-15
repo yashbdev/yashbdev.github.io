@@ -110,7 +110,7 @@
    Step sizes (--gsx along the box, --gpz in depth) are in geometry.ts. */
 .ca-slot {
   --x: calc((var(--i) - 1.5) * var(--gsx) * var(--k));
-  --z: calc(var(--gzc) * var(--k) + (var(--i) - 1.5) * var(--gpz) * var(--k));
+  --z: calc(var(--gzc) * var(--k));
   --cp: clamp(0, calc((var(--cards) - var(--i) * .07) / .79), 1);
   position: absolute;
   left: calc(var(--cw) / -2);
@@ -121,6 +121,7 @@
   transform-origin: 50% 0;
   transform:
     translate3d(var(--x), calc(var(--h) / -2 + var(--sink) * (1 - var(--cp)) - var(--peek) * var(--cp)), var(--z))
+    rotateY(90deg)
     rotateX(var(--glean));
 }
 .ca-card {
@@ -132,10 +133,10 @@
   transition: transform .5s cubic-bezier(.2, .7, .25, 1);
 }
 /* Active card: rises out of the stack, turns toward the viewer and stands in front of its neighbours. */
-.ca-stage[data-open] .ca-slot[data-active] .ca-card { transform: translate3d(0, calc(-1 * var(--pop)), calc(var(--k) * 4)) rotateX(10deg) scale(1.04); }
+.ca-stage[data-open] .ca-slot[data-active] .ca-card { transform: translate3d(calc(var(--k) * -4), calc(-1 * var(--pop)), 0) rotateY(-38deg) scale(1.04); }
 @media (hover: hover) {
   .ca-stage[data-open] .ca-slot:hover .ca-card,
-  .ca-stage[data-open] .ca-slot:has(:focus-visible) .ca-card { transform: translate3d(0, calc(-1 * var(--pop)), calc(var(--k) * 4)) rotateX(10deg) scale(1.04); }
+  .ca-stage[data-open] .ca-slot:has(:focus-visible) .ca-card { transform: translate3d(calc(var(--k) * -4), calc(-1 * var(--pop)), 0) rotateY(-38deg) scale(1.04); }
 }
 
 .ca-card-face {
@@ -184,8 +185,8 @@
 .ca-card-head { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(.7 * var(--k)); color: var(--accent); }
 .ca-card-row { display: flex; align-items: center; justify-content: space-between; }
 .ca-card-no { font: 500 max(9px, .95 * var(--k))/1 var(--display); letter-spacing: .08em; }
-.ca-slot:last-child .ca-card-title { max-width: 8.6em; }
-.ca-card-title { margin: 0; font: 500 max(9px, 1.08 * var(--k))/1.15 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; max-width: calc((var(--gsx) - .2) * var(--k)); }
+.ca-card-title { max-width: none; }
+.ca-card-title { margin: 0; font: 500 max(9px, 1.08 * var(--k))/1.15 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; max-width: none; }
 .ca-icon { flex: none; width: max(15px, 2 * var(--k)); height: max(15px, 2 * var(--k)); }
 
 /* Details stay hidden until the card is active. */
