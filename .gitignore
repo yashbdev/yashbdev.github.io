@@ -1,8 +1,0 @@
-.env
-.env.*
-!.env.example
-.dev.vars*
-.wrangler/
-.vercel/
-.DS_Store
-node_modules/

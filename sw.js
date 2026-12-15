@@ -1,8 +1,45 @@
-const CACHE_VERSION = 'yb-portfolio-v43';
+const CACHE_VERSION = 'yb-portfolio-next-v45';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
 const CORE_PRECACHE = [
+  "./projects/case-study.js?v=8",
+  "./__next.!KGhvbWUp.__PAGE__.txt",
+  "./__next._tree.txt",
+  "./_next/static/chunks/00-0l-noqhz28.js",
+  "./_next/static/chunks/0cxsbov0jvy0l.js",
+  "./_next/static/chunks/0cz1d0mv5g_q7.js",
+  "./_next/static/chunks/0mg-jyxynm-fw.js",
+  "./_next/static/chunks/0qxw-slf9dhxc.js",
+  "./_next/static/chunks/12zzghlqdi8c5.js",
+  "./_next/static/chunks/26fhlc34xg0v9.js",
+  "./_next/static/chunks/3ecpogktuq5yl.js",
+  "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+  "./_next/static/mEfybAgLOy2iiOeLUGBa4/_buildManifest.js",
+  "./_next/static/mEfybAgLOy2iiOeLUGBa4/_clientMiddlewareManifest.js",
+  "./_next/static/mEfybAgLOy2iiOeLUGBa4/_ssgManifest.js",
+  "./_not-found/__next._not-found.__PAGE__.txt",
+  "./_not-found/__next._tree.txt",
+  "./_not-found/index.txt",
+  "./index.txt",
+  "./projects/apex-agency/__next._tree.txt",
+  "./projects/apex-agency/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/apex-agency/index.txt",
+  "./projects/design-development/__next._tree.txt",
+  "./projects/design-development/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/design-development/index.txt",
+  "./projects/fyle-my-style/__next._tree.txt",
+  "./projects/fyle-my-style/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/fyle-my-style/index.txt",
+  "./projects/logo-design/__next._tree.txt",
+  "./projects/logo-design/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/logo-design/index.txt",
+  "./projects/therapy/__next._tree.txt",
+  "./projects/therapy/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/therapy/index.txt",
+  "./projects/video-editing/__next._tree.txt",
+  "./projects/video-editing/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/video-editing/index.txt",
   './',
   './index.html',
   './manifest.webmanifest',
@@ -17,6 +54,15 @@ const CORE_PRECACHE = [
   './chat-fallback.js?v=2',
   './portfolio-knowledge.json?v=2',
   './pwa.js?v=2',
+  './interactions/assistant.mjs',
+  './interactions/case-study.mjs',
+  './interactions/faq.mjs',
+  './interactions/home.mjs',
+  './interactions/legacy-entry.mjs',
+  './interactions/pwa.mjs',
+  './interactions/resume.mjs',
+  './interactions/robot.mjs',
+  './interactions/scope.mjs',
   './resume-modal.js?v=3',
   './faq-navigator.js?v=2',
   './robot-stage.js?v=7',
@@ -40,6 +86,7 @@ const CORE_PRECACHE = [
   './projects/case-study-data.js?v=8',
   './projects/case-study-data.js?v=9',
   './projects/case-study.js?v=7',
+  './projects/case-study-render.mjs',
   './projects/case-study.js?v=3',
   './projects/case-study.js?v=4',
   './projects/case-study.js?v=5',
@@ -170,7 +217,7 @@ self.addEventListener('activate', (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((name) => name !== CORE_CACHE && name !== ASSET_CACHE)
+          .filter((name) => /^yb-portfolio-(?:next-)?v\d+-(?:core|assets)$/.test(name) && name !== CORE_CACHE && name !== ASSET_CACHE)
           .map((name) => caches.delete(name))
       );
       await self.clients.claim();
