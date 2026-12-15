@@ -213,6 +213,7 @@
 @media (max-width: 700px) {
   .ca-scene { --k: min(13px, calc(100cqw / 62)); --ax: calc(.5 * var(--k)); --turn: -24deg; }
   .ca-brand { letter-spacing: .3em; font-size: max(6.5px, .78 * var(--k)); }
+  .ca-card-sub { display: none; }  /* keeps all three project links inside the short mobile card */
 }
 
 /* Reduced motion: no travel or swing; the reveal is a plain fade. */
