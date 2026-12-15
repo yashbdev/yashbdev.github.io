@@ -12,8 +12,8 @@ export function isProjectSlug(slug: string): slug is ProjectSlug {
 }
 
 export function pageResources(key: PageKey) {
-  const { styles, scripts, schema } = pages[key];
-  return { styles, scripts, schema };
+  const { styles, schema } = pages[key];
+  return { styles, schema };
 }
 
 export function pageMetadata(key: PageKey): Metadata {

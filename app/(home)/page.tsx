@@ -1,7 +1,7 @@
 import { HomeContent } from "../../components/home-content";
-import { LegacyScripts } from "../../components/legacy-scripts";
+import { PortfolioInteractions } from "../../components/portfolio-interactions";
 import { PageResources } from "../../components/page-resources";
-import { pageMetadata, pageResources } from "../../content/page-heads";
+import { pageMetadata } from "../../content/page-heads";
 
 export const metadata = pageMetadata("home");
 
@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <PageResources page="home" />
       <HomeContent />
-      <LegacyScripts sources={pageResources("home").scripts} />
+      <PortfolioInteractions page="home" />
     </>
   );
 }

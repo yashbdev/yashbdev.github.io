@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { LegacyScripts } from "../../../components/legacy-scripts";
+import { PortfolioInteractions } from "../../../components/portfolio-interactions";
 import { PageResources } from "../../../components/page-resources";
 import { caseStudyMarkup } from "../../../content/case-studies";
-import { isProjectSlug, pageMetadata, pageResources, projectSlugs } from "../../../content/page-heads";
+import { isProjectSlug, pageMetadata, projectSlugs } from "../../../content/page-heads";
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }: RouteProps) {
         data-static-case-study=""
         dangerouslySetInnerHTML={{ __html: caseStudyMarkup(slug) }}
       />
-      <LegacyScripts sources={pageResources(slug).scripts} />
+      <PortfolioInteractions key={slug} page="case-study" />
     </>
   );
 }

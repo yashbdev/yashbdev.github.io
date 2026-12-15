@@ -69,15 +69,6 @@
       "faq-navigator.css?v=2",
       "robot-stage.css?v=10"
     ],
-    "scripts": [
-      "https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js",
-      "pwa.js?v=2",
-      "script.js?v=8",
-      "resume-modal.js?v=3",
-      "faq-navigator.js?v=2",
-      "assistant.js?v=16",
-      "robot-stage.js?v=7"
-    ],
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -302,11 +293,6 @@
       "../case-study.css?v=4",
       "../../pwa.css?v=2"
     ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
-    ],
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -420,11 +406,6 @@
     "styles": [
       "../case-study.css?v=9",
       "../../pwa.css?v=2"
-    ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
     ],
     "schema": {
       "@context": "https://schema.org",
@@ -546,11 +527,6 @@
       "../case-study.css?v=4",
       "../../pwa.css?v=2"
     ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
-    ],
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -665,11 +641,6 @@
     "styles": [
       "../case-study.css?v=8",
       "../../pwa.css?v=2"
-    ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
     ],
     "schema": {
       "@context": "https://schema.org",
@@ -797,11 +768,6 @@
       "../case-study.css?v=4",
       "../../pwa.css?v=2"
     ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
-    ],
     "schema": {
       "@context": "https://schema.org",
       "@graph": [
@@ -915,11 +881,6 @@
     "styles": [
       "../case-study.css?v=6",
       "../../pwa.css?v=2"
-    ],
-    "scripts": [
-      "../../pwa.js?v=2",
-      "../case-study-data.js?v=10",
-      "../case-study.js?v=8"
     ],
     "schema": {
       "@context": "https://schema.org",

@@ -6,6 +6,16 @@ const publicDir = "public";
 const exportDir = "out";
 const files = [
   "favicon.ico",
+  "interactions/assistant.mjs",
+  "interactions/case-study.mjs",
+  "interactions/faq.mjs",
+  "interactions/home.mjs",
+  "interactions/legacy-entry.mjs",
+  "interactions/mount.mjs",
+  "interactions/pwa.mjs",
+  "interactions/resume.mjs",
+  "interactions/robot.mjs",
+  "interactions/scope.mjs",
   "googlea3a86b52f586632b.html",
   "manifest.webmanifest",
   "robots.txt",
@@ -56,7 +66,7 @@ async function exportWorker(directory, extraFiles = []) {
     throw new Error("The legacy service worker structure changed");
   }
   worker = worker
-    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v44';")
+    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v45';")
     .replace("const CORE_PRECACHE = [", `const CORE_PRECACHE = [\n  ${extras.map((path) => JSON.stringify(path)).join(",\n  ")},`)
     .replace(
       ".filter((name) => name !== CORE_CACHE && name !== ASSET_CACHE)",
