@@ -2,15 +2,13 @@ import type { ReactNode } from "react";
 
 /**
  * The physical box: outer surfaces, inner walls, a rim, a hinged lid and a floor reflection.
- * Static in Phase 02. `lid` is exposed as a data attribute so the opening animation can
- * drive it later. Every part is its own element so box, lid and cards animate independently.
+ * Server markup is the open pose (no JavaScript needed). `ArchiveBehavior` drives the `--lid` and
+ * `--cards` custom properties from scroll progress. Every part is its own element so box, lid and cards animate independently.
  */
 export function ArchiveBox({
-  lid = "open",
   label,
   children,
 }: {
-  lid?: "open" | "closed";
   label: readonly [string, string];
   children: ReactNode;
 }) {
@@ -23,7 +21,7 @@ export function ArchiveBox({
   );
   return (
     <div className="ca-scene">
-      <div className="ca-stage" data-lid={lid}>
+      <div className="ca-stage" data-open="true">
         <div className="ca-ambient" aria-hidden="true" />
         <div className="ca-shadow" aria-hidden="true" />
         <div className="ca-box">

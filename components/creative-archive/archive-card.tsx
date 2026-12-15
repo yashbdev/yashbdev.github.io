@@ -14,9 +14,11 @@ export function ArchiveCard({ category, index }: { category: ArchiveCategory; in
       <article className="ca-card" aria-labelledby={labelId}>
         <div className="ca-card-face">
           <header className="ca-card-head">
-            <span className="ca-card-no">{category.number}</span>
+            <div className="ca-card-row">
+              <span className="ca-card-no">{category.number}</span>
+              <ArchiveIconSvg icon={category.icon} />
+            </div>
             <h3 className="ca-card-title" id={labelId}>{category.title}</h3>
-            <ArchiveIconSvg icon={category.icon} />
           </header>
           <div className="ca-card-more">
             <p className="ca-card-sub">{category.subtitle}</p>
