@@ -58,7 +58,10 @@ export const uiUxProjects = [
       learnings: ["Trust is essential when designing care-related experiences.", "Role-based navigation can reduce unnecessary complexity.", "Clear financial information supports user confidence.", "Accessibility should remain central to healthcare-related design."],
     },
     logo: { file: "logo.webp", alt: "HelpElla logo: two people forming a heart under a house roof", backdrop: LIGHT },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
+      wireframes: { file: "wireframes.png", alt: "HelpElla wireframes showing the splash, role selection and bookings dashboard layouts" },
+    },
   },
   {
     slug: "motopacker",
@@ -77,7 +80,10 @@ export const uiUxProjects = [
       learnings: ["Utility-focused interfaces should prioritize clarity.", "Complex numerical information benefits from visual organization.", "Flexible layouts can support different travel scenarios.", "Community content should complement core functionality."],
     },
     logo: { file: "logo.webp", alt: "MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy.", backdrop: LIGHT },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
+      wireframes: { file: "wireframes.png", alt: "Motopacker wireframes showing the template picker, dashboard and weight analysis layouts" },
+    },
   },
   {
     slug: "free420",
@@ -96,7 +102,10 @@ export const uiUxProjects = [
       learnings: ["Membership information should be easy to understand.", "Visual hierarchy improves the clarity of complex benefit structures.", "Consistent branding supports a cohesive membership experience.", "Transparency is important when presenting rewards and eligibility."],
     },
     logo: { file: "logo.webp", alt: "Free 420 logo: a treasure chest of gold coins with green leaves", backdrop: DARK },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
+      wireframes: { file: "wireframes.png", alt: "Free420 wireframes showing the referral, daily spin and mystery box layouts" },
+    },
   },
   {
     slug: "verde-springs",
@@ -116,7 +125,10 @@ export const uiUxProjects = [
       learnings: ["Minimalism requires careful attention to visual hierarchy.", "Typography plays an important role in premium brand perception.", "Product presentation should support both clarity and brand identity.", "A focused interface can simplify the customer journey."],
     },
     logo: { file: "logo.webp", alt: "Verde Springs logo: a dark letter V dissolving into water ripples", backdrop: "#f5f3ef" },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
+      wireframes: { file: "wireframes.png", alt: "Verde Springs wireframes showing the login, dashboard and delivery details layouts" },
+    },
   },
   {
     slug: "questboard",
@@ -135,7 +147,10 @@ export const uiUxProjects = [
       learnings: ["Two-sided marketplaces require balanced user journeys.", "Clear task information supports informed decisions.", "Consistent navigation reduces marketplace complexity.", "Trust and transparency are important in community-based platforms."],
     },
     logo: { file: "logo.webp", alt: "QuestBoard logo: a gold letter Q on a bevelled teal tile", backdrop: DARK },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
+      wireframes: { file: "wireframes.png", alt: "QuestBoard wireframes showing the start menu, splash and services layouts" },
+    },
   },
   {
     slug: "macro-tech-titan",
@@ -160,7 +175,10 @@ export const uiUxProjects = [
       learnings: ["Information architecture is critical in multifunctional applications.", "Logical feature categorization can reduce cognitive load.", "Reusable components support design consistency.", "Complex functionality benefits from simple and focused interfaces."],
     },
     logo: { file: "logo-banner.webp", alt: "Macro Tech Titan logo: blue MTT lettering inside a glowing arc", backdrop: "#04121f" },
-    images: {},
+    images: {
+      hero: { file: "header.png", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
+      wireframes: { file: "wireframes.png", alt: "Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts" },
+    },
   },
 ] as const satisfies readonly UiUxProject[];
 

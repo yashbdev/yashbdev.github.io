@@ -1280,9 +1280,9 @@ html:has(.cs-lightbox[open]) {
 
 /* Project logos standing in for artwork that has not been supplied yet (assets/projects/).
    Same 16:9 box as the real showcase images; the logo stays whole, in its own colours. */
-.cs-showcase-frame img[src*="/assets/projects/"],
-.cs-landscape-frame img[src*="/assets/projects/"],
-.cs-final-stage img[src*="/assets/projects/"] {
+.cs-showcase-frame img[src*="/assets/projects/"][src*="/logo"],
+.cs-landscape-frame img[src*="/assets/projects/"][src*="/logo"],
+.cs-final-stage img[src*="/assets/projects/"][src*="/logo"] {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -1290,7 +1290,7 @@ html:has(.cs-lightbox[open]) {
   padding: 4% 0;
   background: var(--logo-plate, #070a0f);
 }
-.cs-hero-logo[src*="/assets/projects/"] { box-sizing: content-box; padding: 6px; border-radius: 10px; background: var(--logo-plate, #070a0f); }
-.cs-lightbox-body img[src*="/assets/projects/"] { background: var(--logo-plate, #070a0f); }
+.cs-hero-logo[src*="/assets/projects/"][src*="/logo"] { box-sizing: content-box; padding: 6px; border-radius: 10px; background: var(--logo-plate, #070a0f); }
+.cs-lightbox-body img[src*="/assets/projects/"][src*="/logo"] { background: var(--logo-plate, #070a0f); }
 .cs-lead-list { margin: 0; padding-left: 1.2em; }
 .cs-lead-list li::marker { color: var(--cs-cyan); }
