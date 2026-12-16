@@ -6,6 +6,8 @@
  * real; descriptions marked `placeholder: true` are temporary and will be replaced later.
  */
 
+import { projectAsset, uiUxProjects } from "./ui-ux-projects";
+
 export type ArchiveIcon = "ui-ux" | "graphic" | "video" | "development";
 
 export type ArchiveProject = {
@@ -16,6 +18,10 @@ export type ArchiveProject = {
   cta: string;
   /** Accessible name, kept identical to the original project links. */
   ariaLabel: string;
+  /** Short line under the name on the category page. */
+  summary?: string;
+  /** Shown on the card instead of the placeholder preview. `src` is relative to the site root. */
+  logo?: { src: string; alt: string; backdrop: string };
 };
 
 export type ArchiveCategory = {
@@ -59,9 +65,17 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Placeholder: interface and product design work. Final copy will be added later.",
     placeholder: true,
     projects: [
-      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", ariaLabel: "View Case Study: Therapy" },
-      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", ariaLabel: "View Case Study: Apex Agency" },
-      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", ariaLabel: "View Case Study: Fyle My Style" },
+      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy" },
+      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency" },
+      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", ariaLabel: "View Case Study: Fyle My Style" },
+      ...uiUxProjects.map((project) => ({
+        title: project.name,
+        href: `projects/${project.slug}/`,
+        cta: project.name,
+        ariaLabel: `View Case Study: ${project.name}`,
+        summary: project.cardDescription,
+        logo: { src: projectAsset(project.slug, project.logo.file), alt: project.logo.alt, backdrop: project.logo.backdrop },
+      })),
     ],
   },
   {

@@ -255,6 +255,13 @@
 .ca-project-art i:nth-child(3) { top: 54%; width: 80%; height: 32%; border-radius: 8px; opacity: .35; }
 .ca-project-art[data-variant="1"] i:nth-child(3) { left: 52%; top: 18%; width: 38%; height: 64%; }
 .ca-project-art[data-variant="2"] i:nth-child(3) { top: 50%; width: 38%; box-shadow: 0 0 0 0 transparent; }
+/* A long list keeps three equal columns (two, then one, on narrower screens). */
+.ca-panel-projects-many { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); grid-auto-rows: 1fr; }
+.ca-panel-projects-many > li { display: grid; }
+.ca-panel-projects-many .ca-project { grid-template-rows: auto auto 1fr; align-content: start; }
+.ca-project-logo { display: grid; place-items: center; }
+.ca-project-logo img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; }
+.ca-project-summary { grid-column: 1 / -1; color: #9aa6b4; font: 400 13px/1.5 var(--body); }
 .ca-project-name { font: 500 14px/1.35 var(--ui); }
 .ca-project-go { color: var(--accent); font: 500 13px/1.35 var(--ui); }
 

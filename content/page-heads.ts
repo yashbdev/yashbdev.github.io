@@ -1,7 +1,58 @@
 import type { Metadata } from "next";
-import pages from "./page-heads.json";
+import basePages from "./page-heads.json";
+import { projectAsset, uiUxProjects, type UiUxProject, type UiUxSlug } from "./ui-ux-projects";
 
-export type PageKey = keyof typeof pages;
+const SITE = "https://yashbdev.github.io/";
+
+/** Page head for a ui-ux-projects.ts entry, sharing icons and styles with the other case studies. */
+function briefHead(project: UiUxProject) {
+  const template = basePages.therapy;
+  const url = `${SITE}projects/${project.slug}/`;
+  const title = `${project.name} — UI/UX Case Study | Yash Bhardwaj`;
+  const image = `${SITE}${projectAsset(project.slug, project.logo.file)}`;
+  return {
+    title,
+    canonical: url,
+    meta: {
+      description: project.cardDescription,
+      author: "Yash Bhardwaj",
+      // Kept out of search results until the project artwork is in place.
+      robots: "noindex, follow",
+      "og:site_name": template.meta["og:site_name"],
+      "og:locale": template.meta["og:locale"],
+      "og:title": title,
+      "og:description": project.cardDescription,
+      "og:url": url,
+      "og:image": image,
+      "og:image:secure_url": image,
+      "og:image:type": "image/webp",
+      "og:image:alt": project.logo.alt,
+      "twitter:title": title,
+      "twitter:description": project.cardDescription,
+      "twitter:image": image,
+      "twitter:image:alt": project.logo.alt,
+    },
+    links: template.links,
+    // A newer stylesheet version, so a cached copy without the logo rules is not reused.
+    styles: ["../case-study.css?v=11", "../../pwa.css?v=2"],
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.name,
+      description: project.cardDescription,
+      url,
+      author: { "@type": "Person", name: "Yash Bhardwaj", url: SITE },
+    },
+  };
+}
+
+type Head = (typeof basePages)["therapy"] | ReturnType<typeof briefHead> | (typeof basePages)["home"];
+const pages = {
+  ...basePages,
+  ...Object.fromEntries(uiUxProjects.map((project) => [project.slug, briefHead(project)])),
+} as Record<keyof typeof basePages | UiUxSlug, Head>;
+
+export type PageKey = keyof typeof basePages | UiUxSlug;
 export type ProjectSlug = Exclude<PageKey, "home">;
 
 export const projectSlugs = (Object.keys(pages) as PageKey[])

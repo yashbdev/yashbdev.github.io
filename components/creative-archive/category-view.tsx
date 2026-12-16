@@ -23,13 +23,20 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
             {category.focus.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </header>
-        <ul className="ca-panel-projects">
+        <ul className={category.projects.length > 3 ? "ca-panel-projects ca-panel-projects-many" : "ca-panel-projects"}>
           {category.projects.map((project, i) => (
             <li key={project.href}>
               <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
-                <span className="ca-project-art" data-variant={i % 3} aria-hidden="true"><i /><i /><i /></span>
+                {project.logo ? (
+                  <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
+                    <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
+                  </span>
+                ) : (
+                  <span className="ca-project-art" data-variant={i % 3} aria-hidden="true"><i /><i /><i /></span>
+                )}
                 <span className="ca-project-name">{project.cta}</span>
                 <span className="ca-project-go" aria-hidden="true">View ↗</span>
+                {project.summary && <span className="ca-project-summary">{project.summary}</span>}
               </a>
             </li>
           ))}
