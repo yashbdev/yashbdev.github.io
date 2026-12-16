@@ -176,7 +176,23 @@ export const archiveCategories: ArchiveCategory[] = [
     icon: "development",
     blurb: "Designs turned into working products with AI assistance.",
     focus: ["Design to code", "Prototyping", "Web builds"],
-    description: "Placeholder: design-to-code and AI-assisted development work. Final copy will be added later.",
+    showcase: {
+      image: {
+        src: "assets/ai-development-showcase.png",
+        alt: "Development workstation with a code editor and AI assistant on one monitor and a portfolio website preview on the other",
+        width: 1672,
+        height: 941,
+        href: "projects/design-development/",
+        linkLabel: "View Project: Design & Development Workspace",
+      },
+      sections: [
+        { title: "About My Work", text: "I combine UI/UX design with AI-assisted development to transform design concepts into interactive, functional digital experiences." },
+        { title: "What I Build", items: ["Responsive Websites", "Interactive Web Experiences", "AI-Powered Chatbot Integrations", "Functional Prototypes", "Creative Portfolio Websites"] },
+        { title: "My Development Approach", text: "I follow a design-first approach, using AI-assisted coding, iterative refinement and testing to bring creative concepts to life." },
+        { title: "Tools & Technologies", items: ["Claude Code", "OpenAI Codex", "Google Antigravity", "Next.js", "React", "TypeScript", "GitHub", "Figma"] },
+      ],
+    },
+    description: "Turning creative ideas into functional digital experiences through AI-assisted development.",
     placeholder: true,
     projects: [
       { title: "Design & Development", href: "projects/design-development/", cta: "Design & Development", ariaLabel: "View Project: Design & Development Workspace" },
