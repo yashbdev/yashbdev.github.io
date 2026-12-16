@@ -61,6 +61,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
       wireframes: { file: "wireframes.png", alt: "HelpElla wireframes showing the splash, role selection and bookings dashboard layouts" },
+      finalDesign: { file: "header.png", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
     },
   },
   {
@@ -83,6 +84,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
       wireframes: { file: "wireframes.png", alt: "Motopacker wireframes showing the template picker, dashboard and weight analysis layouts" },
+      finalDesign: { file: "header.png", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
     },
   },
   {
@@ -105,6 +107,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
       wireframes: { file: "wireframes.png", alt: "Free420 wireframes showing the referral, daily spin and mystery box layouts" },
+      finalDesign: { file: "header.png", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
     },
   },
   {
@@ -128,6 +131,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
       wireframes: { file: "wireframes.png", alt: "Verde Springs wireframes showing the login, dashboard and delivery details layouts" },
+      finalDesign: { file: "header.png", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
     },
   },
   {
@@ -150,6 +154,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
       wireframes: { file: "wireframes.png", alt: "QuestBoard wireframes showing the start menu, splash and services layouts" },
+      finalDesign: { file: "header.png", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
     },
   },
   {
@@ -178,6 +183,7 @@ export const uiUxProjects = [
     images: {
       hero: { file: "header.png", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
       wireframes: { file: "wireframes.png", alt: "Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts" },
+      finalDesign: { file: "header.png", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
     },
   },
 ] as const satisfies readonly UiUxProject[];
