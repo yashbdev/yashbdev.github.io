@@ -3,7 +3,7 @@
  * archive-box.tsx turns these into CSS variables and into the facets of the rounded walls.
  */
 export const G = {
-  W: 54,          // box length (x)
+  W: 17,          // box width (x): just wide enough for the card stack
   D: 26,          // box depth (z)
   H: 11,        // box height (y)
   T: 1.3,         // wall thickness

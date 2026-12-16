@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { setupDetailViews } from "./detail-view";
+import { useRouter } from "next/navigation";
+import { useLayoutEffect, useRef } from "react";
+import { setupTransitions } from "./transition";
 
 /** Scroll distance mapping: progress is 0 while the scene's top edge is at START of the viewport
  *  and 1 once it has risen to END. Tune these to change how early the box starts to open. */
@@ -10,6 +11,8 @@ const END = 0.06;
 /** Share of the progress used by the lid before the cards begin to rise (they overlap). */
 const LID_SPAN = 0.6;
 const CARDS_FROM = 0.4;
+/** Cards respond to hover, focus and tap once they have risen this far. */
+const INTERACTIVE_FROM = 0.5;
 /** Fraction of the remaining distance covered per frame when following the scroll position. */
 const FOLLOW = 0.22;
 
@@ -22,13 +25,16 @@ const smooth = (n: number) => n * n * (3 - 2 * n);
  *  - scroll-controlled lid and cards: closed at the top of the page, open at the archive,
  *    and fully reversible in both directions,
  *  - one active card at a time (hover, keyboard focus, or tap on touch screens),
- *  - the animated category view opened by clicking a card (see detail-view.ts).
+ *  - the card animation that leads to a category page and back (see transition.ts).
  * State lives in custom properties and data attributes, so nothing re-renders.
  */
 export function ArchiveBehavior() {
   const anchor = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
+  const router = useRouter();
+
+  // A layout effect, so a return from a category page is set up before anything is painted.
+  useLayoutEffect(() => {
     const root = anchor.current?.closest<HTMLElement>(".ca");
     const stage = root?.querySelector<HTMLElement>(".ca-stage");
     const scene = root?.querySelector<HTMLElement>(".ca-scene");
@@ -54,7 +60,7 @@ export function ArchiveBehavior() {
       const cards = smooth(clamp((progress - CARDS_FROM) / (1 - CARDS_FROM)));
       stage.style.setProperty("--lid", lid.toFixed(4));
       stage.style.setProperty("--cards", cards.toFixed(4));
-      const open = cards > 0.97;
+      const open = cards > INTERACTIVE_FROM;
       if (open !== stage.hasAttribute("data-open")) {
         stage.toggleAttribute("data-open", open);
         if (!open) setActive(null);
@@ -77,7 +83,16 @@ export function ArchiveBehavior() {
       target = clamp((vh * START - top) / (vh * (START - END)));
       if (!frame) frame = requestAnimationFrame(tick);
     };
+    // Coming back from a category page: restore the scroll position before the first measure.
+    const returning = window.history.state?.caReturn as { id: string; y: number; keyboard: boolean } | undefined;
+    if (returning) {
+      const { caReturn: _used, ...state } = window.history.state;
+      window.history.replaceState(state, "");
+      window.scrollTo({ top: returning.y, behavior: "instant" });
+    }
     measure();
+    cancelAnimationFrame(frame);
+    tick();
     window.addEventListener("scroll", measure, { passive: true });
     window.addEventListener("resize", measure);
     cleanups.push(() => {
@@ -89,11 +104,11 @@ export function ArchiveBehavior() {
     /* ---- One active card at a time ---- */
     const settle = () => {
       window.clearTimeout(leaveTimer);
-      leaveTimer = window.setTimeout(() => { if (!document.querySelector(".ca-detail[open]")) setActive(null); }, 140);
+      leaveTimer = window.setTimeout(() => { if (!document.querySelector(".ca-transition[open]")) setActive(null); }, 140);
     };
     let lastPointer = "mouse";
     const section = root.closest<HTMLElement>(".ca-section")!;
-    const views = setupDetailViews(section, slots, setActive, reduced);
+    const views = setupTransitions(section, slots, setActive, reduced, router);
     cleanups.push(() => views.dispose());
     slots.forEach((slot, index) => {
       const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (event: HTMLElementEventMap[K]) => void, capture = false) => {
@@ -116,15 +131,19 @@ export function ArchiveBehavior() {
           return;
         }
         lastPointer = "mouse";
-        views.request(index);
+        void views.request(index, event.detail === 0);
       });
     });
     const onOutside = (event: PointerEvent) => {
-      if (!(event.target as Element | null)?.closest(".ca-slot, .ca-detail")) setActive(null);
+      if (!(event.target as Element | null)?.closest(".ca-slot, .ca-transition")) setActive(null);
     };
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".ca-detail[open]")) setActive(null); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".ca-transition[open]")) setActive(null); };
     document.addEventListener("pointerdown", onOutside);
     document.addEventListener("keydown", onKey);
+    if (returning) {
+      const index = slots.findIndex((slot) => slot.dataset.category === returning.id);
+      if (index >= 0) void views.resume(index, returning.y, returning.keyboard);
+    }
     cleanups.push(() => {
       document.removeEventListener("pointerdown", onOutside);
       document.removeEventListener("keydown", onKey);
@@ -138,7 +157,7 @@ export function ArchiveBehavior() {
       stage.setAttribute("data-open", "true");
       delete stage.dataset.active;
     };
-  }, []);
+  }, [router]);
 
   return <span ref={anchor} hidden />;
 }

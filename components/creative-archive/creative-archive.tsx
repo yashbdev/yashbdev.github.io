@@ -1,7 +1,7 @@
 import { archiveBrand, archiveCategories, archiveHeading } from "../../content/creative-archive";
 import { ArchiveBox } from "./archive-box";
 import { ArchiveCard } from "./archive-card";
-import { ArchiveDetail } from "./archive-detail";
+import { ArchiveTransition } from "./archive-transition";
 import { ArchiveBehavior } from "./archive-behavior";
 import "./creative-archive.css";
 
@@ -23,7 +23,7 @@ export function CreativeArchive() {
         <ArchiveBehavior />
       </div>
       {archiveCategories.map((category) => (
-        <ArchiveDetail key={category.id} category={category} />
+        <ArchiveTransition key={category.id} category={category} />
       ))}
     </section>
   );

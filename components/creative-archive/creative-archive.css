@@ -82,11 +82,11 @@
 
 /* Brand plate on the front wall (sits a hair proud of the wall) */
 .ca-front-plate { width: calc(var(--w) - 2 * var(--r)); height: var(--h); transform: translate3d(0, 0, calc(var(--d) / 2 + .3px)) translate(-50%, -50%); display: grid; place-items: center; pointer-events: none; }
-.ca-front-plate .ca-brand { margin-top: calc(1.6 * var(--k)); }
-.ca-brand { display: flex; align-items: center; gap: 1.1em; font: 500 max(8px, .82 * var(--k))/1 var(--display); letter-spacing: .55em; text-transform: uppercase; color: #d6dde4; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.ca-front-plate .ca-brand { margin-top: calc(.6 * var(--k)); }
+.ca-brand { display: flex; flex-direction: column; align-items: center; gap: .75em; font: 500 max(6px, .62 * var(--k))/1.35 var(--display); letter-spacing: .2em; text-align: center; text-transform: uppercase; color: #d6dde4; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
 .ca-brand-mark svg { display: block; width: 1.7em; height: 1.7em; fill: none; stroke: #00d9ff; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.ca-brand-rule { width: 1px; height: 1.7em; background: rgba(214, 221, 228, .35); }
-.ca-brand-sep { color: #00d9ff; letter-spacing: 0; }
+.ca-brand-rule { width: 2.4em; height: 1px; background: rgba(214, 221, 228, .35); }
+.ca-brand-sep { display: none; }
 
 /* ---- Lid: hinged on the back top edge; rotateX lifts the front edge ---- */
 .ca-lid { transform: translate3d(0, calc(var(--h) / -2 - .5px), calc(var(--d) / -2)) rotateX(var(--lid-angle)); will-change: transform; }
@@ -219,25 +219,23 @@
 /* ---- Heading is visually hidden; keep the chatbot's scroll target comfortable ---- */
 .ca-section .ca-anchor { scroll-margin-top: 90px; }
 
-/* ---- Category view ---- */
-.ca-detail { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #ebebeb; overflow: hidden; }
-.ca-detail[open], .ca-detail:target:not([data-enhanced]) { display: flex; align-items: center; justify-content: center; z-index: 10000; }
-.ca-detail::backdrop { background: rgba(4, 6, 9, .86); }
-.ca-detail[data-stage="flight"]::backdrop { animation: ca-fade .5s ease both; }
-.ca-detail:target:not([data-enhanced]) { background: rgba(4, 6, 9, .95); }
-.ca-panel { position: relative; box-sizing: border-box; width: min(960px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: clamp(18px, 4vw, 40px); border-radius: 22px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), linear-gradient(160deg, #161a21, #090a0d 70%);
-  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 30%, transparent); transition: clip-path .5s cubic-bezier(.2, .7, .25, 1), opacity .3s ease; }
-.ca-panel > * { transition: opacity .35s ease .12s; }
-.ca-detail[data-stage="flight"] .ca-panel { visibility: hidden; }
-.ca-detail[data-stage="unfold"] .ca-panel > *, .ca-detail[data-stage="fold"] .ca-panel > * { opacity: 0; transition-delay: 0s; }
-.ca-detail[data-stage="fold"] .ca-panel > * { transition-duration: .18s; }
+/* ---- Card animation layer: only on screen while a card is travelling ---- */
+.ca-transition { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #ebebeb; overflow: hidden; }
+.ca-transition::backdrop { background: rgba(4, 6, 9, .86); }
+.ca-transition[data-stage="flight"]::backdrop { animation: ca-fade .5s ease both; }
+.ca-sheet { position: absolute; inset: 0; outline: none; transition: clip-path .5s cubic-bezier(.2, .7, .25, 1); }
+.ca-transition[data-stage="flight"] .ca-sheet { visibility: hidden; }
 .ca-flyer { --k: 20px; --th: 0px; position: fixed; left: 0; top: 0; width: calc(22 * var(--k)); height: calc(14.8 * var(--k)); transform-origin: 0 0; pointer-events: none; visibility: hidden; opacity: 0; }
 .ca-flyer .ca-card-face { transform: none; transition: none; box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent); }
-.ca-detail[data-stage="flight"] .ca-flyer, .ca-detail[data-stage="unfold"] .ca-flyer, .ca-detail[data-stage="fold"] .ca-flyer { visibility: visible; opacity: 1; }
-.ca-detail[data-stage="open"] .ca-flyer { transition: opacity .3s ease, visibility 0s linear .3s; }
-.ca-detail[data-stage="fold"] .ca-flyer { transition: opacity .3s ease .12s; }
+.ca-transition[data-stage="flight"] .ca-flyer, .ca-transition[data-stage="unfold"] .ca-flyer, .ca-transition[data-stage="fold"] .ca-flyer { visibility: visible; opacity: 1; }
+.ca-transition[data-stage="open"] .ca-flyer { transition: opacity .3s ease, visibility 0s linear .3s; }
+.ca-transition[data-stage="fold"] .ca-flyer { transition: opacity .3s ease .12s; }
 @keyframes ca-fade { from { opacity: 0; } }
+
+/* ---- Category page. The animation's last frame uses the same surface, so the swap is unseen. ---- */
+.ca-surface { background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), linear-gradient(160deg, #161a21, #090a0d 70%) #090a0d; }
+.ca-page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: clamp(20px, 5vw, 64px) clamp(18px, 5vw, 48px); color: #ebebeb; }
+.ca-page-body { max-width: 1100px; margin: 0 auto; animation: ca-fade .35s ease both; }
 .ca-back-btn { display: inline-block; margin-bottom: 18px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; color: #fff; text-decoration: none; font: 500 13px/1 var(--ui); }
 .ca-back-btn:focus-visible, .ca-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ca-panel-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 12px; color: var(--accent); }
@@ -265,10 +263,11 @@
 /* ---- Small screens: same scene, just scaled by --k; the title wraps on cards ---- */
 @media (max-width: 700px) {
   .ca-scene { --k: min(13px, calc(100cqw / 62)); --ax: calc(.5 * var(--k)); --turn: -24deg; }
-  .ca-brand { letter-spacing: .3em; font-size: max(6.5px, .78 * var(--k)); }
+  .ca-brand { letter-spacing: .1em; font-size: max(6px, .7 * var(--k)); gap: .5em; }
 }
 
 /* Reduced motion: no travel or swing; views simply appear. */
 @media (prefers-reduced-motion: reduce) {
-  .ca-card, .ca-panel, .ca-panel > *, .ca-project { transition: none; }
+  .ca-card, .ca-sheet, .ca-project { transition: none; }
+  .ca-page-body { animation: none; }
 }
