@@ -66,7 +66,7 @@ async function exportWorker(directory, extraFiles = []) {
     throw new Error("The legacy service worker structure changed");
   }
   worker = worker
-    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v45';")
+    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v47';")
     .replace("const CORE_PRECACHE = [", `const CORE_PRECACHE = [\n  ${extras.map((path) => JSON.stringify(path)).join(",\n  ")},`)
     .replace(
       ".filter((name) => name !== CORE_CACHE && name !== ASSET_CACHE)",

@@ -35,6 +35,17 @@ const CORE_PRECACHE = [
   './projects/therapy/',
   './projects/apex-agency/',
   './projects/fyle-my-style/',
+  './projects/helpella/',
+  './projects/motopacker/',
+  './projects/free420/',
+  './projects/verde-springs/',
+  './projects/questboard/',
+  './projects/macro-tech-titan/',
+  './archive/ui-ux/',
+  './archive/graphic/',
+  './archive/video/',
+  './archive/development/',
+  './projects/case-study.css?v=13',
   './projects/case-study.css?v=4',
   './projects/case-study.css?v=5',
   './projects/case-study.css?v=6',
@@ -135,6 +146,12 @@ const ASSET_PRECACHE = [
   './assets/tool-codex.svg',
   './assets/tool-claude.svg',
   './assets/tool-antigravity.svg',
+  './assets/projects/helpella/logo.webp',
+  './assets/projects/motopacker/logo.webp',
+  './assets/projects/free420/logo.webp',
+  './assets/projects/verde-springs/logo.webp',
+  './assets/projects/questboard/logo.webp',
+  './assets/projects/macro-tech-titan/logo-banner.webp',
 ];
 
 const OFFLINE_FALLBACK_HTML = `<!doctype html>
@@ -164,7 +181,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const core = await caches.open(CORE_CACHE);
-      await core.addAll(CORE_PRECACHE);
+      // Bypass the HTTP cache so a new worker never precaches a copy from the previous release.
+      await core.addAll(CORE_PRECACHE.map((url) => new Request(url, { cache: 'reload' })));
       const assets = await caches.open(ASSET_CACHE);
       await Promise.allSettled(
         ASSET_PRECACHE.map((url) => assets.add(url))
