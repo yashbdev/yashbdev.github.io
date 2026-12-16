@@ -28,6 +28,11 @@ export type ArchiveProject = {
 export type ArchiveShowcase = {
   /** `src` and `href` are relative to the site root. The image links to the project page. */
   image: { src: string; alt: string; width: number; height: number; href: string; linkLabel: string };
+  /**
+   * Optional video in place of the linked picture, with the picture as its poster. Put a 16:9
+   * .mp4 in assets/, `git add` it and give its path here. The picture's link goes away then.
+   */
+  video?: string;
   sections: { title: string; text?: string; items?: string[] }[];
 };
 
@@ -140,7 +145,23 @@ export const archiveCategories: ArchiveCategory[] = [
     icon: "video",
     blurb: "Edits and motion that carry a story from start to finish.",
     focus: ["Editing and pacing", "Motion graphics", "Colour and sound"],
-    description: "Placeholder: video editing and motion work. Final copy will be added later.",
+    showcase: {
+      image: {
+        src: "assets/video-editing-showcase.png",
+        alt: "Video editing workstation with Premiere Pro and After Effects on two monitors, headphones, keyboard and mouse",
+        width: 1672,
+        height: 941,
+        href: "projects/video-editing/",
+        linkLabel: "View Project: Video Editing & Motion Graphics",
+      },
+      sections: [
+        { title: "About My Work", text: "I create engaging video content by combining creative storytelling, smooth transitions, motion graphics and precise editing." },
+        { title: "What I Edit", items: ["Social Media Reels & Shorts", "Promotional Videos", "Motion Graphics", "Educational Videos", "AI-Generated Video Content"] },
+        { title: "My Editing Approach", text: "I focus on storytelling, pacing, visual consistency, sound design and attention to detail to create engaging video experiences." },
+        { title: "Tools I Use", items: ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Media Encoder"] },
+      ],
+    },
+    description: "Transforming raw footage into engaging visual stories through creative editing and motion.",
     placeholder: true,
     projects: [
       { title: "Video Editing", href: "projects/video-editing/", cta: "Video Editing", ariaLabel: "View Project: Video Editing & Motion Graphics" },

@@ -267,7 +267,7 @@
 
 /* ---- Single-image layout: one showcase picture, then short text sections ---- */
 .ca-showcase { display: block; margin: 32px 0 40px; border-radius: 14px; }
-.ca-showcase img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.ca-showcase img, .ca-showcase video { display: block; width: 100%; height: auto; border-radius: 14px; }
 .ca-showcase:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ca-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 32px; padding: 28px 0; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
 .ca-about h2 { margin: 0; font: 500 16px/1.5 var(--display); text-transform: uppercase; color: #fff; }

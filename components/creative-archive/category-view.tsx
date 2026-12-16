@@ -28,9 +28,15 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
         </header>
         {showcase ? (
           <>
-            <a className="ca-showcase project-case-study-link" href={`/${showcase.image.href}`} aria-label={showcase.image.linkLabel}>
-              <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} />
-            </a>
+            {showcase.video ? (
+              <div className="ca-showcase">
+                <video src={`/${showcase.video}`} poster={`/${showcase.image.src}`} width={showcase.image.width} height={showcase.image.height} aria-label={showcase.image.alt} controls playsInline preload="metadata" />
+              </div>
+            ) : (
+              <a className="ca-showcase project-case-study-link" href={`/${showcase.image.href}`} aria-label={showcase.image.linkLabel}>
+                <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} />
+              </a>
+            )}
             {showcase.sections.map((section) => (
               <section className="ca-about" key={section.title}>
                 <h2>{section.title}</h2>
