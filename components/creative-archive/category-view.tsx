@@ -27,7 +27,11 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
           {category.projects.map((project, i) => (
             <li key={project.href}>
               <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
-                {project.logo ? (
+                {project.preview ? (
+                  <span className="ca-project-art ca-project-preview" style={{ background: project.preview.backdrop }}>
+                    <img src={`/${project.preview.src}`} alt={project.preview.alt} loading="lazy" />
+                  </span>
+                ) : project.logo ? (
                   <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
                     <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
                   </span>

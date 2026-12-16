@@ -22,6 +22,8 @@ export type ArchiveProject = {
   summary?: string;
   /** Shown on the card instead of the placeholder preview. `src` is relative to the site root. */
   logo?: { src: string; alt: string; backdrop: string };
+  /** Project artwork shown edge to edge on the card, uncropped. Used instead of `logo`. */
+  preview?: { src: string; alt: string; backdrop: string };
 };
 
 export type ArchiveCategory = {
@@ -101,10 +103,10 @@ export const archiveCategories: ArchiveCategory[] = [
     icon: "graphic",
     blurb: "Identity systems, logos and visuals with a clear voice.",
     focus: ["Logo systems", "Brand identity", "Campaign visuals"],
-    description: "Placeholder: logo and brand identity work. Final copy will be added later.",
+    description: "Brand identity, social media creatives, visual storytelling, marketing assets, and digital graphics.",
     placeholder: true,
     projects: [
-      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity" },
+      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity", preview: { src: "assets/logo-sketches-showcase.jpg", alt: "Pencil logo sketches for STYLISTIC, TravelMedVault, PrimePet Looks and TROPHY QR", backdrop: "#171a1e" } },
     ],
   },
   {
