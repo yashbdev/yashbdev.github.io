@@ -52,6 +52,20 @@ export const archiveHeading = {
 /** Lettering on the front wall of the box. */
 export const archiveBrand = ["Yash Bhardwaj", "Creative Archive"] as const;
 
+/** Card order on the UI/UX Design page, by project folder name. Unlisted projects go last. */
+const uiUxOrder = [
+  "verde-springs", "helpella", "motopacker", "free420", "therapy",
+  "apex-agency", "fyle-my-style", "questboard", "macro-tech-titan",
+];
+
+function inUiUxOrder(projects: ArchiveProject[]) {
+  const rank = ({ href }: ArchiveProject) => {
+    const at = uiUxOrder.indexOf(href.split("/")[1]);
+    return at < 0 ? uiUxOrder.length : at;
+  };
+  return projects.sort((a, b) => rank(a) - rank(b));
+}
+
 export const archiveCategories: ArchiveCategory[] = [
   {
     id: "ui-ux",
@@ -64,7 +78,7 @@ export const archiveCategories: ArchiveCategory[] = [
     focus: ["Interface design", "Experience design", "Product flows"],
     description: "Placeholder: interface and product design work. Final copy will be added later.",
     placeholder: true,
-    projects: [
+    projects: inUiUxOrder([
       { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy", logo: { src: "assets/therapy-logo.png", alt: "THERAPY logo", backdrop: "#070a0f" } },
       { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency", logo: { src: "assets/apex-logo.png", alt: "APEX Agency logo", backdrop: "#070a0f" } },
       { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", ariaLabel: "View Case Study: Fyle My Style", logo: { src: "assets/fylemystyle-logo.png", alt: "FyleMyStyle logo", backdrop: "#070a0f" } },
@@ -76,7 +90,7 @@ export const archiveCategories: ArchiveCategory[] = [
         summary: project.cardDescription,
         logo: { src: projectAsset(project.slug, project.logo.file), alt: project.logo.alt, backdrop: project.logo.backdrop },
       })),
-    ],
+    ]),
   },
   {
     id: "graphic",
