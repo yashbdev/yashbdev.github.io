@@ -51,7 +51,7 @@ export function ArchiveBox({ label, children }: { label: readonly [string, strin
       className="ca-scene"
       style={{
         "--gw": G.W, "--gd": G.D, "--gh": G.H, "--gt": G.T, "--gr": G.R, "--glt": G.LT,
-        "--gcw": G.CW, "--gch": G.CH, "--gth": G.TH, "--gsx": G.SX, "--gpz": G.PZ, "--gzc": G.ZC,
+        "--gcw": G.CW, "--gch": G.CH, "--gth": G.TH, "--gpz": G.PZ, "--gzc": G.ZC,
         "--gpeek": G.PEEK, "--gsink": G.SINK, "--glean": `${G.LEAN}deg`, "--glid": `${G.LID_OPEN}deg`,
       } as CSSProperties}
     >

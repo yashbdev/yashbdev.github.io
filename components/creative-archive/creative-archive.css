@@ -82,11 +82,11 @@
 
 /* Brand plate on the front wall (sits a hair proud of the wall) */
 .ca-front-plate { width: calc(var(--w) - 2 * var(--r)); height: var(--h); transform: translate3d(0, 0, calc(var(--d) / 2 + .3px)) translate(-50%, -50%); display: grid; place-items: center; pointer-events: none; }
-.ca-front-plate .ca-brand { margin-top: calc(.6 * var(--k)); }
-.ca-brand { display: flex; flex-direction: column; align-items: center; gap: .75em; font: 500 max(6px, .62 * var(--k))/1.35 var(--display); letter-spacing: .2em; text-align: center; text-transform: uppercase; color: #d6dde4; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.ca-front-plate .ca-brand { margin-top: calc(1.6 * var(--k)); }
+.ca-brand { display: flex; align-items: center; gap: 1.1em; font: 500 max(8px, .82 * var(--k))/1 var(--display); letter-spacing: .55em; text-transform: uppercase; color: #d6dde4; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
 .ca-brand-mark svg { display: block; width: 1.7em; height: 1.7em; fill: none; stroke: #00d9ff; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.ca-brand-rule { width: 2.4em; height: 1px; background: rgba(214, 221, 228, .35); }
-.ca-brand-sep { display: none; }
+.ca-brand-rule { width: 1px; height: 1.7em; background: rgba(214, 221, 228, .35); }
+.ca-brand-sep { color: #00d9ff; letter-spacing: 0; }
 
 /* ---- Lid: hinged on the back top edge; rotateX lifts the front edge ---- */
 .ca-lid { transform: translate3d(0, calc(var(--h) / -2 - .5px), calc(var(--d) / -2)) rotateX(var(--lid-angle)); will-change: transform; }
@@ -107,10 +107,9 @@
 /* ---- Cards: a staircase of metal-edged files ----
    The slot is placed by scroll progress (--cp, staggered per card); the inner .ca-card carries
    the hover / focus / tap pose, so the two never fight over one transform.
-   Step sizes (--gsx along the box, --gpz in depth) are in geometry.ts. */
+   Cards face the front wall; their depth step (--gpz) is in geometry.ts. */
 .ca-slot {
-  --x: calc((var(--i) - 1.5) * var(--gsx) * var(--k));
-  --z: calc(var(--gzc) * var(--k));
+  --z: calc((var(--gzc) + (var(--i) - 1.5) * var(--gpz)) * var(--k));
   --cp: clamp(0, calc((var(--cards) - var(--i) * .07) / .79), 1);
   position: absolute;
   left: calc(var(--cw) / -2);
@@ -120,8 +119,7 @@
   transform-style: preserve-3d;
   transform-origin: 50% 0;
   transform:
-    translate3d(var(--x), calc(var(--h) / -2 + var(--sink) * (1 - var(--cp)) - var(--peek) * var(--cp)), var(--z))
-    rotateY(90deg)
+    translate3d(0, calc(var(--h) / -2 + var(--sink) * (1 - var(--cp)) - var(--peek) * var(--cp)), var(--z))
     rotateX(var(--glean));
 }
 /* The slot is only a positioning frame; the card inside takes the pointer so links are always the tap target. */
@@ -191,7 +189,7 @@
 .ca-card-title { margin: 0; font: 500 max(9.5px, 1.6 * var(--k))/1.15 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; }
 .ca-card-desc { margin: 0; font: 400 max(9px, 1.15 * var(--k))/1.35 var(--body); color: #c3ccd6; }
 .ca-icon { flex: none; width: max(15px, 2.2 * var(--k)); height: max(15px, 2.2 * var(--k)); }
-.ca-card-tech { position: relative; z-index: 1; width: 100%; height: auto; margin-top: auto; fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
+.ca-card-tech { position: relative; z-index: 1; width: calc(19 * var(--k)); max-width: 100%; height: auto; margin-top: auto; fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
 .ca-card-tech rect, .ca-card-tech .ca-tech-dot { fill: var(--accent); stroke: none; }
 .ca-card-tech .ca-tech-dot { opacity: .45; }
 
@@ -225,7 +223,7 @@
 .ca-transition[data-stage="flight"]::backdrop { animation: ca-fade .5s ease both; }
 .ca-sheet { position: absolute; inset: 0; outline: none; transition: clip-path .5s cubic-bezier(.2, .7, .25, 1); }
 .ca-transition[data-stage="flight"] .ca-sheet { visibility: hidden; }
-.ca-flyer { --k: 20px; --th: 0px; position: fixed; left: 0; top: 0; width: calc(22 * var(--k)); height: calc(14.8 * var(--k)); transform-origin: 0 0; pointer-events: none; visibility: hidden; opacity: 0; }
+.ca-flyer { --k: 20px; --th: 0px; position: fixed; left: 0; top: 0; width: calc(48 * var(--k)); height: calc(14.8 * var(--k)); transform-origin: 0 0; pointer-events: none; visibility: hidden; opacity: 0; }
 .ca-flyer .ca-card-face { transform: none; transition: none; box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent); }
 .ca-transition[data-stage="flight"] .ca-flyer, .ca-transition[data-stage="unfold"] .ca-flyer, .ca-transition[data-stage="fold"] .ca-flyer { visibility: visible; opacity: 1; }
 .ca-transition[data-stage="open"] .ca-flyer { transition: opacity .3s ease, visibility 0s linear .3s; }
@@ -263,7 +261,7 @@
 /* ---- Small screens: same scene, just scaled by --k; the title wraps on cards ---- */
 @media (max-width: 700px) {
   .ca-scene { --k: min(13px, calc(100cqw / 62)); --ax: calc(.5 * var(--k)); --turn: -24deg; }
-  .ca-brand { letter-spacing: .1em; font-size: max(6px, .7 * var(--k)); gap: .5em; }
+  .ca-brand { letter-spacing: .3em; font-size: max(6.5px, .78 * var(--k)); }
 }
 
 /* Reduced motion: no travel or swing; views simply appear. */

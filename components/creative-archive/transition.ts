@@ -2,6 +2,10 @@ import type { useRouter } from "next/navigation";
 import { markArrival } from "./arrival";
 import { easeInOut, mixQuad, quadMatrix, rectQuad, tween, wait, type Point, type Quad } from "./flight";
 
+/** On-screen width of the flying card before and after it grows. */
+const MID_WIDTH = 720;
+const BIG_WIDTH = 1080;
+
 /**
  * The way into a category page and back.
  *   open:  card slides further out → flies to the centre → gives a short shake → grows →
@@ -87,8 +91,8 @@ export function setupTransitions(
     const place = (quad: Quad) => { flyer.style.transform = quadMatrix(flyer.offsetWidth, flyer.offsetHeight, quad); };
     place(from);
     slot.setAttribute("data-away", "");
-    const mid = centreSize(flyer, 420);
-    const big = centreSize(flyer, 660);
+    const mid = centreSize(flyer, MID_WIDTH);
+    const big = centreSize(flyer, BIG_WIDTH);
     const midQuad = rectQuad(mid.cx, mid.cy, mid.w, mid.h);
     await tween(620, (t) => place(mixQuad(from, midQuad, easeInOut(t), 60)));
     await tween(460, (t) => place(rectQuad(mid.cx, mid.cy, mid.w, mid.h, Math.sin(t * Math.PI * 7) * 2.4 * (1 - t))));
@@ -128,8 +132,8 @@ export function setupTransitions(
       if (disposed) return;
       window.scrollTo({ top: y, behavior: "instant" });
       await wait(60);
-      const big = centreSize(flyer, 660);
-      const mid = centreSize(flyer, 420);
+      const big = centreSize(flyer, BIG_WIDTH);
+      const mid = centreSize(flyer, MID_WIDTH);
       const place = (quad: Quad) => { flyer.style.transform = quadMatrix(flyer.offsetWidth, flyer.offsetHeight, quad); };
       place(rectQuad(big.cx, big.cy, big.w, big.h));
       panel.style.clipPath = "inset(0 0 0 0 round 0px)";

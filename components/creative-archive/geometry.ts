@@ -3,18 +3,17 @@
  * archive-box.tsx turns these into CSS variables and into the facets of the rounded walls.
  */
 export const G = {
-  W: 17,          // box width (x): just wide enough for the card stack
-  D: 26,          // box depth (z)
+  W: 54,          // box length (x)
+  D: 22,          // box depth (z)
   H: 11,        // box height (y)
   T: 1.3,         // wall thickness
   R: 3.6,         // plan-view corner radius (the rounded metal corners)
   LT: 1.5,        // lid thickness
-  CW: 22,         // card width
+  CW: 48,         // card width: fills the box from side wall to side wall
   CH: 14.8,       // card height
   TH: .8,         // card thickness
-  SX: 2.3,        // card-to-card step along the box length
-  PZ: 3.3,        // card-to-card step in depth
-  ZC: -0.2,       // depth of the stack centre
+  PZ: 3.2,        // card-to-card step in depth (tightly packed, back to front)
+  ZC: -1.7,       // depth of the stack centre (the lean brings the lower edges forward)
   PEEK: 2.2,      // how far a resting card stands above the rim
   SINK: 1.1,      // closed: card top sits this far below the rim
   LEAN: 16,       // resting lean of each card, degrees (top leans back)
