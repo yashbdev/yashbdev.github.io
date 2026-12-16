@@ -34,7 +34,7 @@ function briefHead(project: UiUxProject) {
     },
     links: template.links,
     // A newer stylesheet version, so a cached copy without the logo rules is not reused.
-    styles: ["../case-study.css?v=12", "../../pwa.css?v=2"],
+    styles: ["../case-study.css?v=13", "../../pwa.css?v=2"],
     schema: {
       "@context": "https://schema.org",
       "@type": "CreativeWork",

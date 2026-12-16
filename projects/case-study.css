@@ -1292,3 +1292,5 @@ html:has(.cs-lightbox[open]) {
 }
 .cs-hero-logo[src*="/assets/projects/"] { box-sizing: content-box; padding: 6px; border-radius: 10px; background: var(--logo-plate, #070a0f); }
 .cs-lightbox-body img[src*="/assets/projects/"] { background: var(--logo-plate, #070a0f); }
+.cs-lead-list { margin: 0; padding-left: 1.2em; }
+.cs-lead-list li::marker { color: var(--cs-cyan); }

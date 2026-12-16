@@ -26,6 +26,8 @@ export type UiUxProject = {
   /** Either a flat list or named groups. */
   features?: string[];
   featureGroups?: { title: string; items: string[] }[];
+  /** Bullet points for the four closing sections of the page. */
+  review?: { role: string[]; challenges: string[]; decisions: string[]; learnings: string[] };
   /** `file` is inside assets/projects/<slug>/. `backdrop` is the plate behind the logo. */
   logo: { file: string; alt: string; backdrop: string };
   images: {
@@ -48,6 +50,13 @@ export const uiUxProjects = [
     overview: "HelpElla connects families seeking reliable care with independent caregivers looking for flexible work opportunities. The platform brings care coordination, scheduling, payment security and insurance documentation into one unified experience.",
     objective: "Create an intuitive, trustworthy and accessible experience for both families and independent care providers.",
     features: ["Reliable Family Care", "Independent Caregiver Platform", "Flexible Scheduling", "Care Team Management", "Backup Care Pods", "Automated Insurance Receipts", "Secure Escrow and Guaranteed Payouts"],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for families and independent caregivers.", "Structuring two distinct user journeys within one platform.", "Designing interfaces for care coordination and scheduling.", "Simplifying payment and insurance-related information."],
+      challenges: ["Balancing the different needs of families and caregivers.", "Establishing trust through a clear and approachable interface.", "Simplifying complex scheduling and financial information.", "Maintaining accessibility across both user journeys."],
+      decisions: ["Separate user journeys based on care requirements.", "Clear navigation and structured information hierarchy.", "Reassuring colors and approachable visual elements.", "Consistent interface patterns for care management."],
+      learnings: ["Trust is essential when designing care-related experiences.", "Role-based navigation can reduce unnecessary complexity.", "Clear financial information supports user confidence.", "Accessibility should remain central to healthcare-related design."],
+    },
     logo: { file: "logo.webp", alt: "HelpElla logo: two people forming a heart under a house roof", backdrop: LIGHT },
     images: {},
   },
@@ -60,6 +69,13 @@ export const uiUxProjects = [
     overview: "Motopacker helps motorcycle riders prepare for weekend adventures and long-distance journeys. Riders can create personalized packing lists, organize their equipment, calculate luggage weight and volume, and explore community-created loadouts.",
     objective: "Simplify motorcycle trip preparation through an organized, practical and rider-friendly digital experience.",
     features: ["Custom Packing Lists", "Motorcycle Gear Organization", "Automatic Weight Calculation", "Bag Volume Calculation", "Load Distribution", "Community Loadouts", "Reusable Packing Templates", "Moto Camp Nerd Community"],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for motorcycle packing and trip preparation.", "Structuring personalized packing lists and gear categories.", "Designing weight and volume management interfaces.", "Organizing community loadouts and reusable templates."],
+      challenges: ["Presenting weight and volume information without overwhelming users.", "Supporting different motorcycle types and travel requirements.", "Making detailed packing lists easy to manage.", "Balancing practical tools with community features."],
+      decisions: ["Structured gear categories for efficient organization.", "Clear visual hierarchy for weight and volume information.", "Consistent packing-list components.", "Accessible community loadout and template layouts."],
+      learnings: ["Utility-focused interfaces should prioritize clarity.", "Complex numerical information benefits from visual organization.", "Flexible layouts can support different travel scenarios.", "Community content should complement core functionality."],
+    },
     logo: { file: "logo.webp", alt: "MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy.", backdrop: LIGHT },
     images: {},
   },
@@ -72,6 +88,13 @@ export const uiUxProjects = [
     overview: "Free420 Premium is a membership platform centered around cannabis culture, loyalty rewards and exclusive member benefits. The experience organizes membership information, reward balances, limited collections and exclusive opportunities into a cohesive interface.",
     objective: "Present membership benefits, reward information and exclusive content through a clear, visually engaging interface.",
     features: ["Premium Membership Dashboard", "2,500 Monthly Points", "Early Access to Limited Drops", "Double Points Multiplier", "Premium-Only Merchandise", "Golden Ticket Management", "Exclusive Collections", "Giveaway Information"],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for the premium membership experience.", "Organizing membership benefits and loyalty information.", "Designing interfaces for point balances and exclusive content.", "Establishing a consistent premium visual identity."],
+      challenges: ["Presenting multiple membership benefits clearly.", "Communicating point allocations and reward information.", "Differentiating premium and standard membership content.", "Maintaining visual consistency across membership features."],
+      decisions: ["Dedicated visual hierarchy for membership information.", "Clearly structured points and benefits sections.", "Consistent premium visual treatments.", "Transparent presentation of reward and giveaway information."],
+      learnings: ["Membership information should be easy to understand.", "Visual hierarchy improves the clarity of complex benefit structures.", "Consistent branding supports a cohesive membership experience.", "Transparency is important when presenting rewards and eligibility."],
+    },
     logo: { file: "logo.webp", alt: "Free 420 logo: a treasure chest of gold coins with green leaves", backdrop: DARK },
     images: {},
   },
@@ -85,6 +108,13 @@ export const uiUxProjects = [
     overview: "Verde Springs presents premium glass-bottled water through a clean, sophisticated digital experience focused on product presentation and convenient delivery.",
     objective: "Communicate premium product quality through elegant typography, minimal layouts and a clear customer journey.",
     features: ["Premium Product Presentation", "Glass-Bottled Water", "Delivery-Focused Experience", "Refined Brand Presentation", "Minimal User Interface"],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for a premium water brand.", "Structuring product presentation and delivery-focused interfaces.", "Translating brand identity into a digital experience.", "Maintaining consistency across typography and visual elements."],
+      challenges: ["Communicating premium product quality through minimal design.", "Balancing brand storytelling with product information.", "Maintaining a clean and focused customer journey.", "Creating visual interest without unnecessary complexity."],
+      decisions: ["Refined typography and generous visual spacing.", "Minimal layouts emphasizing product presentation.", "Clear hierarchy for delivery-related information.", "Consistent brand-focused visual elements."],
+      learnings: ["Minimalism requires careful attention to visual hierarchy.", "Typography plays an important role in premium brand perception.", "Product presentation should support both clarity and brand identity.", "A focused interface can simplify the customer journey."],
+    },
     logo: { file: "logo.webp", alt: "Verde Springs logo: a dark letter V dissolving into water ripples", backdrop: "#f5f3ef" },
     images: {},
   },
@@ -97,6 +127,13 @@ export const uiUxProjects = [
     overview: "QuestBoard connects individuals who need assistance with local people looking for flexible work. From home repairs and yard work to everyday tasks, the platform simplifies finding help and discovering earning opportunities within local communities.",
     objective: "Create a simple and approachable marketplace experience that supports both task posters and skilled workers.",
     features: ["Create and Post Quests", "Discover Local Tasks", "Find Skilled Workers", "Flexible Work Opportunities", "Community Connections", "Task Management", "Secure Payment Experience"],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for a community-driven task marketplace.", "Structuring experiences for task posters and workers.", "Designing task discovery and management interfaces.", "Organizing community and work-related information."],
+      challenges: ["Supporting two different marketplace user groups.", "Simplifying task creation and discovery.", "Communicating trust and reliability through interface design.", "Maintaining clarity across different task categories."],
+      decisions: ["Distinct navigation paths for posting and finding quests.", "Structured task cards with essential information.", "Clear visual hierarchy for task management.", "Consistent interaction patterns across the marketplace."],
+      learnings: ["Two-sided marketplaces require balanced user journeys.", "Clear task information supports informed decisions.", "Consistent navigation reduces marketplace complexity.", "Trust and transparency are important in community-based platforms."],
+    },
     logo: { file: "logo.webp", alt: "QuestBoard logo: a gold letter Q on a bevelled teal tile", backdrop: DARK },
     images: {},
   },
@@ -115,6 +152,13 @@ export const uiUxProjects = [
       { title: "Wellness and Entertainment", items: ["Meditation", "Music"] },
       { title: "Artificial Intelligence", items: ["AI"] },
     ],
+    // Draft copy: confirm the role and learning statements before publishing.
+    review: {
+      role: ["UI/UX design for a multifunctional utility application.", "Organizing all 15 features into logical categories.", "Establishing consistent interfaces across different tools.", "Structuring navigation for utilities, wellness and AI features."],
+      challenges: ["Managing 15 different features within one application.", "Preventing feature overload and navigation complexity.", "Maintaining consistency across different utility interfaces.", "Balancing technical functionality with everyday usability."],
+      decisions: ["Logical grouping of tools by functionality.", "Consistent iconography and interface components.", "Clear navigation for accessing individual utilities.", "Modular layouts that accommodate different tool requirements."],
+      learnings: ["Information architecture is critical in multifunctional applications.", "Logical feature categorization can reduce cognitive load.", "Reusable components support design consistency.", "Complex functionality benefits from simple and focused interfaces."],
+    },
     logo: { file: "logo.webp", alt: "Macro Tech Titan logo: blue MTT lettering inside a glowing arc", backdrop: "#04121f" },
     images: {},
   },

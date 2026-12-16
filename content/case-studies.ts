@@ -70,7 +70,12 @@ function projectStudy(project: UiUxProject, index: number) {
     },
     finalDesign: slot(finalDesign, "Final design screens to be added."),
     cta: template.cta,
-    reviewSections: template.reviewSections.map(({ heading }) => ({ heading, text: PENDING })),
+    // The template's headings, in its order: role, challenges, decisions, learnings.
+    reviewSections: (["role", "challenges", "decisions", "learnings"] as const).map((key, i) => {
+      const { heading } = template.reviewSections[i];
+      const items = project.review?.[key];
+      return items ? { heading, items } : { heading, text: PENDING };
+    }),
   };
 }
 
