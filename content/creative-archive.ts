@@ -65,9 +65,9 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Placeholder: interface and product design work. Final copy will be added later.",
     placeholder: true,
     projects: [
-      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy" },
-      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency" },
-      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", ariaLabel: "View Case Study: Fyle My Style" },
+      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy", logo: { src: "assets/therapy-logo.png", alt: "THERAPY logo", backdrop: "#070a0f" } },
+      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency", logo: { src: "assets/apex-logo.png", alt: "APEX Agency logo", backdrop: "#070a0f" } },
+      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", ariaLabel: "View Case Study: Fyle My Style", logo: { src: "assets/fylemystyle-logo.png", alt: "FyleMyStyle logo", backdrop: "#070a0f" } },
       ...uiUxProjects.map((project) => ({
         title: project.name,
         href: `projects/${project.slug}/`,

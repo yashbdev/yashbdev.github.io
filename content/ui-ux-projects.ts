@@ -159,7 +159,7 @@ export const uiUxProjects = [
       decisions: ["Logical grouping of tools by functionality.", "Consistent iconography and interface components.", "Clear navigation for accessing individual utilities.", "Modular layouts that accommodate different tool requirements."],
       learnings: ["Information architecture is critical in multifunctional applications.", "Logical feature categorization can reduce cognitive load.", "Reusable components support design consistency.", "Complex functionality benefits from simple and focused interfaces."],
     },
-    logo: { file: "logo.webp", alt: "Macro Tech Titan logo: blue MTT lettering inside a glowing arc", backdrop: "#04121f" },
+    logo: { file: "logo-banner.webp", alt: "Macro Tech Titan logo: blue MTT lettering inside a glowing arc", backdrop: "#04121f" },
     images: {},
   },
 ] as const satisfies readonly UiUxProject[];
