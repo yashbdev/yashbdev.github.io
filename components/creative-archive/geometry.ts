@@ -12,10 +12,10 @@ export const G = {
   CW: 22,         // card width
   CH: 14.8,       // card height
   TH: .8,         // card thickness
-  SX: 10,        // card-to-card step along the box length
+  SX: 2.3,        // card-to-card step along the box length
   PZ: 3.3,        // card-to-card step in depth
   ZC: -0.2,       // depth of the stack centre
-  PEEK: 9.6,      // how far a resting card stands above the rim
+  PEEK: 2.2,      // how far a resting card stands above the rim
   SINK: 1.1,      // closed: card top sits this far below the rim
   LEAN: 16,       // resting lean of each card, degrees (top leans back)
   LID_OPEN: 104,  // lid opening angle, degrees

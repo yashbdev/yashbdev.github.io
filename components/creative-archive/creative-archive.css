@@ -21,7 +21,7 @@
   --th: calc(var(--gth) * var(--k));
   --peek: calc(var(--gpeek) * var(--k));
   --sink: calc(var(--gsink) * var(--k));
-  --pop: calc(9.5 * var(--k));         /* extra lift of the active card */
+  --pop: calc(10.5 * var(--k));         /* extra lift of the active card */
   --tilt: -28deg;                      /* camera looks down on the box */
   --turn: -27deg;                      /* three-quarter view, right end toward the viewer */
   --ax: calc(1 * var(--k));
@@ -136,10 +136,10 @@
   transition: transform .5s cubic-bezier(.2, .7, .25, 1);
 }
 /* Active card: rises out of the stack, turns toward the viewer and stands in front of its neighbours. */
-.ca-stage[data-open] .ca-slot[data-active] .ca-card { transform: translate3d(calc(var(--k) * -4), calc(-1 * var(--pop)), 0) rotateY(-38deg) scale(1.04); }
+.ca-stage[data-open] .ca-slot[data-active] .ca-card { transform: translate3d(0, calc(-1 * var(--pop)), 0); }
 @media (hover: hover) {
   .ca-stage[data-open] .ca-slot:hover .ca-card,
-  .ca-stage[data-open] .ca-slot:has(:focus-visible) .ca-card { transform: translate3d(calc(var(--k) * -4), calc(-1 * var(--pop)), 0) rotateY(-38deg) scale(1.04); }
+  .ca-stage[data-open] .ca-slot:has(:focus-visible) .ca-card { transform: translate3d(0, calc(-1 * var(--pop)), 0); }
 }
 
 .ca-card-face {
@@ -185,44 +185,90 @@
 .ca-card-side-l { left: 0; }
 .ca-card-side-r { left: 100%; }
 
-.ca-card-head { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(.7 * var(--k)); color: var(--accent); }
+.ca-card-head { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(.8 * var(--k)); color: var(--accent); }
 .ca-card-row { display: flex; align-items: center; justify-content: space-between; }
-.ca-card-no { font: 500 max(9px, .95 * var(--k))/1 var(--display); letter-spacing: .08em; }
-.ca-card-title { max-width: none; }
-.ca-card-title { margin: 0; font: 500 max(9px, 1.08 * var(--k))/1.15 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; max-width: none; }
-.ca-icon { flex: none; width: max(15px, 2 * var(--k)); height: max(15px, 2 * var(--k)); }
+.ca-card-no { font: 500 max(9px, 1.15 * var(--k))/1 var(--display); letter-spacing: .08em; }
+.ca-card-title { margin: 0; font: 500 max(9.5px, 1.6 * var(--k))/1.15 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; }
+.ca-card-desc { margin: 0; font: 400 max(9px, 1.15 * var(--k))/1.35 var(--body); color: #c3ccd6; }
+.ca-icon { flex: none; width: max(15px, 2.2 * var(--k)); height: max(15px, 2.2 * var(--k)); }
+.ca-card-tech { position: relative; z-index: 1; width: 100%; height: auto; margin-top: auto; fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
+.ca-card-tech rect, .ca-card-tech .ca-tech-dot { fill: var(--accent); stroke: none; }
+.ca-card-tech .ca-tech-dot { opacity: .45; }
 
-/* Details stay hidden until the card is active. */
-.ca-card-more { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; opacity: 0; transform: translateY(calc(.8 * var(--k))); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .25, 1); }
-.ca-slot[data-active] .ca-card-more { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+/* At rest only the coloured edges show; the printed face appears when the card is lifted. */
+.ca-slot .ca-card-head, .ca-slot .ca-card-art, .ca-slot .ca-card-tech { opacity: 0; transition: opacity .3s ease; }
+.ca-slot[data-active] :is(.ca-card-head, .ca-card-art), .ca-slot:has(:focus-visible) :is(.ca-card-head, .ca-card-art) { opacity: 1; }
+.ca-slot[data-active] .ca-card-tech, .ca-slot:has(:focus-visible) .ca-card-tech { opacity: .7; }
 @media (hover: hover) {
-  .ca-stage[data-open] .ca-slot:hover .ca-card-more { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
+  .ca-stage[data-open] .ca-slot:hover :is(.ca-card-head, .ca-card-art) { opacity: 1; }
+  .ca-stage[data-open] .ca-slot:hover .ca-card-tech { opacity: .7; }
 }
-.ca-slot:has(:focus-visible) .ca-card-more { opacity: 1; transform: none; pointer-events: auto; }
-/* While one card is active the others step back. The filter sits on the flat face so the 3D stays intact. */
-.ca-stage[data-active] .ca-slot:not([data-active]) .ca-card-face { filter: brightness(.5) saturate(.75); }
-@media (hover: hover) {
-  .ca-cards:has(.ca-slot:hover) .ca-slot:not(:hover):not([data-active]) .ca-card-face { filter: brightness(.5) saturate(.75); }
-}
+/* While one card is active the others step back. */
+.ca-stage[data-active] .ca-slot:not([data-active]) .ca-card-face { filter: brightness(.6) saturate(.8); }
 .ca-slot[data-active] .ca-card-face { box-shadow: 0 0 calc(2.6 * var(--k)) color-mix(in srgb, var(--accent) 60%, transparent); }
-.ca-card-sub { margin: calc(.8 * var(--k)) 0 0; padding-top: calc(.8 * var(--k)); border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font: 400 max(9px, .85 * var(--k))/1.3 var(--body); color: #a9b2bc; }
-.ca-card-links { margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: calc(.1 * var(--k)); }
-.ca-card-link { display: flex; align-items: center; gap: .7em; padding: calc(.25 * var(--k)) 0; font: 500 max(9px, .9 * var(--k))/1.25 var(--ui); color: color-mix(in srgb, var(--accent) 75%, #fff); text-decoration: none; }
-.ca-card-link::before { content: "/"; color: var(--accent); }
-.ca-card-link > span[aria-hidden] { display: none; }
-.ca-card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ca-slot:has(:focus-visible) .ca-card-face { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Still, invisible link over the card's resting place (see archive-card.tsx). */
+.ca-hit { position: absolute; inset: 0; transform: translateZ(calc(var(--th) / 2)); pointer-events: auto; cursor: pointer; border-radius: calc(1.7 * var(--k)); }
+.ca-card { cursor: pointer; }
+/* Clicked card: slides a little further out, then hands over to the flying copy. */
+.ca-stage .ca-slot.ca-slot[data-extract] .ca-card { transform: translate3d(0, calc(-1 * var(--pop) - 2.5 * var(--k)), 0); transition-duration: .36s; }
+.ca-slot[data-away] .ca-card { visibility: hidden; transition: none; }
+.ca-slot[data-away] .ca-card * { visibility: hidden; }
+
+/* ---- Heading is visually hidden; keep the chatbot's scroll target comfortable ---- */
+.ca-section .ca-anchor { scroll-margin-top: 90px; }
+
+/* ---- Category view ---- */
+.ca-detail { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #ebebeb; overflow: hidden; }
+.ca-detail[open], .ca-detail:target:not([data-enhanced]) { display: flex; align-items: center; justify-content: center; z-index: 10000; }
+.ca-detail::backdrop { background: rgba(4, 6, 9, .86); }
+.ca-detail[data-stage="flight"]::backdrop { animation: ca-fade .5s ease both; }
+.ca-detail:target:not([data-enhanced]) { background: rgba(4, 6, 9, .95); }
+.ca-panel { position: relative; box-sizing: border-box; width: min(960px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: clamp(18px, 4vw, 40px); border-radius: 22px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), linear-gradient(160deg, #161a21, #090a0d 70%);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 30%, transparent); transition: clip-path .5s cubic-bezier(.2, .7, .25, 1), opacity .3s ease; }
+.ca-panel > * { transition: opacity .35s ease .12s; }
+.ca-detail[data-stage="flight"] .ca-panel { visibility: hidden; }
+.ca-detail[data-stage="unfold"] .ca-panel > *, .ca-detail[data-stage="fold"] .ca-panel > * { opacity: 0; transition-delay: 0s; }
+.ca-detail[data-stage="fold"] .ca-panel > * { transition-duration: .18s; }
+.ca-flyer { --k: 20px; --th: 0px; position: fixed; left: 0; top: 0; width: calc(22 * var(--k)); height: calc(14.8 * var(--k)); transform-origin: 0 0; pointer-events: none; visibility: hidden; opacity: 0; }
+.ca-flyer .ca-card-face { transform: none; transition: none; box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent); }
+.ca-detail[data-stage="flight"] .ca-flyer, .ca-detail[data-stage="unfold"] .ca-flyer, .ca-detail[data-stage="fold"] .ca-flyer { visibility: visible; opacity: 1; }
+.ca-detail[data-stage="open"] .ca-flyer { transition: opacity .3s ease, visibility 0s linear .3s; }
+.ca-detail[data-stage="fold"] .ca-flyer { transition: opacity .3s ease .12s; }
+@keyframes ca-fade { from { opacity: 0; } }
+.ca-back-btn { display: inline-block; margin-bottom: 18px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; color: #fff; text-decoration: none; font: 500 13px/1 var(--ui); }
+.ca-back-btn:focus-visible, .ca-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ca-panel-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 12px; color: var(--accent); }
+.ca-panel-head > :nth-child(n+3) { grid-column: 1 / -1; }
+.ca-panel-no { font: 500 18px/1 var(--display); }
+.ca-panel-title { margin: 14px 0 0; font: 500 clamp(24px, 5vw, 42px)/1.15 var(--display); text-transform: uppercase; color: #fff; }
+.ca-panel-sub { margin: 6px 0 0; font: 500 14px/1.4 var(--ui); }
+.ca-panel-intro { margin: 14px 0 0; max-width: 60ch; font: 400 15px/1.6 var(--body); color: #b9c2cc; }
+.ca-panel-focus { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ca-panel-focus li { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: #e6edf3; font: 400 13px/1.2 var(--body); }
+.ca-panel-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ca-project { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .09); background: #0d1015; color: #fff; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.ca-project:hover { border-color: var(--accent); transform: translateY(-3px); }
+/* Dummy preview until real artwork is supplied */
+.ca-project-art { grid-column: 1 / -1; position: relative; display: block; aspect-ratio: 16 / 10; width: 100%; max-height: min(320px, 34vh); border-radius: 9px; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 38%, #0b0d10), #0b0d10 68%); }
+.ca-project-art i { position: absolute; left: 10%; height: 7%; border-radius: 99px; background: rgba(255, 255, 255, .28); }
+.ca-project-art i:nth-child(1) { top: 18%; width: 46%; }
+.ca-project-art i:nth-child(2) { top: 32%; width: 30%; opacity: .6; }
+.ca-project-art i:nth-child(3) { top: 54%; width: 80%; height: 32%; border-radius: 8px; opacity: .35; }
+.ca-project-art[data-variant="1"] i:nth-child(3) { left: 52%; top: 18%; width: 38%; height: 64%; }
+.ca-project-art[data-variant="2"] i:nth-child(3) { top: 50%; width: 38%; box-shadow: 0 0 0 0 transparent; }
+.ca-project-name { font: 500 14px/1.35 var(--ui); }
+.ca-project-go { color: var(--accent); font: 500 13px/1.35 var(--ui); }
 
 /* ---- Small screens: same scene, just scaled by --k; the title wraps on cards ---- */
 @media (max-width: 700px) {
   .ca-scene { --k: min(13px, calc(100cqw / 62)); --ax: calc(.5 * var(--k)); --turn: -24deg; }
   .ca-brand { letter-spacing: .3em; font-size: max(6.5px, .78 * var(--k)); }
-  .ca-card-sub { display: none; }  /* keeps all three project links inside the short mobile card */
 }
 
-/* Reduced motion: no travel or swing; the reveal is a plain fade. */
+/* Reduced motion: no travel or swing; views simply appear. */
 @media (prefers-reduced-motion: reduce) {
-  .ca-card { transition: none; }
-  .ca-card-more { transform: none; transition: opacity .15s linear; }
-  .ca-stage[data-open] .ca-slot[data-active] .ca-card,
-  .ca-stage[data-open] .ca-slot:hover .ca-card { transform: translate3d(0, calc(-1 * var(--pop)), 0); }
+  .ca-card, .ca-panel, .ca-panel > *, .ca-project { transition: none; }
 }

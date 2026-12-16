@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { setupDetailViews } from "./detail-view";
 
 /** Scroll distance mapping: progress is 0 while the scene's top edge is at START of the viewport
  *  and 1 once it has risen to END. Tune these to change how early the box starts to open. */
@@ -20,7 +21,8 @@ const smooth = (n: number) => n * n * (3 - 2 * n);
  * works without JavaScript; this adds
  *  - scroll-controlled lid and cards: closed at the top of the page, open at the archive,
  *    and fully reversible in both directions,
- *  - one active card at a time (hover, keyboard focus, or tap on touch screens).
+ *  - one active card at a time (hover, keyboard focus, or tap on touch screens),
+ *  - the animated category view opened by clicking a card (see detail-view.ts).
  * State lives in custom properties and data attributes, so nothing re-renders.
  */
 export function ArchiveBehavior() {
@@ -87,9 +89,12 @@ export function ArchiveBehavior() {
     /* ---- One active card at a time ---- */
     const settle = () => {
       window.clearTimeout(leaveTimer);
-      leaveTimer = window.setTimeout(() => setActive(null), 140);
+      leaveTimer = window.setTimeout(() => { if (!document.querySelector(".ca-detail[open]")) setActive(null); }, 140);
     };
     let lastPointer = "mouse";
+    const section = root.closest<HTMLElement>(".ca-section")!;
+    const views = setupDetailViews(section, slots, setActive, reduced);
+    cleanups.push(() => views.dispose());
     slots.forEach((slot, index) => {
       const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (event: HTMLElementEventMap[K]) => void, capture = false) => {
         slot.addEventListener(type, fn, capture);
@@ -101,18 +106,23 @@ export function ArchiveBehavior() {
       on("pointerleave", (event) => { if (event.pointerType === "mouse" || event.pointerType === "pen") settle(); });
       on("focusin", () => { if (interactive()) setActive(index); });
       on("focusout", (event) => { if (!slot.contains(event.relatedTarget as Node | null)) settle(); });
-      // Touch: the first tap opens the card; links inside an open card then behave normally.
+      // Mouse, pen and keyboard open the category at once. On touch the first tap lifts the
+      // card and the second opens it. Modified clicks keep their normal link behaviour.
       on("click", (event) => {
-        if (lastPointer !== "touch" || slot.hasAttribute("data-active") || !interactive()) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
-        event.stopPropagation();
-        setActive(index);
-      }, true);
+        if (lastPointer === "touch" && !slot.hasAttribute("data-active") && interactive()) {
+          setActive(index);
+          return;
+        }
+        lastPointer = "mouse";
+        views.request(index);
+      });
     });
     const onOutside = (event: PointerEvent) => {
-      if (!(event.target as Element | null)?.closest(".ca-slot")) setActive(null);
+      if (!(event.target as Element | null)?.closest(".ca-slot, .ca-detail")) setActive(null);
     };
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setActive(null); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".ca-detail[open]")) setActive(null); };
     document.addEventListener("pointerdown", onOutside);
     document.addEventListener("keydown", onKey);
     cleanups.push(() => {

@@ -26,7 +26,11 @@ export type ArchiveCategory = {
   /** Category accent colour (any CSS colour). */
   accent: string;
   icon: ArchiveIcon;
-  /** Temporary description used by the category view in a later phase. */
+  /** Short line shown on the card under the heading (editable dummy copy). */
+  blurb: string;
+  /** Focus areas listed in the category view (editable dummy copy). */
+  focus: string[];
+  /** Introduction shown in the category view. */
   description: string;
   placeholder: boolean;
   projects: ArchiveProject[];
@@ -50,6 +54,8 @@ export const archiveCategories: ArchiveCategory[] = [
     subtitle: "Digital Experiences",
     accent: "#00D9FF",
     icon: "ui-ux",
+    blurb: "Interfaces and product flows shaped around real people.",
+    focus: ["Interface design", "Experience design", "Product flows"],
     description: "Placeholder: interface and product design work. Final copy will be added later.",
     placeholder: true,
     projects: [
@@ -65,6 +71,8 @@ export const archiveCategories: ArchiveCategory[] = [
     subtitle: "Visual Identity & Branding",
     accent: "#A855F7",
     icon: "graphic",
+    blurb: "Identity systems, logos and visuals with a clear voice.",
+    focus: ["Logo systems", "Brand identity", "Campaign visuals"],
     description: "Placeholder: logo and brand identity work. Final copy will be added later.",
     placeholder: true,
     projects: [
@@ -78,6 +86,8 @@ export const archiveCategories: ArchiveCategory[] = [
     subtitle: "Motion & Storytelling",
     accent: "#FFB547",
     icon: "video",
+    blurb: "Edits and motion that carry a story from start to finish.",
+    focus: ["Editing and pacing", "Motion graphics", "Colour and sound"],
     description: "Placeholder: video editing and motion work. Final copy will be added later.",
     placeholder: true,
     projects: [
@@ -91,6 +101,8 @@ export const archiveCategories: ArchiveCategory[] = [
     subtitle: "Design Meets Technology",
     accent: "#2DD4A0",
     icon: "development",
+    blurb: "Designs turned into working products with AI assistance.",
+    focus: ["Design to code", "Prototyping", "Web builds"],
     description: "Placeholder: design-to-code and AI-assisted development work. Final copy will be added later.",
     placeholder: true,
     projects: [
