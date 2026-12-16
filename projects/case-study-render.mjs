@@ -555,7 +555,7 @@ export function renderCaseStudy(project) {
             .map(
               (feature, idx) => `
               <article class="cs-feature-item">
-                <span class="cs-feature-index">0${idx + 1}</span>
+                <span class="cs-feature-index">${String(idx + 1).padStart(2, '0')}</span>
                 <h3>${escapeHtml(feature.title)}</h3>
                 <p>${escapeHtml(feature.description)}</p>
               </article>
@@ -697,7 +697,9 @@ export function renderCaseStudy(project) {
       ${project.reviewSections.map((section, index) => `
         <section class="cs-section cs-reveal" aria-labelledby="cs-review-${index}">
           <h2 id="cs-review-${index}">${escapeHtml(section.heading)}</h2>
-          <div class="cs-surface-box"><p class="cs-lead">${escapeHtml(section.text)}</p></div>
+          <div class="cs-surface-box">${section.items
+            ? `<ul class="cs-lead cs-lead-list">${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+            : `<p class="cs-lead">${escapeHtml(section.text)}</p>`}</div>
         </section>`).join('')}
       <section class="cs-section cs-reveal" aria-labelledby="cs-cta-title">
         <div class="cs-cta-card">
