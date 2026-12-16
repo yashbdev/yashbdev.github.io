@@ -22,8 +22,13 @@ export type ArchiveProject = {
   summary?: string;
   /** Shown on the card instead of the placeholder preview. `src` is relative to the site root. */
   logo?: { src: string; alt: string; backdrop: string };
-  /** Project artwork shown edge to edge on the card, uncropped. Used instead of `logo`. */
-  preview?: { src: string; alt: string; backdrop: string };
+};
+
+/** A single-image page layout, used instead of the project cards. */
+export type ArchiveShowcase = {
+  /** `src` and `href` are relative to the site root. The image links to the project page. */
+  image: { src: string; alt: string; width: number; height: number; href: string; linkLabel: string };
+  sections: { title: string; text?: string; items?: string[] }[];
 };
 
 export type ArchiveCategory = {
@@ -42,6 +47,7 @@ export type ArchiveCategory = {
   description: string;
   placeholder: boolean;
   projects: ArchiveProject[];
+  showcase?: ArchiveShowcase;
 };
 
 export const archiveHeading = {
@@ -103,10 +109,26 @@ export const archiveCategories: ArchiveCategory[] = [
     icon: "graphic",
     blurb: "Identity systems, logos and visuals with a clear voice.",
     focus: ["Logo systems", "Brand identity", "Campaign visuals"],
-    description: "Brand identity, social media creatives, visual storytelling, marketing assets, and digital graphics.",
+    showcase: {
+      image: {
+        src: "assets/graphic-design-showcase.png",
+        alt: "Pencil logo sketches for STYLISTIC, TravelMedVault, PrimePet Looks and TROPHY QR",
+        width: 1672,
+        height: 941,
+        href: "projects/logo-design/",
+        linkLabel: "View Project: Logo & Brand Identity",
+      },
+      sections: [
+        { title: "About My Work", text: "I create clean, impactful and visually engaging designs that combine creativity with clear communication." },
+        { title: "What I Design", items: ["Logo Design & Branding", "Social Media Creatives", "Marketing & Promotional Graphics", "Visual Identity Design"] },
+        { title: "My Design Approach", text: "I focus on simplicity, visual balance, typography and brand consistency to create designs that are both engaging and purposeful." },
+        { title: "Tools I Use", items: ["Adobe Photoshop", "Adobe Illustrator", "Figma"] },
+      ],
+    },
+    description: "Creating meaningful visuals that communicate ideas and strengthen brand identity.",
     placeholder: true,
     projects: [
-      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity", preview: { src: "assets/logo-sketches-showcase.jpg", alt: "Pencil logo sketches for STYLISTIC, TravelMedVault, PrimePet Looks and TROPHY QR", backdrop: "#171a1e" } },
+      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity" },
     ],
   },
   {

@@ -9,6 +9,7 @@ import "./creative-archive.css";
  * the real case studies.
  */
 export function CategoryView({ category }: { category: ArchiveCategory }) {
+  const { showcase } = category;
   return (
     <main className="ca-page ca-surface" style={{ "--accent": category.accent } as CSSProperties}>
       <div className="ca-page-body">
@@ -19,32 +20,45 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
           <h1 className="ca-panel-title">{category.title}</h1>
           <p className="ca-panel-sub">{category.subtitle}</p>
           <p className="ca-panel-intro">{category.description}</p>
-          <ul className="ca-panel-focus">
-            {category.focus.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          {!showcase && (
+            <ul className="ca-panel-focus">
+              {category.focus.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
         </header>
-        <ul className={category.projects.length > 3 ? "ca-panel-projects ca-panel-projects-many" : "ca-panel-projects"}>
-          {category.projects.map((project, i) => (
-            <li key={project.href}>
-              <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
-                {project.preview ? (
-                  <span className="ca-project-art ca-project-preview" style={{ background: project.preview.backdrop }}>
-                    <img src={`/${project.preview.src}`} alt={project.preview.alt} loading="lazy" />
-                  </span>
-                ) : project.logo ? (
-                  <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
-                    <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
-                  </span>
-                ) : (
-                  <span className="ca-project-art" data-variant={i % 3} aria-hidden="true"><i /><i /><i /></span>
-                )}
-                <span className="ca-project-name">{project.cta}</span>
-                <span className="ca-project-go" aria-hidden="true">View ↗</span>
-                {project.summary && <span className="ca-project-summary">{project.summary}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {showcase ? (
+          <>
+            <a className="ca-showcase project-case-study-link" href={`/${showcase.image.href}`} aria-label={showcase.image.linkLabel}>
+              <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} />
+            </a>
+            {showcase.sections.map((section) => (
+              <section className="ca-about" key={section.title}>
+                <h2>{section.title}</h2>
+                {section.text && <p>{section.text}</p>}
+                {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
+              </section>
+            ))}
+          </>
+        ) : (
+          <ul className={category.projects.length > 3 ? "ca-panel-projects ca-panel-projects-many" : "ca-panel-projects"}>
+            {category.projects.map((project, i) => (
+              <li key={project.href}>
+                <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
+                  {project.logo ? (
+                    <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
+                      <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
+                    </span>
+                  ) : (
+                    <span className="ca-project-art" data-variant={i % 3} aria-hidden="true"><i /><i /><i /></span>
+                  )}
+                  <span className="ca-project-name">{project.cta}</span>
+                  <span className="ca-project-go" aria-hidden="true">View ↗</span>
+                  {project.summary && <span className="ca-project-summary">{project.summary}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </main>
   );
