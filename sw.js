@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v47';
+const CACHE_VERSION = 'yb-portfolio-next-v49';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,11 +6,10 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
-  "./_next/static/94HCKHM5KX6F1imwPPRoS/_buildManifest.js",
-  "./_next/static/94HCKHM5KX6F1imwPPRoS/_clientMiddlewareManifest.js",
-  "./_next/static/94HCKHM5KX6F1imwPPRoS/_ssgManifest.js",
+  "./_next/static/1blb3d9BfB8TV4w2lsdgX/_buildManifest.js",
+  "./_next/static/1blb3d9BfB8TV4w2lsdgX/_clientMiddlewareManifest.js",
+  "./_next/static/1blb3d9BfB8TV4w2lsdgX/_ssgManifest.js",
   "./_next/static/chunks/00-0l-noqhz28.js",
-  "./_next/static/chunks/030ptfi_eh9od.css",
   "./_next/static/chunks/067zaput3eg6e.js",
   "./_next/static/chunks/0cz1d0mv5g_q7.js",
   "./_next/static/chunks/12zzghlqdi8c5.js",
@@ -19,6 +18,7 @@ const CORE_PRECACHE = [
   "./_next/static/chunks/3-vaue_8cl562.js",
   "./_next/static/chunks/3ecpogktuq5yl.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
+  "./_next/static/chunks/3tv39eb-2yhoh.css",
   "./_next/static/chunks/41uk0p_stmmti.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",

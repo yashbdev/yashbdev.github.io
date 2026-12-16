@@ -1,7 +1,8 @@
-:HL["/_next/static/chunks/030ptfi_eh9od.css","style"]
+:HL["/_next/static/chunks/3tv39eb-2yhoh.css","style"]
 :HL["/styles.css?v=7","style"]
+:HL["/assets/video-editing-showcase.png","image"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"category","t":"d","k":"video","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"archive","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(home)","h":262256,"c":"$Q2"}]]
-0:{"b":"94HCKHM5KX6F1imwPPRoS","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"1blb3d9BfB8TV4w2lsdgX","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
