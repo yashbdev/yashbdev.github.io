@@ -2,12 +2,14 @@
  * The newer UI/UX case studies. Edit this file to change their copy or add artwork.
  * Each one gets a page at /projects/<slug>/ and a card on the UI/UX Design category page.
  *
- * Adding images later: put the files in assets/projects/<slug>/, `git add` them (the build
- * only publishes tracked assets) and fill the matching slot under `images`. A section is
- * shown only when its slot is filled.
+ * Every page uses the same template as the Therapy case study. Text not supplied yet reads
+ * "To be added." there, and each image slot shows the logo.
+ *
+ * Adding images later: put 16:9 files in assets/projects/<slug>/, `git add` them (the build
+ * only publishes tracked assets) and fill the matching slot under `images`.
  */
 
-export type ProjectImage = { file: string; alt: string; caption?: string; title?: string };
+export type ProjectImage = { file: string; alt: string; caption?: string };
 
 export type UiUxProject = {
   slug: string;
@@ -19,16 +21,17 @@ export type UiUxProject = {
   heroSubtitle?: string;
   overview: string;
   objective: string;
-  featuresHeading?: string;
+  /** Design tools used, for the TOOLS field. */
+  tools?: string;
   /** Either a flat list or named groups. */
   features?: string[];
   featureGroups?: { title: string; items: string[] }[];
   /** `file` is inside assets/projects/<slug>/. `backdrop` is the plate behind the logo. */
   logo: { file: string; alt: string; backdrop: string };
   images: {
+    hero?: ProjectImage;
     wireframes?: ProjectImage;
-    screenshots?: ProjectImage[];
-    mockup?: ProjectImage;
+    finalDesign?: ProjectImage;
   };
 };
 
@@ -81,7 +84,6 @@ export const uiUxProjects = [
     heroSubtitle: "Premium Water. Delivered Seamlessly.",
     overview: "Verde Springs presents premium glass-bottled water through a clean, sophisticated digital experience focused on product presentation and convenient delivery.",
     objective: "Communicate premium product quality through elegant typography, minimal layouts and a clear customer journey.",
-    featuresHeading: "Key Highlights",
     features: ["Premium Product Presentation", "Glass-Bottled Water", "Delivery-Focused Experience", "Refined Brand Presentation", "Minimal User Interface"],
     logo: { file: "logo.webp", alt: "Verde Springs logo: a dark letter V dissolving into water ripples", backdrop: "#f5f3ef" },
     images: {},

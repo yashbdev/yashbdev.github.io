@@ -1278,7 +1278,17 @@ html:has(.cs-lightbox[open]) {
   margin-top: 4px;
 }
 
-/* Logo used as the hero image until project artwork exists: whole, centred, original colours. */
-.cs-showcase-frame.cs-logo-stage { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: clamp(20px, 5vw, 56px); }
-.cs-showcase-frame.cs-logo-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.cs-subtitle { margin-top: 6px; color: var(--cs-muted); font: 400 clamp(15px, 1.6vw, 18px)/1.5 var(--cs-body); }
+/* Project logos standing in for artwork that has not been supplied yet (assets/projects/).
+   Same 16:9 box as the real showcase images; the logo stays whole, in its own colours. */
+.cs-showcase-frame img[src*="/assets/projects/"],
+.cs-landscape-frame img[src*="/assets/projects/"],
+.cs-final-stage img[src*="/assets/projects/"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  padding: 4% 0;
+  background: var(--logo-plate, #070a0f);
+}
+.cs-hero-logo[src*="/assets/projects/"] { box-sizing: content-box; padding: 6px; border-radius: 10px; background: var(--logo-plate, #070a0f); }
+.cs-lightbox-body img[src*="/assets/projects/"] { background: var(--logo-plate, #070a0f); }

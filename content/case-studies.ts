@@ -4,7 +4,15 @@ import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { renderCaseStudy } from "../projects/case-study-render.mjs";
 import type { ProjectSlug } from "./page-heads";
-import { projectAsset, uiUxProjects, type UiUxProject } from "./ui-ux-projects";
+import { projectAsset, uiUxProjects, type ProjectImage, type UiUxProject } from "./ui-ux-projects";
+
+/** The parts of the Therapy study that the newer projects share with it. */
+type TemplateStudy = {
+  role: string;
+  approach: { pillars: { heading: string }[]; processSteps: { num: string; label: string }[] };
+  cta: { heading: string; subheading: string; label: string; href: string };
+  reviewSections: { heading: string }[];
+};
 
 type CaseStudies = Record<ProjectSlug, Parameters<typeof renderCaseStudy>[0]>;
 
@@ -14,38 +22,62 @@ const source = readFileSync(join(process.cwd(), "projects/case-study-data.js"), 
 // the same source, so the rendered content and the interaction settings stay in sync.
 runInNewContext(source, scope, { filename: "projects/case-study-data.js", timeout: 1000 });
 
-/** Turn an entry of ui-ux-projects.ts into what the shared case-study renderer reads. */
-function briefStudy(project: UiUxProject, index: number) {
+/** Shown wherever the text has not been written yet, so nothing is made up. */
+const PENDING = "To be added.";
+
+/**
+ * Turn an entry of ui-ux-projects.ts into the same shape as the Therapy case study, so it is
+ * rendered by the same template: same sections, in the same order.
+ */
+function projectStudy(project: UiUxProject, index: number) {
+  const template = scope.window.PORTFOLIO_CASE_STUDIES!.therapy as unknown as TemplateStudy;
   const src = (file: string) => `../../${projectAsset(project.slug, file)}`;
-  const resolve = <T extends { file: string }>(image: T | undefined) => image && { ...image, src: src(image.file) };
-  const { wireframes, screenshots, mockup } = project.images;
-  const shared = scope.window.PORTFOLIO_CASE_STUDIES!.therapy;
+  const logo = src(project.logo.file);
+  // Each image slot falls back to the logo until real artwork is added.
+  const slot = (image: ProjectImage | undefined, pending: string) => ({
+    image: image ? src(image.file) : logo,
+    alt: image?.alt ?? project.logo.alt,
+    caption: image ? image.caption ?? "" : pending,
+  });
+  const { hero, wireframes, finalDesign } = project.images;
+  const features = project.featureGroups
+    ? project.featureGroups.flatMap((group) => group.items.map((title) => ({ title, description: group.title })))
+    : (project.features ?? []).map((title) => ({ title, description: "" }));
+
   return {
-    layout: "brief",
     // The three original UI/UX studies are featured projects 01–03.
     indexLabel: `FEATURED PROJECT / ${String(index + 4).padStart(2, "0")}`,
     title: project.name,
-    tagline: project.heroTitle,
-    subtitle: project.heroSubtitle,
+    tagline: [project.heroTitle, project.heroSubtitle].filter(Boolean).join(" "),
     category: project.category,
-    heroImage: src(project.logo.file),
-    heroAlt: project.logo.alt,
-    logoStage: project.logo.backdrop,
+    role: template.role,
+    tools: project.tools ?? PENDING,
+    logo,
+    logoAlt: project.logo.alt,
+    heroImage: hero ? src(hero.file) : logo,
+    heroAlt: hero?.alt ?? project.logo.alt,
     overview: project.overview,
-    objective: project.objective,
-    featuresHeading: project.featuresHeading ?? "Key Features",
-    features: project.features,
-    featureGroups: project.featureGroups,
-    images: { wireframes: resolve(wireframes), screenshots: screenshots?.map((image) => ({ ...image, src: src(image.file) })), mockup: resolve(mockup) },
-    reviewSections: [],
-    cta: shared.cta,
+    challenge: project.objective,
+    solution: project.cardDescription,
+    features,
+    approach: {
+      pillars: template.approach.pillars.map(({ heading }) => ({ heading, text: PENDING })),
+      processSteps: template.approach.processSteps,
+    },
+    wireframes: {
+      badge: wireframes ? "Wireframe Exploration" : "Wireframes to be added",
+      ...slot(wireframes, "Wireframes to be added."),
+    },
+    finalDesign: slot(finalDesign, "Final design screens to be added."),
+    cta: template.cta,
+    reviewSections: template.reviewSections.map(({ heading }) => ({ heading, text: PENDING })),
   };
 }
 
 export function caseStudyMarkup(slug: ProjectSlug) {
   const index = uiUxProjects.findIndex((project) => project.slug === slug);
   const study = index >= 0
-    ? briefStudy(uiUxProjects[index], index) as unknown as CaseStudies[ProjectSlug]
+    ? projectStudy(uiUxProjects[index], index) as unknown as CaseStudies[ProjectSlug]
     : scope.window.PORTFOLIO_CASE_STUDIES?.[slug];
   if (!study) throw new Error(`Missing case study data for ${slug}`);
   return renderCaseStudy(study);

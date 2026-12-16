@@ -518,56 +518,6 @@ export function renderCaseStudy(project) {
     return approachHtml + appsHtml;
   }
 
-  // A shorter case study for projects that have written content but no process artwork yet.
-  // Image sections appear only when their slot is filled.
-  function renderBriefSections() {
-    let count = 0;
-    const section = (id, heading, body) => `
-      <section class="cs-section cs-reveal" aria-labelledby="${id}">
-        <h2 id="${id}"><span class="cs-section-num">${String(++count).padStart(2, '0')}.</span>${escapeHtml(heading)}</h2>
-        ${body}
-      </section>`;
-    const pills = (items) => items.map((item) => `<li class="cs-verified-pill">${escapeHtml(item)}</li>`).join('');
-    const features = project.featureGroups
-      ? `<div class="cs-stack-list">${project.featureGroups
-          .map((group) => `
-            <div class="cs-stack-group">
-              <div class="cs-stack-group-head"><h3>${escapeHtml(group.title)}</h3></div>
-              <ul class="cs-verified-feature-list" aria-label="${escapeHtml(group.title)}">${pills(group.items)}</ul>
-            </div>`)
-          .join('')}</div>`
-      : `<div class="cs-features-grid">${project.features
-          .map((title, idx) => `
-            <article class="cs-feature-item">
-              <span class="cs-feature-index">${String(idx + 1).padStart(2, '0')}</span>
-              <h3>${escapeHtml(title)}</h3>
-            </article>`)
-          .join('')}</div>`;
-    const zoomable = (image, title) => `
-      <figure>
-        <button class="cs-landscape-frame cs-clickable-frame" type="button" data-zoom-trigger
-          data-zoom-src="${escapeHtml(image.src)}" data-zoom-alt="${escapeHtml(image.alt)}" data-zoom-title="${escapeHtml(title)}" aria-label="Zoom ${escapeHtml(title)}">
-          <img loading="lazy" src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}">
-          <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
-        </button>
-        ${image.caption ? `<figcaption class="cs-caption-note">${escapeHtml(image.caption)}</figcaption>` : ''}
-      </figure>`;
-    const { wireframes, screenshots, mockup } = project.images;
-
-    return [
-      section('cs-overview-title', 'Project Overview', `
-        <div class="cs-surface-box"><p class="cs-lead">${escapeHtml(project.overview)}</p></div>
-        <article class="cs-cs-card">
-          <h3>Design Objective</h3>
-          <p>${escapeHtml(project.objective)}</p>
-        </article>`),
-      section('cs-features-title', project.featuresHeading, features),
-      wireframes ? section('cs-wireframes-title', 'Wireframe Exploration', zoomable(wireframes, 'Wireframe Exploration')) : '',
-      screenshots?.length ? section('cs-screens-title', 'Screens', screenshots.map((image) => zoomable(image, image.title || 'Screen')).join('')) : '',
-      mockup ? section('cs-final-title', 'Final Design', zoomable(mockup, 'Final Design')) : '',
-    ].join('');
-  }
-
   function renderCaseStudySections() {
     return `
       <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
@@ -605,7 +555,7 @@ export function renderCaseStudy(project) {
             .map(
               (feature, idx) => `
               <article class="cs-feature-item">
-                <span class="cs-feature-index">0${idx + 1}</span>
+                <span class="cs-feature-index">${String(idx + 1).padStart(2, '0')}</span>
                 <h3>${escapeHtml(feature.title)}</h3>
                 <p>${escapeHtml(feature.description)}</p>
               </article>
@@ -705,7 +655,7 @@ export function renderCaseStudy(project) {
           <div>
             <p class="cs-eyebrow">${escapeHtml(project.category)}</p>
             <h1 class="cs-title" id="cs-project-title">${escapeHtml(project.title)}</h1>
-            <p class="cs-tagline">${escapeHtml(project.tagline)}</p>${project.subtitle ? `<p class="cs-subtitle">${escapeHtml(project.subtitle)}</p>` : ''}
+            <p class="cs-tagline">${escapeHtml(project.tagline)}</p>
           </div>
           ${
             project.logo
@@ -714,11 +664,11 @@ export function renderCaseStudy(project) {
           }
         </div>
 
-        <figure class="cs-showcase-frame${project.logoStage ? ' cs-logo-stage' : ''}"${project.logoStage ? ` style="background: ${escapeHtml(project.logoStage)}"` : ''}>
+        <figure class="cs-showcase-frame">
           <img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroAlt)}">
         </figure>
 
-        ${project.layout === 'brief' ? '' : `<div class="cs-meta-strip" aria-label="Project details">
+        <div class="cs-meta-strip" aria-label="Project details">
           <div class="cs-meta-item">
             <p class="cs-meta-label">ROLE</p>
             <p class="cs-meta-value">${escapeHtml(project.role)}</p>
@@ -731,7 +681,7 @@ export function renderCaseStudy(project) {
             <p class="cs-meta-label">${escapeHtml(project.metaThirdLabel || 'TOOLS')}</p>
             <p class="cs-meta-value">${escapeHtml(project.tools)}</p>
           </div>
-        </div>`}
+        </div>
       </section>
 
       ${
@@ -741,9 +691,7 @@ export function renderCaseStudy(project) {
             ? renderVideoSections()
             : project.layout === 'dev'
               ? renderDevSections()
-              : project.layout === 'brief'
-                ? renderBriefSections()
-                : renderCaseStudySections()
+              : renderCaseStudySections()
       }
 
       ${project.reviewSections.map((section, index) => `
