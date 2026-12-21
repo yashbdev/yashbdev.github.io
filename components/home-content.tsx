@@ -14,7 +14,7 @@ export function HomeContent() {
         <nav className="socials" aria-label="Social profiles">
           <a className="social-link" href="https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Yash Bhardwaj"><img src="assets/social-instagram old.svg" alt="" /></a>
           <a className="social-link linkedin" href="https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Yash Bhardwaj"><img src="assets/social-ring.svg" alt="" /><img className="linkedin-icon" src="assets/social-linkedin.svg" alt="" /></a>
-          <a className="social-link" href="mailto:yb500789@gmail.com" aria-label="Email Yash Bhardwaj"><img src="assets/social-email.png" alt="" /></a>
+          <a className="social-link" href="mailto:yashbhardwaj.hq@gmail.com" aria-label="Email Yash Bhardwaj"><img src="assets/social-email.png" alt="" /></a>
         </nav>
       </header>
 
@@ -48,7 +48,7 @@ export function HomeContent() {
           </div>
           <address className="contact-links">
             <a href="tel:+919350708106"><img src="assets/icon-phone.svg" alt="" />+91 93507 08106</a>
-            <a href="mailto:yb500789@gmail.com"><img src="assets/icon-email.svg" alt="" />yb500789@gmail.com</a>
+            <a href="mailto:yashbhardwaj.hq@gmail.com"><img src="assets/icon-email.svg" alt="" />yashbhardwaj.hq@gmail.com</a>
           </address>
         </section>
 
@@ -306,7 +306,7 @@ export function HomeContent() {
                 <span className="send-button-label">Send Message</span>
               </button>
               <div className="form-status" id="form-status" role="status" aria-live="polite"></div>
-              <noscript><p>Please enable JavaScript or email <a href="mailto:yb500789@gmail.com">yb500789@gmail.com</a> directly.</p></noscript>
+              <noscript><p>Please enable JavaScript or email <a href="mailto:yashbhardwaj.hq@gmail.com">yashbhardwaj.hq@gmail.com</a> directly.</p></noscript>
             </form>
           </div>
         </section>

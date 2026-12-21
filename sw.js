@@ -15,7 +15,7 @@ const CORE_PRECACHE = [
   './script.js?v=8',
   './assistant.js?v=16',
   './chat-fallback.js?v=2',
-  './portfolio-knowledge.json?v=2',
+  './portfolio-knowledge.json?v=3',
   './pwa.js?v=2',
   './interactions/assistant.mjs',
   './interactions/case-study.mjs',
