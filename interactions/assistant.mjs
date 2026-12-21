@@ -20,7 +20,7 @@ export function mountAssistant(scope) {
     },
     'send-message': {
       type: 'link',
-      href: 'mailto:yashbhardwaj.hq@gmail.com?subject=Project%20Inquiry%20for%20Yash%20Bhardwaj',
+      href: 'mailto:yb500789@gmail.com?subject=Project%20Inquiry%20for%20Yash%20Bhardwaj',
       label: 'Send a Message',
       primary: true,
     },
@@ -44,7 +44,7 @@ export function mountAssistant(scope) {
     contact: { type: 'scroll', selector: '#contact-title', label: 'Go to Contact' },
     'discuss-opportunity': {
       type: 'link',
-      href: 'mailto:yashbhardwaj.hq@gmail.com?subject=Opportunity%20for%20Yash%20Bhardwaj',
+      href: 'mailto:yb500789@gmail.com?subject=Opportunity%20for%20Yash%20Bhardwaj',
       label: 'Send a Message',
       primary: true,
     },
@@ -605,7 +605,7 @@ export function mountAssistant(scope) {
       try {
         const { portfolioFallback, rateLimitMessage } = await import('../chat-fallback.js');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=3', { signal }).then(response => {
+        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=2', { signal }).then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });
