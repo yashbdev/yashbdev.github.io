@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v51';
+const CACHE_VERSION = 'yb-portfolio-next-v53';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -19,9 +19,9 @@ const CORE_PRECACHE = [
   "./_next/static/chunks/41uk0p_stmmti.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-  "./_next/static/rknr4YPssJj1P0LjXpREX/_buildManifest.js",
-  "./_next/static/rknr4YPssJj1P0LjXpREX/_clientMiddlewareManifest.js",
-  "./_next/static/rknr4YPssJj1P0LjXpREX/_ssgManifest.js",
+  "./_next/static/g9OEN3qarsveSefyssSGm/_buildManifest.js",
+  "./_next/static/g9OEN3qarsveSefyssSGm/_clientMiddlewareManifest.js",
+  "./_next/static/g9OEN3qarsveSefyssSGm/_ssgManifest.js",
   "./_not-found/__next._not-found.__PAGE__.txt",
   "./_not-found/__next._tree.txt",
   "./_not-found/index.txt",
@@ -256,7 +256,7 @@ self.addEventListener('install', (event) => {
       await core.addAll(CORE_PRECACHE.map((url) => new Request(url, { cache: 'reload' })));
       const assets = await caches.open(ASSET_CACHE);
       await Promise.allSettled(
-        ASSET_PRECACHE.map((url) => assets.add(url))
+        ASSET_PRECACHE.map((url) => assets.add(new Request(url, { cache: 'reload' })))
       );
       await self.skipWaiting();
     })()
