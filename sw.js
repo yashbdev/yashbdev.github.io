@@ -185,7 +185,7 @@ self.addEventListener('install', (event) => {
       await core.addAll(CORE_PRECACHE.map((url) => new Request(url, { cache: 'reload' })));
       const assets = await caches.open(ASSET_CACHE);
       await Promise.allSettled(
-        ASSET_PRECACHE.map((url) => assets.add(url))
+        ASSET_PRECACHE.map((url) => assets.add(new Request(url, { cache: 'reload' })))
       );
       await self.skipWaiting();
     })()
