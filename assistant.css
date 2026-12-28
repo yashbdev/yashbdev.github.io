@@ -22,15 +22,13 @@
   pointer-events: auto;
 }
 
-/* Welcome Bubble — sits beside the launcher; assistant.mjs shows it only over empty space */
+/* Welcome Bubble */
 .ai-welcome {
-  position: absolute;
-  right: calc(100% + 12px);
-  bottom: 14px;
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  width: min(300px, calc(100vw - 144px));
+  max-width: min(310px, calc(100vw - 128px));
   padding: 13px 34px 13px 15px;
   border-radius: 16px 16px 4px 16px;
   border: 1px solid var(--ai-border);
@@ -42,7 +40,7 @@
   font: 400 13px/1.5 var(--ui, Poppins, sans-serif);
   cursor: pointer;
   opacity: 0;
-  transform: translateX(10px) scale(0.96);
+  transform: translateY(10px) scale(0.96);
   visibility: hidden;
   pointer-events: none;
   transition: opacity 260ms var(--ai-ease), transform 260ms var(--ai-ease), visibility 260ms;
@@ -50,7 +48,7 @@
 
 .ai-welcome.is-visible {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translateY(0) scale(1);
   visibility: visible;
   pointer-events: auto;
 }
@@ -116,16 +114,6 @@
 
 .ai-companion.is-open .ai-launcher {
   transform: translate3d(0, -2px, 0) scale(1.06);
-}
-
-/* While text or a control is underneath, the robot shrinks into the page margin, still tappable. */
-.ai-companion.is-tucked:not(.is-open) .ai-launcher:not(:focus-visible) {
-  transform: translate3d(calc(50% + 6px), 0, 0) scale(0.5);
-}
-
-/* Ease from the margin into the start of the contact-panel flight. */
-.ai-companion.is-tucked:not(.is-open, .is-stage-active) .ai-launcher.is-scroll-moving {
-  transition: transform 200ms var(--ai-ease);
 }
 
 .ai-robot-svg {
@@ -807,12 +795,6 @@
     position: fixed;
     inset-inline: 0;
     top: var(--ai-page-top);
-  }
-
-  .ai-companion.is-mobile-top:not(.is-open) {
-    bottom: auto;
-    top: var(--ai-mobile-top, 556px);
-    right: max(12px, env(safe-area-inset-right));
   }
 
   .ai-companion.is-open {

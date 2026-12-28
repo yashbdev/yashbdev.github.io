@@ -26,7 +26,7 @@ export function mountAssistant(scope) {
     },
     'lets-connect': {
       type: 'link',
-      href: 'https://www.linkedin.com/in/yash-bhardwaj-a2453a333',
+      href: 'https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       external: true,
       label: "Let's Connect",
       primary: true,
@@ -273,8 +273,6 @@ export function mountAssistant(scope) {
     let focusTimer = null;
     let welcomeTimer = null;
     let starterHideTimer = null;
-    let overlapTimer = null;
-    let welcomeReady = false;
     let viewportFrame = 0;
     let lockedPageY = null;
     let followLatest = true;
@@ -318,7 +316,6 @@ export function mountAssistant(scope) {
 
     function dismissWelcome(persist = true) {
       clearTimeout(welcomeTimer);
-      welcomeReady = false;
       welcomeEl.classList.remove('is-visible');
       if (persist) {
         try {
@@ -540,56 +537,6 @@ export function mountAssistant(scope) {
       syncComposer();
     }
 
-    /** True when page text or a control is visible under any part of this screen area. */
-    function coversContent(area) {
-      const shows = (el, box) => {
-        const left = Math.max(area.left, box.left);
-        const right = Math.min(area.right, box.right);
-        const top = Math.max(area.top, box.top);
-        const bottom = Math.min(area.bottom, box.bottom);
-        if (right - left < 2 || bottom - top < 2) return false;
-        // Rules out clipped content, such as a closed FAQ answer.
-        return document.elementsFromPoint((left + right) / 2, (top + bottom) / 2)
-          .some((hit) => !root.contains(hit) && (hit === el || el.contains(hit)));
-      };
-      const range = document.createRange();
-      for (const el of document.querySelectorAll('.site :is(h1,h2,h3,p,li,label,address,a,button,input,textarea,iframe,.tools-marquee)')) {
-        const box = el.getBoundingClientRect();
-        if (box.bottom <= area.top || box.top >= area.bottom || box.right <= area.left || box.left >= area.right) continue;
-        // The tools strip scrolls by itself, so all of it counts.
-        if (el.matches('a,button,input,textarea,iframe,.tools-marquee')) {
-          if (shows(el, box)) return true;
-          continue;
-        }
-        // Text is measured line by line, so the empty end of a short line stays free.
-        range.selectNodeContents(el);
-        for (const line of range.getClientRects()) if (shows(el, line)) return true;
-      }
-      return false;
-    }
-
-    /** Keep the bubble and the robot off the page's text and controls. */
-    function syncOverlap() {
-      if (isOpen) return;
-      if (welcomeReady) {
-        // Measured from the launcher, because the bubble slides while it appears.
-        const dock = root.getBoundingClientRect();
-        const { offsetWidth: width, offsetHeight: height } = welcomeEl;
-        const right = dock.left - 12;
-        const bottom = dock.bottom - 14;
-        const clear = !root.classList.contains('is-stage-active') &&
-          !coversContent({ left: right - width - 6, right, top: bottom - height - 6, bottom: bottom + 6 });
-        if (clear && !welcomeEl.classList.contains('is-visible')) setRobotState('welcome', 2400);
-        welcomeEl.classList.toggle('is-visible', clear);
-      }
-      const dock = root.getBoundingClientRect();
-      const { offsetWidth: width, offsetHeight: height } = launcherBtn;
-      // The robot does not fill its button, so a small margin is ignored.
-      root.classList.toggle('is-tucked', coversContent({
-        left: dock.right - width + 6, right: dock.right - 4, top: dock.bottom - height + 6, bottom: dock.bottom - 4,
-      }));
-    }
-
     function playWelcomeWave() {
       if (isBusy) return;
       if (root.dataset.state === 'welcome') {
@@ -628,12 +575,10 @@ export function mountAssistant(scope) {
       launcherBtn.setAttribute('aria-expanded', 'false');
       cancelAnimationFrame(viewportFrame);
       syncMobileChat();
-      syncMobileTopDock?.();
       if (!minimizeOnly) {
         dismissWelcome(true);
       }
       setRobotState(isBusy ? 'thinking' : 'idle');
-      syncOverlap();
     }
 
     function connectionMessage(message) {
@@ -875,49 +820,12 @@ export function mountAssistant(scope) {
     if (!wasDismissed && !isMobileWelcomeSuppressed()) {
       welcomeTimer = setTimeout(() => {
         if (isOpen || isMobileWelcomeSuppressed()) return;
-        welcomeReady = true;
-        syncOverlap();
+        welcomeEl.classList.add('is-visible');
+        setRobotState('welcome', 2400);
       }, 3000);
     }
 
-    const syncMobileTopDock = () => {
-      if (isOpen || !window.matchMedia('(max-width: 700px)').matches || window.scrollY > 120) {
-        root.classList.remove('is-mobile-top');
-        root.style.removeProperty('--ai-mobile-top');
-        return;
-      }
-      const contactLinks = document.querySelector('address.contact-links');
-      if (!contactLinks) {
-        root.classList.remove('is-mobile-top');
-        return;
-      }
-      const rect = contactLinks.getBoundingClientRect();
-      const launcherH = launcherBtn.offsetHeight || 66;
-      const topPx = Math.max(12, Math.round(rect.top + (rect.height - launcherH) / 2));
-      root.style.setProperty('--ai-mobile-top', `${topPx}px`);
-      root.classList.add('is-mobile-top');
-    };
-    listen(window, 'scroll', syncMobileTopDock, { passive: true });
-    listen(window, 'resize', syncMobileTopDock);
-    syncMobileTopDock();
-
-    // Checked a few times a second while scrolling, and once more when it stops.
-    const scheduleOverlap = () => {
-      if (overlapTimer) return;
-      overlapTimer = setTimeout(() => {
-        overlapTimer = null;
-        syncOverlap();
-      }, 120);
-    };
-    listen(window, 'scroll', scheduleOverlap, { passive: true });
-    listen(window, 'resize', scheduleOverlap);
-    listen(document, 'transitionend', (event) => {
-      if (!root.contains(event.target)) scheduleOverlap();
-    });
-    scheduleOverlap();
-
     listen(mobileChat, 'change', () => {
-      syncMobileTopDock();
       if (isMobileWelcomeSuppressed()) {
         dismissWelcome(false);
       }

@@ -1,35 +1,19 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/3m1ey3ae31zl2.js"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-6:I[22016,["$2"],""]
-16:"ViewportBoundary"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
 17:I[97367,["$2"],"$16"]
-18:"MetadataBoundary"
-19:I[97367,["$2"],"$18"]
-1a:"$Sreact.suspense"
+18:"$Sreact.suspense"
 :HL["../case-study.css?v=13","style"]
 :HL["../../pwa.css?v=2","style"]
-5:T708,
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
-        .nf-card { width: 100%; max-width: 520px; padding: 40px 32px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(18, 22, 30, 0.86); text-align: center; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); }
-        .nf-code { margin: 0 0 8px; font-size: clamp(56px, 12vw, 84px); font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: #00d9ff; }
-        h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
-        p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
-        .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
-        .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
-        .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
-        .nf-primary:hover { transform: translateY(-1px); }
-        .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
-        .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-      8:X
-8:C
-9:X
-f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}]
-10:T3780,
+6:X
+6:C
+7:X
+d:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}]
+e:T361a,
     <header class="cs-topbar">
       <div class="cs-container cs-topbar-inner">
         <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
@@ -38,7 +22,7 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
           </svg>
           <span>Back to Portfolio</span>
         </a>
-        <span class="cs-topbar-index">UI/UX CASE STUDY / 05</span>
+        <span class="cs-topbar-index">FEATURED PROJECT / 05</span>
       </div>
     </header>
 
@@ -54,7 +38,7 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
         </div>
 
         <figure class="cs-showcase-frame">
-          <img src="../../assets/projects/motopacker/header.jpg" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens">
+          <img src="../../assets/projects/motopacker/header.png" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens">
         </figure>
 
         <div class="cs-meta-strip" aria-label="Project details">
@@ -67,8 +51,8 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
             <p class="cs-meta-value">Travel &amp; Motorcycle Utilities</p>
           </div>
           <div class="cs-meta-item">
-            <p class="cs-meta-label">FOCUS</p>
-            <p class="cs-meta-value">Trip Packing &amp; Utility App UI/UX</p>
+            <p class="cs-meta-label">TOOLS</p>
+            <p class="cs-meta-value">To be added.</p>
           </div>
         </div>
       </section>
@@ -165,17 +149,17 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
           
               <article class="cs-approach-card">
                 <h3>Visual Design Direction</h3>
-                <p>Consistent packing-list components and structured gear categories keep a utility-focused interface clear and scannable.</p>
+                <p>To be added.</p>
               </article>
             
               <article class="cs-approach-card">
                 <h3>Information Hierarchy</h3>
-                <p>Clear visual grouping presents luggage weight and bag volume calculations without overwhelming riders preparing for a trip.</p>
+                <p>To be added.</p>
               </article>
             
               <article class="cs-approach-card">
                 <h3>User Experience Considerations</h3>
-                <p>Flexible layouts support different motorcycle travel scenarios while keeping community loadouts secondary to core packing tasks.</p>
+                <p>To be added.</p>
               </article>
             
         </div>
@@ -211,7 +195,7 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
         </div>
         <figure>
           <div class="cs-landscape-frame">
-            <img loading="lazy" width="1024" height="576" src="../../assets/projects/motopacker/wireframes.jpg" alt="Motopacker wireframes showing the template picker, dashboard and weight analysis layouts">
+            <img loading="lazy" width="1024" height="576" src="../../assets/projects/motopacker/wireframes.png" alt="Motopacker wireframes showing the template picker, dashboard and weight analysis layouts">
           </div>
           <figcaption class="cs-caption-note"></figcaption>
         </figure>
@@ -236,7 +220,7 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
               </button>
             </div>
             <div class="cs-final-stage" data-final-stage>
-              <img src="../../assets/projects/motopacker/header.jpg" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens" data-final-image>
+              <img src="../../assets/projects/motopacker/header.png" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens" data-final-image>
             </div>
           </div>
           <figcaption class="cs-caption-note"></figcaption>
@@ -298,50 +282,31 @@ f:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img src="../../assets/projects/motopacker/header.jpg" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens" data-modal-image>
+          <img src="../../assets/projects/motopacker/header.png" alt="Motopacker app mockup showing the template picker, dashboard and weight analysis screens" data-modal-image>
         </div>
       </div>
     </dialog>
-  e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[[[["$","link","../case-study.css?v=13",{"rel":"stylesheet","href":"../case-study.css?v=13","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"CreativeWork\",\"name\":\"Motopacker\",\"description\":\"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration.\",\"url\":\"https://yashbdev.github.io/projects/motopacker/\",\"author\":{\"@type\":\"Person\",\"name\":\"Yash Bhardwaj\",\"url\":\"https://yashbdev.github.io/\"}}"}}]],["$","noscript",null,{"children":"$f"}],["$","div",null,{"className":"cs-page","data-case-study":"motopacker","data-static-case-study":"","style":{"--logo-plate":"#f4f2ee"},"dangerouslySetInnerHTML":{"__html":"$10"}}],"$L11"],["$L12","$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$9"}}]]
-c:[["children",{"s":{"n":"slug","t":"d","k":"motopacker","s":[]},"h":131184,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","className":"is-entering","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]}]]}],"p":"$@d","v":null,"s":"$9"},"c":"$Qe"}]]
-a:[["children",{"s":"projects","h":262256,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L6",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L6",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"noindex, follow"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/motopacker/"}],["$","meta","6",{"property":"og:title","content":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/motopacker/"}],"$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e"]}]}],null]}],null]}],"p":"$@2f","v":null,"s":"$9"}},"u":"$@30","b":"jVbjUXS_RjpaOpW4P1DFg"}
-31:"/_next/static/chunks/0t0jo69bb-kz1.js"
-32:"/_next/static/chunks/25hzift9yf08h.js"
-33:"PortfolioInteractions"
-34:I[26519,["$31","$32"],"$33"]
-35:I[97367,["$2"],"OutletBoundary"]
-37:I[27201,["$2"],"IconMark"]
-11:["$","$L34","motopacker",{"page":"case-study"}]
-12:["$","script","script-0",{"src":"/_next/static/chunks/0t0jo69bb-kz1.js","async":true}]
-13:["$","script","script-1",{"src":"/_next/static/chunks/25hzift9yf08h.js","async":true}]
-14:["$","$L35",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@36"}]}]
-1b:["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}]
-1c:["$","meta","10",{"property":"og:locale","content":"en_US"}]
-1d:["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/projects/motopacker/header.jpg"}]
-1e:["$","meta","12",{"property":"og:image:secure_url","content":"https://yashbdev.github.io/assets/projects/motopacker/header.jpg"}]
-1f:["$","meta","13",{"property":"og:image:type","content":"image/jpeg"}]
-20:["$","meta","14",{"property":"og:image:width","content":"1672"}]
-21:["$","meta","15",{"property":"og:image:height","content":"941"}]
-22:["$","meta","16",{"property":"og:image:alt","content":"Motopacker app mockup showing the template picker, dashboard and weight analysis screens"}]
-23:["$","meta","17",{"property":"og:type","content":"article"}]
-24:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
-25:["$","meta","19",{"name":"twitter:title","content":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}]
-26:["$","meta","20",{"name":"twitter:description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}]
-27:["$","meta","21",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/projects/motopacker/header.jpg"}]
-28:["$","meta","22",{"name":"twitter:image:alt","content":"Motopacker app mockup showing the template picker, dashboard and weight analysis screens"}]
-29:["$","link","23",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48"}]
-2a:["$","link","24",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}]
-2b:["$","link","25",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}]
-2c:["$","link","26",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}]
-2d:["$","link","27",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}]
-2e:["$","$L37","28",{}]
-9:300
-36:null
-30:true
-9:C
-d:"$undefined"
+  c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[[[["$","link","../case-study.css?v=13",{"rel":"stylesheet","href":"../case-study.css?v=13","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"CreativeWork\",\"name\":\"Motopacker\",\"description\":\"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration.\",\"url\":\"https://yashbdev.github.io/projects/motopacker/\",\"author\":{\"@type\":\"Person\",\"name\":\"Yash Bhardwaj\",\"url\":\"https://yashbdev.github.io/\"}}"}}]],["$","noscript",null,{"children":"$d"}],["$","div",null,{"className":"cs-page","data-case-study":"motopacker","data-static-case-study":"","style":{"--logo-plate":"#f4f2ee"},"dangerouslySetInnerHTML":{"__html":"$e"}}],"$Lf"],["$L10","$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$7"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"motopacker","s":[]},"h":131184,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","className":"is-entering","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]}]]}],"p":"$@b","v":null,"s":"$7"},"c":"$Qc"}]]
+8:[["children",{"s":"projects","h":262256,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$6","s":"$7"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"noindex, follow"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/motopacker/"}],["$","meta","6",{"property":"og:title","content":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/motopacker/"}],["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/projects/motopacker/logo.webp"}],["$","meta","12",{"property":"og:image:secure_url","content":"https://yashbdev.github.io/assets/projects/motopacker/logo.webp"}],["$","meta","13",{"property":"og:image:type","content":"image/webp"}],["$","meta","14",{"property":"og:image:alt","content":"MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy."}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Motopacker — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","18",{"name":"twitter:description","content":"A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration."}],["$","meta","19",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/projects/motopacker/logo.webp"}],["$","meta","20",{"name":"twitter:image:alt","content":"MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy."}],["$","link","21",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48"}],["$","link","22",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}],["$","link","23",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}],["$","link","24",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}],["$","link","25",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}],"$L19"]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$7"}},"u":"$@1b","b":"7yTfzENHhVEQ7-kj--Fkf"}
+1c:"/_next/static/chunks/00-0l-noqhz28.js"
+1d:"/_next/static/chunks/03p3l7dy-ltzy.js"
+1e:"PortfolioInteractions"
+1f:I[26519,["$1c","$1d"],"$1e"]
+20:I[97367,["$2"],"OutletBoundary"]
+22:I[27201,["$2"],"IconMark"]
+f:["$","$L1f","motopacker",{"page":"case-study"}]
+10:["$","script","script-0",{"src":"/_next/static/chunks/00-0l-noqhz28.js","async":true}]
+11:["$","script","script-1",{"src":"/_next/static/chunks/03p3l7dy-ltzy.js","async":true}]
+12:["$","$L20",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+19:["$","$L22","26",{}]
+7:300
+21:null
+1b:true
+7:C
 b:"$undefined"
-7:"$undefined"
-2f:"$undefined"
-15:"$undefined"
+9:"$undefined"
+5:"$undefined"
+1a:"$undefined"
+13:"$undefined"

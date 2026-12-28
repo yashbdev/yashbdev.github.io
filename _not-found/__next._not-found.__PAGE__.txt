@@ -2,58 +2,23 @@
 2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/2-ue40fbvxqhl.js"
-7:I[22016,["$2","$6"],""]
-13:"ViewportBoundary"
-14:I[97367,["$2"],"$13"]
-15:"MetadataBoundary"
-16:I[97367,["$2"],"$15"]
-17:"$Sreact.suspense"
-5:T708,
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
-        .nf-card { width: 100%; max-width: 520px; padding: 40px 32px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(18, 22, 30, 0.86); text-align: center; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); }
-        .nf-code { margin: 0 0 8px; font-size: clamp(56px, 12vw, 84px); font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: #00d9ff; }
-        h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
-        p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
-        .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
-        .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
-        .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
-        .nf-primary:hover { transform: translateY(-1px); }
-        .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
-        .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-      9:X
-c:X
-c:C
-e:T708,
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
-        .nf-card { width: 100%; max-width: 520px; padding: 40px 32px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(18, 22, 30, 0.86); text-align: center; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); }
-        .nf-code { margin: 0 0 8px; font-size: clamp(56px, 12vw, 84px); font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: #00d9ff; }
-        h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
-        p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
-        .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
-        .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
-        .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
-        .nf-primary:hover { transform: translateY(-1px); }
-        .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
-        .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-      d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","style",null,{"children":"$e"}],"$Lf"],["$L10"],"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
-a:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L7",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L7",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]]}]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page Not Found — Yash Bhardwaj Portfolio"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$9"}},"u":"$@19","b":"jVbjUXS_RjpaOpW4P1DFg"}
-1a:I[97367,["$2"],"OutletBoundary"]
-f:["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L7",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L7",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]
-10:["$","script","script-0",{"src":"/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]
-11:["$","$L1a",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]
-9:300
-1b:null
-19:true
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+6:X
+9:X
 9:C
-b:"$undefined"
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[]}]}],null]}],null]}],"p":"$@13","v":null,"s":"$6"}},"u":"$@14","b":"7yTfzENHhVEQ7-kj--Fkf"}
+d:null
+6:300
+14:true
+6:C
 8:"$undefined"
-18:"$undefined"
-12:"$undefined"
+5:"$undefined"
+13:"$undefined"
+e:"$undefined"
