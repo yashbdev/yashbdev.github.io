@@ -23,5 +23,11 @@ contact form and chat with mocked services. Upgrade v59 to v61, rollback to v62 
 rehearsed locally.
 
 ## Not verified
-Firefox, the Safari app, physical devices, real email delivery. The Cloudflare Worker was not redeployed,
-so its answers can still use the older spelling "Motopacker" and the older backup answers.
+Firefox, the Safari app, physical devices, real email delivery.
+
+## Chat Worker
+`yash-portfolio-chat` was redeployed the same day as version `6aef4931-fb00-4cd5-aa33-e3c9dc01979a`, from
+`0a6f4b8`. Only wording changed: the MotoPacker spelling and the updated backup answers. Key, model,
+allowed origin, security checks and rate limits are the same as before.
+
+Rollback: `npx wrangler rollback 923d51ed-32cf-4f8e-a5b5-0c4f81aee540`

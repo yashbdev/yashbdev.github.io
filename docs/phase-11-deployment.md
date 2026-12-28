@@ -10,7 +10,7 @@
 | Recovery | tag `recovery/production-e886413`; bundle and archive in `../recovery-phase-11/` |
 | Rollback | `git push origin rollback/pages-v60:main` (restores `e886413`, worker v60; a fast-forward from this release) |
 
-Changes are listed in `critical-fixes-verification.md`. The résumé PDF, `interactions/robot.mjs` and
+The résumé PDF, `interactions/robot.mjs` and
 `robot-stage.*` are identical to the previous release.
 
 ## Verified live
