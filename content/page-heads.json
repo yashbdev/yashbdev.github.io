@@ -11,7 +11,7 @@
       "og:site_name": "Yash Bhardwaj Design Portfolio",
       "og:locale": "en_US",
       "og:title": "Yash Bhardwaj — UI/UX Designer & Creative Design Portfolio",
-      "og:description": "Explore the creative design portfolio of Yash Bhardwaj: UI/UX design case studies (THERAPY, APEX Agency, FyleMyStyle), graphic design, video editing, and AI-assisted development.",
+      "og:description": "Explore Yash Bhardwaj's design and AI-assisted development portfolio: UI/UX case studies, graphic design, video editing, VIONIX, and CHRONOVILLE.",
       "og:url": "https://yashbdev.github.io/",
       "og:image": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
       "og:image:secure_url": "https://yashbdev.github.io/assets/yash-bhardwaj-thumbnail.jpg",
@@ -63,7 +63,7 @@
     ],
     "styles": [
       "styles.css?v=7",
-      "assistant.css?v=6",
+      "assistant.css?v=7",
       "pwa.css?v=2",
       "resume-modal.css?v=3",
       "faq-navigator.css?v=2",
@@ -106,8 +106,8 @@
             "React"
           ],
           "sameAs": [
-            "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
-            "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            "https://www.instagram.com/yashbhardwaj.001",
+            "https://www.linkedin.com/in/yash-bhardwaj-a2453a333"
           ]
         },
         {
@@ -178,6 +178,16 @@
               "@type": "CreativeWork",
               "name": "FyleMyStyle — Fashion & E-Commerce Web Case Study",
               "url": "https://yashbdev.github.io/projects/fyle-my-style/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "VIONIX — AI Personal Assistant Case Study",
+              "url": "https://yashbdev.github.io/projects/vionix/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "CHRONOVILLE — AI Life Simulator Case Study",
+              "url": "https://yashbdev.github.io/projects/chronoville/"
             }
           ]
         },
@@ -583,7 +593,7 @@
     "title": "Logo & Brand Identity — Graphic Design & Branding | Yash Bhardwaj",
     "canonical": "https://yashbdev.github.io/projects/logo-design/",
     "meta": {
-      "description": "Logo & Brand Identity showcase by Yash Bhardwaj featuring STYLISTIC, TravelMedVault, PrimePet Looks, TROPHY QR logos, sketches, and corporate branding applications.",
+      "description": "Logo & Brand Identity by Yash Bhardwaj: STYLISTIC, TravelMedVault, PrimePet Looks, TROPHY QR logos, sketches, and branding mockups.",
       "author": "Yash Bhardwaj",
       "robots": "index, follow, max-image-preview:large",
       "og:type": "article",
@@ -709,7 +719,7 @@
     "title": "THERAPY — Health & Wellness App UI/UX Case Study | Yash Bhardwaj",
     "canonical": "https://yashbdev.github.io/projects/therapy/",
     "meta": {
-      "description": "UI/UX case study for THERAPY, a holistic health and wellness mobile app designed by Yash Bhardwaj featuring a health dashboard, stress coping flows, and Body Impact Explorer.",
+      "description": "UI/UX case study for THERAPY, a wellness mobile app by Yash Bhardwaj featuring a health dashboard, stress coping flows, and Body Impact Explorer.",
       "author": "Yash Bhardwaj",
       "robots": "index, follow, max-image-preview:large",
       "og:type": "article",
@@ -823,7 +833,7 @@
     "title": "Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj",
     "canonical": "https://yashbdev.github.io/projects/video-editing/",
     "meta": {
-      "description": "Video Editing & Motion Graphics portfolio showcase by Yash Bhardwaj featuring Premiere Pro, After Effects, color grading, audio sync, and cinematic visual storytelling.",
+      "description": "Video Editing & Motion Graphics by Yash Bhardwaj: Premiere Pro, After Effects, color grading, audio sync, and short-form edits. Still previews live.",
       "author": "Yash Bhardwaj",
       "robots": "index, follow, max-image-preview:large",
       "og:type": "article",

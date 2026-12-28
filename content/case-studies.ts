@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { renderCaseStudy } from "../projects/case-study-render.mjs";
 import type { ProjectSlug } from "./page-heads";
-import { caseStudyProjects } from "./dev-projects";
-import { projectAsset, type ProjectImage, type UiUxProject } from "./ui-ux-projects";
+import { caseStudyProjects, devProjects } from "./dev-projects";
+import { projectAsset, uiUxProjects, type ProjectImage, type UiUxProject } from "./ui-ux-projects";
 
 /** The parts of the Therapy study that the newer projects share with it. */
 type TemplateStudy = {
@@ -45,9 +45,15 @@ function projectStudy(project: UiUxProject, index: number) {
     ? project.featureGroups.flatMap((group) => group.items.map((title) => ({ title, description: group.title })))
     : (project.features ?? []).map((title, i) => ({ title, description: project.featureDescriptions?.[i] ?? project.featureLabel ?? "" }));
 
+  const devIndex = devProjects.findIndex((entry) => entry.slug === project.slug);
+  const uiUxIndex = uiUxProjects.findIndex((entry) => entry.slug === project.slug);
+  const indexLabel = devIndex >= 0
+    ? `AI DEVELOPMENT / ${String(devIndex + 2).padStart(2, "0")}`
+    : `UI/UX CASE STUDY / ${String((uiUxIndex >= 0 ? uiUxIndex : index) + 4).padStart(2, "0")}`;
+
   return {
-    // The three original UI/UX studies are featured projects 01–03.
-    indexLabel: `FEATURED PROJECT / ${String(index + 4).padStart(2, "0")}`,
+    // Original UI/UX studies are 01–03; Design & Development Workspace is AI DEVELOPMENT / 01.
+    indexLabel,
     title: project.name,
     tagline: [project.heroTitle, project.heroSubtitle].filter(Boolean).join(" "),
     category: project.category,
@@ -88,5 +94,8 @@ export function caseStudyMarkup(slug: ProjectSlug) {
     ? projectStudy(caseStudyProjects[index], index) as unknown as CaseStudies[ProjectSlug]
     : scope.window.PORTFOLIO_CASE_STUDIES?.[slug];
   if (!study) throw new Error(`Missing case study data for ${slug}`);
-  return renderCaseStudy(study);
+  const html = renderCaseStudy(study);
+  // A missing field is printed as "undefined" by the template; stop the build instead of publishing it.
+  if (/>\s*undefined\s*<|="undefined"/.test(html)) throw new Error(`Case study ${slug} has a missing field`);
+  return html;
 }

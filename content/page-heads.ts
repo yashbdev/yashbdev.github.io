@@ -11,7 +11,13 @@ function briefHead(project: UiUxProject) {
   const url = `${SITE}projects/${project.slug}/`;
   const title = `${project.name} — ${project.discipline ?? "UI/UX"} Case Study | Yash Bhardwaj`;
   const description = project.metaDescription ?? project.cardDescription;
-  const image = `${SITE}${projectAsset(project.slug, project.logo.file)}`;
+  const hero = project.images.hero;
+  const ogFile = hero?.file ?? project.logo.file;
+  const ogAlt = hero?.alt ?? project.logo.alt;
+  const ogIsDev = project.slug === "vionix" || project.slug === "chronoville";
+  const ogWidth = hero ? "1672" : undefined;
+  const ogHeight = hero ? (ogIsDev ? "1254" : "941") : undefined;
+  const image = `${SITE}${projectAsset(project.slug, ogFile)}`;
   return {
     title,
     canonical: url,
@@ -27,12 +33,14 @@ function briefHead(project: UiUxProject) {
       "og:url": url,
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": project.logo.file.endsWith(".png") ? "image/png" : "image/webp",
-      "og:image:alt": project.logo.alt,
+      "og:image:type": ogFile.endsWith(".jpg") ? "image/jpeg" : ogFile.endsWith(".png") ? "image/png" : "image/webp",
+      "og:image:width": ogWidth,
+      "og:image:height": ogHeight,
+      "og:image:alt": ogAlt,
       "twitter:title": title,
       "twitter:description": description,
       "twitter:image": image,
-      "twitter:image:alt": project.logo.alt,
+      "twitter:image:alt": ogAlt,
     },
     links: template.links,
     // A newer stylesheet version, so a cached copy without the logo rules is not reused.
@@ -105,8 +113,8 @@ export function pageMetadata(key: PageKey): Metadata {
         url: meta["og:image"]!,
         secureUrl: meta["og:image:secure_url"],
         type: meta["og:image:type"],
-        width: Number(meta["og:image:width"]),
-        height: Number(meta["og:image:height"]),
+        ...(meta["og:image:width"] ? { width: Number(meta["og:image:width"]) } : {}),
+        ...(meta["og:image:height"] ? { height: Number(meta["og:image:height"]) } : {}),
         alt: meta["og:image:alt"],
       }],
     },

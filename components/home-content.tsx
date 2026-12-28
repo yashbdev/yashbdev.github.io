@@ -3,6 +3,7 @@ import { CreativeArchive } from "./creative-archive/creative-archive";
 export function HomeContent() {
   return (
     <div className="site">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header container">
         <div className="header-main">
           <p className="brand">Design by <span className="accent">Yash Bhardwaj</span></p>
@@ -12,13 +13,13 @@ export function HomeContent() {
           </a>
         </div>
         <nav className="socials" aria-label="Social profiles">
-          <a className="social-link" href="https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Yash Bhardwaj"><img src="assets/social-instagram old.svg" alt="" /></a>
-          <a className="social-link linkedin" href="https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Yash Bhardwaj"><img src="assets/social-ring.svg" alt="" /><img className="linkedin-icon" src="assets/social-linkedin.svg" alt="" /></a>
+          <a className="social-link" href="https://www.instagram.com/yashbhardwaj.001" target="_blank" rel="noopener noreferrer" aria-label="Instagram Yash Bhardwaj"><img src="assets/social-instagram old.svg" alt="" /></a>
+          <a className="social-link linkedin" href="https://www.linkedin.com/in/yash-bhardwaj-a2453a333" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Yash Bhardwaj"><img src="assets/social-ring.svg" alt="" /><img className="linkedin-icon" src="assets/social-linkedin.svg" alt="" /></a>
           <a className="social-link" href="mailto:yashbhardwaj.hq@gmail.com" aria-label="Email Yash Bhardwaj"><img src="assets/social-email.png" alt="" /></a>
         </nav>
       </header>
 
-      <main className="container">
+      <main className="container" id="main-content">
         <section className="intro" aria-labelledby="page-title">
           <div className="hero">
             <div className="hero-panel" aria-hidden="true">
@@ -34,7 +35,7 @@ export function HomeContent() {
             <img className="hero-designer" src="assets/hero-designer.png" alt="3D illustration representing UI/UX designer Yash Bhardwaj working on digital interfaces" />
             <img className="hero-planet" src="assets/hero-planet.png" alt="" />
             <div className="hero-tools">
-              <p>UI Design Project Organization</p>
+              <p>Design &amp; Creative Tools</p>
               <ul aria-label="Design tools">
                 <li className="figma-tool"><img src="assets/tool-figma.svg" alt="Figma" /></li>
                 <li><img src="assets/tool-photoshop.svg" alt="Adobe Photoshop" /></li>
@@ -270,7 +271,7 @@ export function HomeContent() {
               </div>
             </div>
 
-            <div className="stage-welcome-bubble" data-stage-welcome="" aria-hidden="true" role="status" aria-live="polite">
+            <div className="stage-welcome-bubble" data-stage-welcome="" aria-hidden="true">
               <p>Hey! 👋 Have a project in mind? Let's create something amazing together.</p>
             </div>
             <div className="robot-stage-celebration" aria-hidden="true">
@@ -311,7 +312,7 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="section location-section" aria-label="Studio Location Map">
+        <section className="section location-section" aria-label="Current Workplace Location Map (Mohali, Punjab)">
           <iframe
             className="contact-map"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4992.8260975827!2d76.69890092468904!3d30.719641903193487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb713d3a3e26a89c1!2sSachTech+Solution+Pvt.+Ltd.!5e0!3m2!1sen!2sin!4v1501505872203"
@@ -323,6 +324,16 @@ export function HomeContent() {
             allowFullScreen></iframe>
         </section>
       </main>
+      <footer className="site-footer container">
+        <p>© 2026 Yash Bhardwaj. Designed in Mohali, Punjab.</p>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <a href="#projects-title">Archive</a>
+          <a href="#skills-title">Skills</a>
+          <a href="#faq-title">FAQ</a>
+          <a href="#contact-title">Contact</a>
+          <a href="mailto:yashbhardwaj.hq@gmail.com">Email</a>
+        </nav>
+      </footer>
     </div>
   );
 }

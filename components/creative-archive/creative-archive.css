@@ -119,7 +119,7 @@
   transform-style: preserve-3d;
   transform-origin: 50% 0;
   transform:
-    translate3d(0, calc(var(--h) / -2 + var(--sink) * (1 - var(--cp)) - var(--peek) * var(--cp)), var(--z))
+    translate3d(0, calc(var(--h) / -2 + var(--sink) * (1 - var(--cp)) - var(--rise, var(--peek)) * var(--cp)), var(--z))
     rotateX(var(--glean));
 }
 /* The slot is only a positioning frame; the card inside takes the pointer so links are always the tap target. */
@@ -291,6 +291,25 @@
 @media (max-width: 700px) {
   .ca-scene { --k: min(13px, calc(100cqw / 62)); --ax: calc(.5 * var(--k)); --turn: -24deg; }
   .ca-brand { letter-spacing: .3em; font-size: max(6.5px, .78 * var(--k)); }
+}
+
+/* ---- Phones and other touch screens: there is no hover, so names are readable at rest ----
+   Each card stands a little higher than the one in front of it, which leaves a strip about
+   44px tall per card: enough to show its name and to tap it. Same box, cards and animation. */
+@media (max-width: 700px), (hover: none) {
+  .ca-scene {
+    --step: max(0px, calc((45px - 1.5 * var(--k)) / .88));
+    --front: max(var(--peek), calc((45px - 3.7 * var(--k)) / .88));
+  }
+  .ca-slot { --rise: calc(var(--front) + (3 - var(--i)) * var(--step)); }
+  .ca-slot .ca-card-head { opacity: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 7px; row-gap: 10px; }
+  .ca-slot .ca-card-row { display: contents; }
+  .ca-slot .ca-card-no { font-size: 11px; }
+  .ca-slot .ca-card-title { order: 1; font-size: clamp(10px, 2.85vw, 16px); line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+  .ca-slot .ca-icon { order: 2; width: 16px; height: 16px; }
+  .ca-slot .ca-card-desc { order: 3; grid-column: 1 / -1; font-size: 11px; opacity: 0; transition: opacity .3s ease; }
+  .ca-slot[data-active] .ca-card-desc { opacity: 1; }
+  .ca-slot .ca-card-face { padding: 12px 10px; }
 }
 
 /* Reduced motion: no travel or swing; views simply appear. */

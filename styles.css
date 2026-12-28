@@ -994,3 +994,61 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 
   @keyframes tools-scroll { to { transform: translateX(-50%); } }
 }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0d1622;
+  color: #fff;
+  border: 1px solid var(--cyan);
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--motion-ease);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 28px 0 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a9b6c5;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: #cfdbe8;
+  text-decoration: none;
+  transition: color 180ms var(--motion-ease);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--cyan);
+}

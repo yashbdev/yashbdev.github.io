@@ -94,8 +94,8 @@ export const archiveCategories: ArchiveCategory[] = [
     icon: "ui-ux",
     blurb: "Interfaces and product flows shaped around real people.",
     focus: ["Interface design", "Experience design", "Product flows"],
-    description: "Placeholder: interface and product design work. Final copy will be added later.",
-    placeholder: true,
+    description: "Mobile apps, web platforms, and digital product experiences designed around clarity and usability.",
+    placeholder: false,
     projects: inUiUxOrder([
       { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy", logo: { src: "assets/therapy-logo.png", alt: "THERAPY logo", backdrop: "#070a0f" } },
       { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency", logo: { src: "assets/apex-logo.png", alt: "APEX Agency logo", backdrop: "#070a0f" } },
@@ -121,7 +121,7 @@ export const archiveCategories: ArchiveCategory[] = [
     focus: ["Logo systems", "Brand identity", "Campaign visuals"],
     showcase: {
       image: {
-        src: "assets/graphic-design-showcase.png",
+        src: "assets/graphic-design-showcase.jpg",
         alt: "Pencil logo sketches for STYLISTIC, TravelMedVault, PrimePet Looks and TROPHY QR",
         width: 1672,
         height: 941,
@@ -136,7 +136,7 @@ export const archiveCategories: ArchiveCategory[] = [
       ],
     },
     description: "Creating meaningful visuals that communicate ideas and strengthen brand identity.",
-    placeholder: true,
+    placeholder: false,
     projects: [
       { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity" },
     ],
@@ -152,7 +152,7 @@ export const archiveCategories: ArchiveCategory[] = [
     focus: ["Editing and pacing", "Motion graphics", "Colour and sound"],
     showcase: {
       image: {
-        src: "assets/video-editing-showcase.png",
+        src: "assets/video-editing-showcase.jpg",
         alt: "Video editing workstation with Premiere Pro and After Effects on two monitors, headphones, keyboard and mouse",
         width: 1672,
         height: 941,
@@ -167,7 +167,7 @@ export const archiveCategories: ArchiveCategory[] = [
       ],
     },
     description: "Transforming raw footage into engaging visual stories through creative editing and motion.",
-    placeholder: true,
+    placeholder: false,
     projects: [
       { title: "Video Editing", href: "projects/video-editing/", cta: "Video Editing", ariaLabel: "View Project: Video Editing & Motion Graphics" },
     ],
@@ -183,7 +183,7 @@ export const archiveCategories: ArchiveCategory[] = [
     focus: ["Design to code", "Prototyping", "Web builds"],
     showcase: {
       image: {
-        src: "assets/ai-development-showcase.png",
+        src: "assets/ai-development-showcase.jpg",
         alt: "Development workstation with a code editor and AI assistant on one monitor and a portfolio website preview on the other",
         width: 1672,
         height: 941,
@@ -210,7 +210,7 @@ export const archiveCategories: ArchiveCategory[] = [
       ],
     },
     description: "Turning creative ideas into functional digital experiences through AI-assisted development.",
-    placeholder: true,
+    placeholder: false,
     projects: [
       { title: "Design & Development", href: "projects/design-development/", cta: "Design & Development", ariaLabel: "View Project: Design & Development Workspace" },
     ],

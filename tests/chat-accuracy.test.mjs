@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { portfolioFallback } from '../chat-fallback.js';
+import { isUnintelligible } from '../lib/chat-input.mjs';
+import { processChatRequest } from '../lib/chat-service.mjs';
+
+const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
+
+test('portfolio-knowledge.json includes all 14 projects with clean links', () => {
+  const names = knowledge.projects.map((p) => p.name);
+  assert.equal(knowledge.projects.length, 14);
+  for (const required of [
+    'Therapy', 'Apex Agency', 'FyleMyStyle',
+    'HelpElla', 'Motopacker', 'Free420', 'Verde Springs', 'QuestBoard', 'Macro Tech Titan (MTT)',
+    'Logo & Brand Identity', 'Video Editing & Motion Graphics', 'Design & Development Workspace',
+    'VIONIX', 'CHRONOVILLE',
+  ]) {
+    assert.ok(names.includes(required), `Missing project: ${required}`);
+  }
+  assert.equal(knowledge.contact.email, 'yashbhardwaj.hq@gmail.com');
+  assert.ok(!knowledge.contact.instagram.includes('hvrq='));
+  assert.ok(!knowledge.contact.linkedin.includes('utm_source='));
+  assert.ok(!knowledge.contact.resumeNote.toLowerCase().includes('pending'));
+  assert.ok(!JSON.stringify(knowledge).includes('localhost'));
+});
+
+test('chat-fallback.js returns short natural VIONIX answer without error prefix', () => {
+  const res = portfolioFallback('Tell me about VIONIX', knowledge, 'I cannot reach Gemini right now.');
+  assert.equal(res.mode, 'fallback');
+  assert.ok(!res.reply.includes('Gemini'));
+  assert.ok(!res.reply.includes('From the portfolio:'));
+  assert.ok(!res.reply.includes('https://'));
+  assert.match(res.reply, /VIONIX/);
+  assert.match(res.reply, /Android and iOS/);
+  assert.match(res.reply, /AI Video Generation.*not yet implemented/i);
+  assert.match(res.reply, /not publicly released/i);
+  assert.ok(res.reply.length < 360);
+});
+
+test('chat-fallback.js returns short natural CHRONOVILLE answer with its status and no phase count', () => {
+  const res = portfolioFallback('Tell me about CHRONOVILLE', knowledge, 'I cannot reach Gemini right now.');
+  assert.equal(res.mode, 'fallback');
+  assert.ok(!res.reply.includes('Gemini'));
+  assert.ok(!res.reply.includes('From the portfolio:'));
+  assert.ok(!res.reply.includes('localhost'));
+  assert.match(res.reply, /CHRONOVILLE/);
+  assert.match(res.reply, /Under Active Development/);
+  assert.match(res.reply, /Coming Soon/i);
+  assert.match(res.reply, /may be unfinished/i);
+  assert.ok(res.reply.length < 300);
+});
+
+test('chat-fallback.js answers combined multi-project queries completely in order', () => {
+  const combined = portfolioFallback('Tell me about VIONIX and CHRONOVILLE', knowledge, 'Offline');
+  assert.equal(combined.mode, 'fallback');
+  assert.ok(!combined.reply.includes('Gemini'));
+  assert.match(combined.reply, /VIONIX/);
+  assert.match(combined.reply, /CHRONOVILLE/);
+  assert.ok(combined.reply.indexOf('VIONIX') < combined.reply.indexOf('CHRONOVILLE'));
+
+  const reverse = portfolioFallback('Compare CHRONOVILLE and VIONIX', knowledge, 'Offline');
+  assert.ok(reverse.reply.indexOf('CHRONOVILLE') < reverse.reply.indexOf('VIONIX'));
+
+  const three = portfolioFallback('Tell me about Therapy, Apex Agency, and FyleMyStyle', knowledge, 'Offline');
+  assert.match(three.reply, /THERAPY/);
+  assert.match(three.reply, /APEX Agency/);
+  assert.match(three.reply, /FyleMyStyle/);
+});
+
+test('chat-fallback.js answers project-specific tool questions and all 6 newer UI/UX studies', () => {
+  const vTools = portfolioFallback('What tools does VIONIX use?', knowledge, 'Offline');
+  assert.match(vTools.reply, /Flutter/);
+  assert.match(vTools.reply, /PostgreSQL/);
+
+  const hTools = portfolioFallback('What tools were used in HelpElla?', knowledge, 'Offline');
+  assert.match(hTools.reply, /doesn't list the tools used for HelpElla/i);
+
+  for (const [query, expected] of [
+    ['Tell me about HelpElla', 'HelpElla'],
+    ['What is Motopacker?', 'Motopacker'],
+    ['Show me Free420', 'Free420'],
+    ['Tell me about Verde Springs', 'Verde Springs'],
+    ['What is QuestBoard?', 'QuestBoard'],
+    ['Tell me about MTT', 'Macro Tech Titan (MTT)'],
+  ]) {
+    const res = portfolioFallback(query, knowledge, 'Offline');
+    assert.ok(res, `Expected fallback reply for: ${query}`);
+    assert.ok(res.reply.includes(expected), `Expected ${expected} in reply for ${query}`);
+    assert.ok(!res.reply.includes('From the portfolio:'));
+  }
+});
+
+test('chat-fallback.js handles contact, experience, mobile apps, and processChatRequest direct answer', async () => {
+  const both = portfolioFallback('What is Yash email and phone?', knowledge, 'Offline');
+  assert.match(both.reply, /yashbhardwaj\.hq@gmail\.com/);
+  assert.match(both.reply, /\+91 93507 08106/);
+
+  const exp = portfolioFallback('How many years of experience?', knowledge, 'Offline');
+  assert.match(exp.reply, /5\+ years/);
+
+  const mob = portfolioFallback('Which projects are a mobile app?', knowledge, 'Offline');
+  assert.match(mob.reply, /VIONIX/);
+  assert.match(mob.reply, /Therapy/);
+
+  assert.equal(portfolioFallback('What is his salary?', knowledge, 'Offline'), null);
+  assert.equal(isUnintelligible('asdfghjkl'), true);
+  assert.equal(isUnintelligible('Tell me about VIONIX'), false);
+
+  const svc = await processChatRequest({ body: { message: 'Tell me about VIONIX and CHRONOVILLE' }, ip: 'test', env: {} });
+  assert.equal(svc.status, 503);
+  assert.equal(svc.payload.mode, 'fallback');
+  assert.ok(!svc.payload.reply.includes('From the portfolio:'));
+  assert.ok(!svc.payload.reply.includes("I can't reach Gemini"));
+  assert.match(svc.payload.reply, /VIONIX/);
+  assert.match(svc.payload.reply, /CHRONOVILLE/);
+});

@@ -75,7 +75,14 @@ export const uiUxProjects = [
     heroTitle: "One Platform, Two Journeys.",
     overview: "HelpElla connects families seeking reliable care with independent caregivers looking for flexible work opportunities. The platform brings care coordination, scheduling, payment security and insurance documentation into one unified experience.",
     objective: "Create an intuitive, trustworthy and accessible experience for both families and independent care providers.",
+    metaThirdLabel: "FOCUS",
+    tools: "Two-Sided Care Platform UI/UX",
     features: ["Reliable Family Care", "Independent Caregiver Platform", "Flexible Scheduling", "Care Team Management", "Backup Care Pods", "Automated Insurance Receipts", "Secure Escrow and Guaranteed Payouts"],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Reassuring colors and approachable visual elements establish trust across sensitive healthcare and caregiving workflows." },
+      { heading: "Information Hierarchy", text: "Role-based journeys separate family care coordination from caregiver workflows while keeping scheduling and financial details structured." },
+      { heading: "User Experience Considerations", text: "Consistent interface patterns and accessible navigation simplify complex care coordination for both user groups." },
+    ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for families and independent caregivers.", "Structuring two distinct user journeys within one platform.", "Designing interfaces for care coordination and scheduling.", "Simplifying payment and insurance-related information."],
@@ -85,9 +92,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "HelpElla logo: two people forming a heart under a house roof", backdrop: LIGHT },
     images: {
-      hero: { file: "header.png", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
-      wireframes: { file: "wireframes.png", alt: "HelpElla wireframes showing the splash, role selection and bookings dashboard layouts" },
-      finalDesign: { file: "header.png", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
+      hero: { file: "header.jpg", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
+      wireframes: { file: "wireframes.jpg", alt: "HelpElla wireframes showing the splash, role selection and bookings dashboard layouts" },
+      finalDesign: { file: "header.jpg", alt: "HelpElla app mockup showing the role selection, splash and bookings dashboard screens" },
     },
   },
   {
@@ -98,7 +105,14 @@ export const uiUxProjects = [
     heroTitle: "Pack Smarter. Ride Further.",
     overview: "Motopacker helps motorcycle riders prepare for weekend adventures and long-distance journeys. Riders can create personalized packing lists, organize their equipment, calculate luggage weight and volume, and explore community-created loadouts.",
     objective: "Simplify motorcycle trip preparation through an organized, practical and rider-friendly digital experience.",
+    metaThirdLabel: "FOCUS",
+    tools: "Trip Packing & Utility App UI/UX",
     features: ["Custom Packing Lists", "Motorcycle Gear Organization", "Automatic Weight Calculation", "Bag Volume Calculation", "Load Distribution", "Community Loadouts", "Reusable Packing Templates", "Moto Camp Nerd Community"],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Consistent packing-list components and structured gear categories keep a utility-focused interface clear and scannable." },
+      { heading: "Information Hierarchy", text: "Clear visual grouping presents luggage weight and bag volume calculations without overwhelming riders preparing for a trip." },
+      { heading: "User Experience Considerations", text: "Flexible layouts support different motorcycle travel scenarios while keeping community loadouts secondary to core packing tasks." },
+    ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for motorcycle packing and trip preparation.", "Structuring personalized packing lists and gear categories.", "Designing weight and volume management interfaces.", "Organizing community loadouts and reusable templates."],
@@ -108,9 +122,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy.", backdrop: LIGHT },
     images: {
-      hero: { file: "header.png", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
-      wireframes: { file: "wireframes.png", alt: "Motopacker wireframes showing the template picker, dashboard and weight analysis layouts" },
-      finalDesign: { file: "header.png", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
+      hero: { file: "header.jpg", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
+      wireframes: { file: "wireframes.jpg", alt: "Motopacker wireframes showing the template picker, dashboard and weight analysis layouts" },
+      finalDesign: { file: "header.jpg", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
     },
   },
   {
@@ -121,7 +135,14 @@ export const uiUxProjects = [
     heroTitle: "A Premium Membership Experience.",
     overview: "Free420 Premium is a membership platform centered around cannabis culture, loyalty rewards and exclusive member benefits. The experience organizes membership information, reward balances, limited collections and exclusive opportunities into a cohesive interface.",
     objective: "Present membership benefits, reward information and exclusive content through a clear, visually engaging interface.",
+    metaThirdLabel: "FOCUS",
+    tools: "Membership & Loyalty App UI/UX",
     features: ["Premium Membership Dashboard", "2,500 Monthly Points", "Early Access to Limited Drops", "Double Points Multiplier", "Premium-Only Merchandise", "Golden Ticket Management", "Exclusive Collections", "Giveaway Information"],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Consistent premium visual treatments unify the referral, spin, mystery box, and membership screens into a cohesive identity." },
+      { heading: "Information Hierarchy", text: "Dedicated visual hierarchy separates monthly points, benefits, and standard versus premium membership content clearly." },
+      { heading: "User Experience Considerations", text: "Structured rewards and giveaway sections prioritize clarity and transparent presentation of membership benefits." },
+    ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for the premium membership experience.", "Organizing membership benefits and loyalty information.", "Designing interfaces for point balances and exclusive content.", "Establishing a consistent premium visual identity."],
@@ -131,9 +152,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "Free 420 logo: a treasure chest of gold coins with green leaves", backdrop: DARK },
     images: {
-      hero: { file: "header.png", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
-      wireframes: { file: "wireframes.png", alt: "Free420 wireframes showing the referral, daily spin and mystery box layouts" },
-      finalDesign: { file: "header.png", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
+      hero: { file: "header.jpg", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
+      wireframes: { file: "wireframes.jpg", alt: "Free420 wireframes showing the referral, daily spin and mystery box layouts" },
+      finalDesign: { file: "header.jpg", alt: "Free420 app mockup showing the referral, daily spin and mystery box screens" },
     },
   },
   {
@@ -141,11 +162,19 @@ export const uiUxProjects = [
     name: "Verde Springs",
     category: "E-commerce & Beverage",
     cardDescription: "A refined digital experience for premium glass-bottled water and seamless delivery.",
+    metaDescription: "UI/UX case study for Verde Springs by Yash Bhardwaj: a minimal digital experience for premium glass-bottled water and seamless delivery.",
     heroTitle: "Water Tastes Better in Glass.",
     heroSubtitle: "Premium Water. Delivered Seamlessly.",
     overview: "Verde Springs presents premium glass-bottled water through a clean, sophisticated digital experience focused on product presentation and convenient delivery.",
     objective: "Communicate premium product quality through elegant typography, minimal layouts and a clear customer journey.",
+    metaThirdLabel: "FOCUS",
+    tools: "E-commerce & Brand UI/UX",
     features: ["Premium Product Presentation", "Glass-Bottled Water", "Delivery-Focused Experience", "Refined Brand Presentation", "Minimal User Interface"],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Refined typography, generous visual spacing, and consistent brand-focused elements convey a minimal premium aesthetic." },
+      { heading: "Information Hierarchy", text: "Minimal layouts balance product presentation with clear delivery details without unnecessary visual clutter." },
+      { heading: "User Experience Considerations", text: "A focused customer journey guides visitors cleanly across login, dashboard, and delivery details." },
+    ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for a premium water brand.", "Structuring product presentation and delivery-focused interfaces.", "Translating brand identity into a digital experience.", "Maintaining consistency across typography and visual elements."],
@@ -155,9 +184,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "Verde Springs logo: a dark letter V dissolving into water ripples", backdrop: "#f5f3ef" },
     images: {
-      hero: { file: "header.png", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
-      wireframes: { file: "wireframes.png", alt: "Verde Springs wireframes showing the login, dashboard and delivery details layouts" },
-      finalDesign: { file: "header.png", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
+      hero: { file: "header.jpg", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
+      wireframes: { file: "wireframes.jpg", alt: "Verde Springs wireframes showing the login, dashboard and delivery details layouts" },
+      finalDesign: { file: "header.jpg", alt: "Verde Springs app mockup showing the login, dashboard and delivery details screens" },
     },
   },
   {
@@ -168,7 +197,14 @@ export const uiUxProjects = [
     heroTitle: "Get Things Done. Discover New Opportunities.",
     overview: "QuestBoard connects individuals who need assistance with local people looking for flexible work. From home repairs and yard work to everyday tasks, the platform simplifies finding help and discovering earning opportunities within local communities.",
     objective: "Create a simple and approachable marketplace experience that supports both task posters and skilled workers.",
+    metaThirdLabel: "FOCUS",
+    tools: "Two-Sided Marketplace UI/UX",
     features: ["Create and Post Quests", "Discover Local Tasks", "Find Skilled Workers", "Flexible Work Opportunities", "Community Connections", "Task Management", "Secure Payment Experience"],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Consistent interaction patterns and approachable layouts support trust across a community-based task marketplace." },
+      { heading: "Information Hierarchy", text: "Structured task cards surface essential details so both task posters and local workers can evaluate quests quickly." },
+      { heading: "User Experience Considerations", text: "Distinct navigation paths balance posting tasks and finding flexible work across a two-sided marketplace." },
+    ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for a community-driven task marketplace.", "Structuring experiences for task posters and workers.", "Designing task discovery and management interfaces.", "Organizing community and work-related information."],
@@ -178,9 +214,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "QuestBoard logo: a gold letter Q on a bevelled teal tile", backdrop: DARK },
     images: {
-      hero: { file: "header.png", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
-      wireframes: { file: "wireframes.png", alt: "QuestBoard wireframes showing the start menu, splash and services layouts" },
-      finalDesign: { file: "header.png", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
+      hero: { file: "header.jpg", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
+      wireframes: { file: "wireframes.jpg", alt: "QuestBoard wireframes showing the start menu, splash and services layouts" },
+      finalDesign: { file: "header.jpg", alt: "QuestBoard app mockup showing the start menu, splash and services screens" },
     },
   },
   {
@@ -191,12 +227,19 @@ export const uiUxProjects = [
     heroTitle: "One App. Multiple Possibilities.",
     overview: "Macro Tech Titan brings a wide range of everyday digital tools into one unified mobile experience. The platform combines practical utilities, measurement capabilities, navigation tools, wellness features, entertainment and artificial intelligence.",
     objective: "Organize a diverse collection of tools into an intuitive, accessible and consistent interface.",
+    metaThirdLabel: "FOCUS",
+    tools: "Multi-Utility & AI App UI/UX",
     featureGroups: [
       { title: "Measurement Tools", items: ["Ruler", "Measurement", "Conversion", "LiDAR", "Bubble Level", "Altitude"] },
       { title: "Smart Utilities", items: ["Flashlight", "Battery Optimization", "Phone Tools", "Watermark"] },
       { title: "Navigation", items: ["Compass", "GPS"] },
       { title: "Wellness and Entertainment", items: ["Meditation", "Music"] },
       { title: "Artificial Intelligence", items: ["AI"] },
+    ],
+    approachPillars: [
+      { heading: "Visual Design Direction", text: "Consistent iconography and reusable components maintain visual unity across diverse measurement, utility, and AI screens." },
+      { heading: "Information Hierarchy", text: "Logical grouping organizes all 15 features into five clear categories to prevent feature overload and reduce cognitive load." },
+      { heading: "User Experience Considerations", text: "Modular layouts and clear navigation let each individual tool stay focused while preserving a cohesive app experience." },
     ],
     // Draft copy: confirm the role and learning statements before publishing.
     review: {
@@ -207,9 +250,9 @@ export const uiUxProjects = [
     },
     logo: { file: "logo-banner.webp", alt: "Macro Tech Titan logo: blue MTT lettering inside a glowing arc", backdrop: "#04121f" },
     images: {
-      hero: { file: "header.png", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
-      wireframes: { file: "wireframes.png", alt: "Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts" },
-      finalDesign: { file: "header.png", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
+      hero: { file: "header.jpg", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
+      wireframes: { file: "wireframes.jpg", alt: "Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts" },
+      finalDesign: { file: "header.jpg", alt: "Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" },
     },
   },
 ] as const satisfies readonly UiUxProject[];

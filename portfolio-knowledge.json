@@ -2,7 +2,7 @@
   "owner": {
     "name": "Yash Bhardwaj",
     "role": "UI/UX Designer | Graphic Designer | Video Editor",
-    "tagline": "DESIGN / Figma / Adobe / Premiere Pro & After Effects",
+    "tagline": "DESIGN / Figma / Premiere Pro & After Effects",
     "summary": "UI/UX Designer with 5+ years of professional experience in digital product design, graphic design, and video editing. Contributed to approximately 28 projects, creating visually engaging interfaces, brand identities, and digital content. Experienced in guiding junior designers and currently expanding expertise in AI-assisted web development.",
     "portfolioUrl": "https://yashbdev.github.io/",
     "professionalDesignExperience": "5+ years",
@@ -27,9 +27,9 @@
     "email": "yashbhardwaj.hq@gmail.com",
     "phone": "+91 93507 08106",
     "location": "Mohali, Punjab, India",
-    "instagram": "https://www.instagram.com/yashbhardwaj.001?hvrq=MTB4dXVrc3h6a3p0NA==",
-    "linkedin": "https://www.linkedin.com/in/yash-bhardwaj-a2453a333?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    "resumeNote": "The current public resume is available for preview and download. The revised A4 edition is pending.",
+    "instagram": "https://www.instagram.com/yashbhardwaj.001",
+    "linkedin": "https://www.linkedin.com/in/yash-bhardwaj-a2453a333",
+    "resumeNote": "The current public résumé is available for preview and download via Get Resume.",
     "officeAddress": "SachTech Solution Pvt. Ltd., C-86, Phase 7, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055, India",
     "resumeUrl": "https://yashbdev.github.io/assets/Yash-Bhardwaj-Resume-2026.pdf"
   },
@@ -72,77 +72,155 @@
     {
       "name": "Logo & Brand Identity",
       "category": "Graphic Design & Branding",
-      "description": "Logo concept sketches and final brand identity showcases for STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR, plus corporate stationery branding applications.",
+      "description": "Logo concept sketches and final brand identity showcases for STYLISTIC, TravelMedVault, PrimePet Looks, and TROPHY QR, plus conceptual corporate stationery and packaging mockups.",
       "role": "Graphic & Brand Designer",
-      "tools": [
-        "Adobe Illustrator",
-        "Adobe Photoshop",
-        "Figma"
-      ],
+      "tools": ["Adobe Illustrator", "Adobe Photoshop", "Figma"],
+      "status": "Portfolio showcase. The application mockups are conceptual.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/logo-design/"
-    },
-    {
-      "name": "Therapy",
-      "category": "Health & Wellness Mobile App",
-      "description": "A dark-mode wellness app UI that brings biometric tracking, a guided Stress Response & Coping check-in, and a Body Impact Explorer together. The case study shows a health dashboard, organ-level exploration, and optional food, breathwork, and mood guidance.",
-      "role": "UI/UX Designer",
-      "tools": [
-        "Figma"
-      ],
-      "caseStudyUrl": "https://yashbdev.github.io/projects/therapy/"
     },
     {
       "name": "Video Editing & Motion Graphics",
       "category": "Video Production & Creative Editing",
       "description": "Video editing, motion graphics, color grading, audio synchronization, and short-form social storytelling using Premiere Pro, After Effects, Photoshop, and Illustrator.",
       "role": "Video Editor & Motion Designer",
-      "tools": [
-        "Adobe Premiere Pro",
-        "Adobe After Effects",
-        "Adobe Photoshop",
-        "Adobe Illustrator"
-      ],
+      "tools": ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop", "Adobe Illustrator"],
+      "status": "Portfolio showcase presented as still preview boards. There are no playable videos on the page.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/video-editing/"
+    },
+    {
+      "name": "Design & Development Workspace",
+      "category": "Design & AI-Assisted Development",
+      "description": "Combines 5+ years of design experience with hands-on web development (HTML, CSS, JavaScript learning, React exploring, GitHub Pages, Cloudflare Workers, EmailJS, PWA) and AI-assisted tools (Codex, Claude Code, Antigravity, Gemini AI, ChatGPT).",
+      "role": "UI/UX Designer & Web Learner",
+      "tools": ["Figma", "VS Code", "HTML", "CSS", "JavaScript", "React", "Codex", "Claude Code", "Antigravity", "Gemini AI", "ChatGPT"],
+      "status": "This portfolio website is live. AI-assisted development is a newer skill for Yash.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/design-development/"
+    },
+    {
+      "name": "Therapy",
+      "category": "Health & Wellness Mobile App",
+      "description": "Dark-mode wellness app UI combining a biometric dashboard, guided Stress Response & Coping check-in, and Body Impact Explorer with optional food, breathwork, and mood guidance.",
+      "role": "UI/UX Designer",
+      "tools": ["Figma"],
+      "status": "UI/UX design case study, not a launched product or medical advice. The wireframes are reconstructed.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/therapy/"
     },
     {
       "name": "Apex Agency",
       "category": "Agency Performance & Leadership App",
-      "description": "A black-and-gold mobile UI for sales performance and team communication, with a performance overview, market breakdown, leaderboards, and structured team navigation.",
+      "description": "Black-and-gold mobile UI for agency sales performance and team communication, featuring monthly overview metrics, market breakdown table, leaderboards, and a structured navigation drawer.",
       "role": "UI/UX Designer",
-      "tools": [
-        "Figma"
-      ],
+      "tools": ["Figma"],
+      "status": "UI/UX design case study. The displayed figures and names are illustrative and the wireframes are reconstructed. The portfolio does not state a public launch.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/apex-agency/"
     },
     {
       "name": "FyleMyStyle",
       "category": "Fashion, Lifestyle & E-commerce Web Platform",
-      "description": "A fashion and social discovery UI with the Style Your World landing page, a curated Shop hub with account and wishlist controls, and a visual Shop by Categories directory.",
+      "description": "Black-and-gold fashion and social discovery web UI featuring the Style Your World landing page, curated Shop hub with account/wishlist controls, and Shop by Categories directory.",
       "role": "UI/UX Designer",
-      "tools": [
-        "Figma"
-      ],
+      "tools": ["Figma"],
+      "status": "UI/UX design case study. The wireframes are reconstructed. The portfolio does not state a public launch.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/fyle-my-style/"
     },
     {
-      "name": "Design & Development Workspace",
-      "category": "Design & AI-Assisted Development",
-      "description": "Combines 5+ years of design experience with recently started hands-on web development (HTML, CSS, JavaScript learning, React exploring, GitHub Pages, Cloudflare Workers, EmailJS, PWA) and AI-assisted tools (Codex, Claude Code, Antigravity, Gemini AI, ChatGPT).",
-      "role": "UI/UX Designer & Web Learner",
-      "tools": [
-        "Figma",
-        "VS Code",
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React",
-        "Codex",
-        "Claude Code",
-        "Antigravity",
-        "Gemini AI",
-        "ChatGPT"
+      "name": "HelpElla",
+      "category": "Healthcare & Caregiving UI/UX",
+      "description": "Two-sided care platform UI connecting families with independent caregivers, covering role selection, scheduling, care team management, backup care pods, automated insurance receipts, and escrow payouts.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/helpella/"
+    },
+    {
+      "name": "Motopacker",
+      "category": "Travel & Motorcycle Utilities UI/UX",
+      "description": "Motorcycle packing app UI for custom packing lists, gear organization, automatic weight and bag volume calculation, load distribution, reusable templates, and community loadouts.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/motopacker/"
+    },
+    {
+      "name": "Free420",
+      "category": "Lifestyle & Premium Membership UI/UX",
+      "description": "Premium membership and loyalty platform UI organizing membership benefits, 2,500 monthly points, early access to limited drops, Golden Ticket management, exclusive collections, and referral/spin screens.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/free420/"
+    },
+    {
+      "name": "Verde Springs",
+      "category": "E-commerce & Beverage UI/UX",
+      "description": "Minimal digital experience UI for premium glass-bottled water and delivery, focusing on refined typography, product presentation, login, dashboard, and delivery details.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/verde-springs/"
+    },
+    {
+      "name": "QuestBoard",
+      "category": "Marketplace & Community UI/UX",
+      "description": "Two-sided community task marketplace UI connecting task posters with local talent for home repairs, yard work, and everyday tasks, covering quest creation, discovery, task management, and payments.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/questboard/"
+    },
+    {
+      "name": "Macro Tech Titan (MTT)",
+      "category": "Smart Utilities & Artificial Intelligence UI/UX",
+      "description": "All-in-one mobile utility toolkit UI organizing 15 features across Measurement Tools (ruler, conversion, LiDAR, bubble level, altitude), Smart Utilities (flashlight, battery, phone tools, watermark), Navigation (compass, GPS), Wellness/Entertainment (meditation, music), and AI.",
+      "role": "UI/UX Designer",
+      "tools": [],
+      "status": "UI/UX design case study. The portfolio does not list the tools used or a public launch.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/macro-tech-titan/"
+    },
+    {
+      "name": "VIONIX",
+      "category": "AI Personal Assistant (Mobile Application)",
+      "platform": "Android & iOS",
+      "description": "Personal solo AI-assisted development project (4 days initial development): an all-in-one mobile AI assistant combining chat, voice, image generation, vision, OCR, and productivity tools.",
+      "role": "Product Concept, UI/UX Design & AI-Assisted Development",
+      "tools": ["Flutter", "Dart", "Node.js", "PostgreSQL", "Cloudflare Workers AI", "Figma", "Claude Code", "OpenAI Codex"],
+      "implementedFeatures": [
+        "AI Chat & Specialist Assistants",
+        "Live AI Voice Conversations",
+        "AI Image Generation & Web Image Discovery",
+        "AI Vision & Camera Snapshot Analysis",
+        "Document Intelligence & OCR",
+        "Voice-Activated Device Commands",
+        "Smart Reminders & Notifications",
+        "AI Memory, Chat History & Account Sync"
       ],
-      "caseStudyUrl": "https://yashbdev.github.io/projects/design-development/"
+      "upcomingFeatures": [
+        "AI Video Generation (not yet implemented)",
+        "Live Video Understanding (not yet implemented)"
+      ],
+      "status": "Active development and testing. Full real-device validation of the latest build is still pending. Not publicly released and not production-ready. No public install or download links.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/vionix/"
+    },
+    {
+      "name": "CHRONOVILLE",
+      "category": "AI Life Simulator (Interactive 3D Web Application)",
+      "platform": "Web Application",
+      "description": "Personal AI-assisted development project: an interactive 3D virtual city simulation where 10 AI-powered residents live virtual lives, build relationships, pursue careers, and make independent decisions.",
+      "role": "Product Concept, UI/UX Design & AI-Assisted Development",
+      "tools": ["React", "TypeScript", "Three.js", "Ollama", "Qwen3", "Figma", "Claude Code", "OpenAI Codex"],
+      "describedFeatures": [
+        "Interactive 3D World",
+        "AI-Powered Residents (10 unique residents)",
+        "AI Conversations",
+        "Relationships & Memory",
+        "Career Simulation",
+        "Dynamic Economy",
+        "Time Travel",
+        "Alternate Timelines",
+        "Live Simulation Dashboard"
+      ],
+      "status": "Project Status: Under Active Development. Live Demo: Coming Soon (no public link yet). Not production-ready. Some described features may be partially implemented or still in development, and advanced world controls remain under development.",
+      "caseStudyUrl": "https://yashbdev.github.io/projects/chronoville/"
     }
   ],
   "faqs": [
