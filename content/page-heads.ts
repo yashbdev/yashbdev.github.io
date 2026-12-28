@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import basePages from "./page-heads.json";
-import { projectAsset, uiUxProjects, type UiUxProject, type UiUxSlug } from "./ui-ux-projects";
+import { caseStudyProjects, type CaseStudySlug } from "./dev-projects";
+import { projectAsset, type UiUxProject } from "./ui-ux-projects";
 
 const SITE = "https://yashbdev.github.io/";
 
@@ -49,10 +50,10 @@ function briefHead(project: UiUxProject) {
 type Head = (typeof basePages)["therapy"] | ReturnType<typeof briefHead> | (typeof basePages)["home"];
 const pages = {
   ...basePages,
-  ...Object.fromEntries(uiUxProjects.map((project) => [project.slug, briefHead(project)])),
-} as Record<keyof typeof basePages | UiUxSlug, Head>;
+  ...Object.fromEntries(caseStudyProjects.map((project) => [project.slug, briefHead(project)])),
+} as Record<keyof typeof basePages | CaseStudySlug, Head>;
 
-export type PageKey = keyof typeof basePages | UiUxSlug;
+export type PageKey = keyof typeof basePages | CaseStudySlug;
 export type ProjectSlug = Exclude<PageKey, "home">;
 
 export const projectSlugs = (Object.keys(pages) as PageKey[])

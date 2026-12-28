@@ -27,9 +27,21 @@ export type UiUxProject = {
   features?: string[];
   featureGroups?: { title: string; items: string[] }[];
   /** Bullet points for the four closing sections of the page. */
-  review?: { role: string[]; challenges: string[]; decisions: string[]; learnings: string[] };
+  review?: { role?: string[]; challenges?: string[]; decisions?: string[]; learnings?: string[] };
   /** `file` is inside assets/projects/<slug>/. `backdrop` is the plate behind the logo. */
   logo: { file: string; alt: string; backdrop: string };
+  /** Optional overrides used by the AI-development projects (content/dev-projects.ts). */
+  platform?: string;
+  /** Short text for the ROLE field of the header strip (defaults to the UI/UX role). */
+  roleSummary?: string;
+  /** Label for the third header field (defaults to TOOLS). */
+  metaThirdLabel?: string;
+  /** Replaces the four closing-section headings: role, challenges, decisions, learnings. */
+  reviewHeadings?: [string, string, string, string];
+  /** Marks every feature card; use to separate implemented work from planned work. */
+  featureLabel?: string;
+  /** Extra closing sections, shown after the four standard ones. */
+  extraSections?: { heading: string; items: string[] }[];
   images: {
     hero?: ProjectImage;
     wireframes?: ProjectImage;

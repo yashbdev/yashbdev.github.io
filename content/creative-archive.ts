@@ -6,6 +6,7 @@
  * real; descriptions marked `placeholder: true` are temporary and will be replaced later.
  */
 
+import { devProjects } from "./dev-projects";
 import { projectAsset, uiUxProjects } from "./ui-ux-projects";
 
 export type ArchiveIcon = "ui-ux" | "graphic" | "video" | "development";
@@ -22,6 +23,8 @@ export type ArchiveProject = {
   summary?: string;
   /** Shown on the card instead of the placeholder preview. `src` is relative to the site root. */
   logo?: { src: string; alt: string; backdrop: string };
+  /** Small line naming the platform, shown on featured-project cards. */
+  platform?: string;
 };
 
 /** A single-image page layout, used instead of the project cards. */
@@ -33,6 +36,8 @@ export type ArchiveShowcase = {
    * .mp4 in assets/, `git add` it and give its path here. The picture's link goes away then.
    */
   video?: string;
+  /** Cards shown under the picture, before the text sections. */
+  featured?: { title: string; projects: ArchiveProject[] };
   sections: { title: string; text?: string; items?: string[] }[];
 };
 
@@ -184,6 +189,18 @@ export const archiveCategories: ArchiveCategory[] = [
         height: 941,
         href: "projects/design-development/",
         linkLabel: "View Project: Design & Development Workspace",
+      },
+      featured: {
+        title: "Featured Projects",
+        projects: devProjects.map((project) => ({
+          title: project.name,
+          href: `projects/${project.slug}/`,
+          cta: project.name,
+          ariaLabel: `View Case Study: ${project.name}`,
+          summary: project.cardDescription,
+          platform: project.platform,
+          logo: { src: projectAsset(project.slug, project.logo.file), alt: project.logo.alt, backdrop: project.logo.backdrop },
+        })),
       },
       sections: [
         { title: "About My Work", text: "I combine UI/UX design with AI-assisted development to transform design concepts into interactive, functional digital experiences." },

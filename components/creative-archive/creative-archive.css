@@ -269,12 +269,20 @@
 .ca-showcase { display: block; margin: 32px 0 40px; border-radius: 14px; }
 .ca-showcase img, .ca-showcase video { display: block; width: 100%; height: auto; border-radius: 14px; }
 .ca-showcase:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ca-featured { padding: 0 0 36px; }
+.ca-featured h2 { margin: 0 0 18px; font: 500 16px/1.5 var(--display); text-transform: uppercase; color: #fff; }
+.ca-featured-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ca-featured .ca-project { height: 100%; align-content: start; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.ca-featured .ca-project:hover, .ca-featured .ca-project:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 8px 30px color-mix(in srgb, var(--accent) 22%, transparent); }
+.ca-featured .ca-project-art { aspect-ratio: 16 / 9; }
+.ca-project-platform { grid-column: 1 / -1; color: var(--accent); font: 500 12px/1.4 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
 .ca-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 32px; padding: 28px 0; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
 .ca-about h2 { margin: 0; font: 500 16px/1.5 var(--display); text-transform: uppercase; color: #fff; }
 .ca-about p, .ca-about ul { margin: 0; max-width: 62ch; font: 400 15px/1.7 var(--body); color: #b9c2cc; }
 .ca-about ul { padding: 0 0 0 18px; }
 .ca-about li::marker { color: var(--accent); }
 @media (max-width: 700px) {
+  .ca-featured-grid { grid-template-columns: minmax(0, 1fr); }
   .ca-showcase { margin: 24px 0 28px; }
   .ca-about { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
 }

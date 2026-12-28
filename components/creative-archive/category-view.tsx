@@ -37,6 +37,28 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
                 <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} />
               </a>
             )}
+            {showcase.featured && (
+              <section className="ca-featured" aria-labelledby="ca-featured-title">
+                <h2 id="ca-featured-title">{showcase.featured.title}</h2>
+                <ul className="ca-featured-grid">
+                  {showcase.featured.projects.map((project) => (
+                    <li key={project.href}>
+                      <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
+                        {project.logo && (
+                          <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
+                            <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
+                          </span>
+                        )}
+                        <span className="ca-project-name">{project.cta}</span>
+                        <span className="ca-project-go" aria-hidden="true">View ↗</span>
+                        {project.summary && <span className="ca-project-summary">{project.summary}</span>}
+                        {project.platform && <span className="ca-project-platform">{project.platform}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {showcase.sections.map((section) => (
               <section className="ca-about" key={section.title}>
                 <h2>{section.title}</h2>

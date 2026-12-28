@@ -4,7 +4,7 @@ import { PortfolioInteractions } from "../../../components/portfolio-interaction
 import { PageResources } from "../../../components/page-resources";
 import { caseStudyMarkup } from "../../../content/case-studies";
 import { isProjectSlug, pageMetadata, projectSlugs } from "../../../content/page-heads";
-import { uiUxProjects } from "../../../content/ui-ux-projects";
+import { caseStudyProjects } from "../../../content/dev-projects";
 
 type RouteProps = { params: Promise<{ slug: string }> };
 
@@ -24,7 +24,7 @@ export default async function CaseStudyPage({ params }: RouteProps) {
   const { slug } = await params;
   if (!isProjectSlug(slug)) notFound();
   // Plate behind a project's logo, for logos that need a light or dark ground.
-  const plate = uiUxProjects.find((project) => project.slug === slug)?.logo.backdrop;
+  const plate = caseStudyProjects.find((project) => project.slug === slug)?.logo.backdrop;
 
   return (
     <>
