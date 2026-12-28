@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/logo-design/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -47,17 +47,25 @@
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/video-editing/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://yashbdev.github.io/assets/video-editing-hero.jpg</image:loc>
       <image:title>Video Editing Workspace Hero Showcase — Premiere Pro &amp; Color Scopes</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/video-showcase-preview.jpg</image:loc>
+      <image:title>Video Showcase Preview — Narrative, Horror, Motivational &amp; Cinematic Travel Edits</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/video-before-after.jpg</image:loc>
+      <image:title>Before &amp; After Color Grading &amp; Post-Production Transformation</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/design-development/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -75,7 +83,7 @@
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/therapy/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -89,7 +97,7 @@
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/apex-agency/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -103,7 +111,7 @@
   </url>
   <url>
     <loc>https://yashbdev.github.io/projects/fyle-my-style/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -113,90 +121,6 @@
     <image:image>
       <image:loc>https://yashbdev.github.io/assets/fylemystyle-wireframes.jpg</image:loc>
       <image:title>FyleMyStyle Desktop Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/helpella/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/helpella/header.jpg</image:loc>
-      <image:title>HelpElla — Healthcare &amp; Caregiving Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/helpella/wireframes.jpg</image:loc>
-      <image:title>HelpElla Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/motopacker/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/motopacker/header.jpg</image:loc>
-      <image:title>MotoPacker — Motorcycle Packing App Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/motopacker/wireframes.jpg</image:loc>
-      <image:title>MotoPacker Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/free420/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/free420/header.jpg</image:loc>
-      <image:title>Free420 — Premium Membership App Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/free420/wireframes.jpg</image:loc>
-      <image:title>Free420 Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/verde-springs/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/verde-springs/header.jpg</image:loc>
-      <image:title>Verde Springs — Premium Water E-commerce Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/verde-springs/wireframes.jpg</image:loc>
-      <image:title>Verde Springs Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/questboard/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/questboard/header.jpg</image:loc>
-      <image:title>QuestBoard — Community Marketplace Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/questboard/wireframes.jpg</image:loc>
-      <image:title>QuestBoard Wireframe Exploration</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yashbdev.github.io/projects/macro-tech-titan/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg</image:loc>
-      <image:title>Macro Tech Titan (MTT) — Utility &amp; AI App Case Study</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/macro-tech-titan/wireframes.jpg</image:loc>
-      <image:title>Macro Tech Titan (MTT) Wireframe Exploration</image:title>
     </image:image>
   </url>
   <url>

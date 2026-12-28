@@ -249,26 +249,34 @@ window.PORTFOLIO_CASE_STUDIES = {
       { num: '05', label: 'Motion Graphics & Audio' },
       { num: '06', label: 'Final Export' },
     ],
-    // Real clips only. The "Video Showcase" section and its player appear once this list has an entry:
-    // { title, category, src: '../../assets/videos/name.mp4', webm: '….webm' (optional), poster: '….jpg',
-    //   alt, aspect: '16/9' | '9/16' | '1/1', duration: '0:45', captions: '….vtt' (optional) }
-    // `git add` the files, since the build publishes tracked assets only. See docs/adding-videos.md.
+    // Populate with real .mp4/.webm entries (`src`, `poster`, `title`, `category`, `aspect`: '16/9' | '9/16', `duration`) when video files are added.
     videos: [],
-    // Drag-to-compare slider: { beforeSrc, afterSrc, beforeLabel, afterLabel } from matching frames of one clip.
+    // Populate with `{ beforeSrc, afterSrc, beforeLabel, afterLabel }` when separate raw and graded media files are supplied.
     beforeAfter: null,
-    editStyles: {
-      heading: 'Edit Styles',
-      supportingText: 'Five story-led styles from my editing work.',
-      items: ['Spiritual Story Edit', 'Horror Story Edit', 'Emotional Short', 'Motivational Edit', 'Cinematic Travel Edit'],
-    },
-    gradePreview: {
-      heading: 'Color Grading · Still Preview',
-      supportingText: 'A still illustration of a color grade, before and after.',
-      images: [
-        { label: 'Before', src: '../../assets/video-grade-before.webp', alt: 'Before grading: a hiker with a backpack on a rocky ridge in flat, gray light' },
-        { label: 'After', src: '../../assets/video-grade-after.webp', alt: 'After grading: the hiker on the ridge in warm sunset light with deeper contrast' },
-      ],
-    },
+    visualPreviews: [
+      {
+        num: '05',
+        heading: "Video Showcase Preview · Still Preview",
+        supportingText:
+          "A still presentation board of five edit styles. Open the image for a closer look at composition and visual tone.",
+        image: '../../assets/video-showcase-preview.jpg',
+        alt: 'Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails',
+        modalTitle: 'Video Showcase Preview',
+        caption:
+          'Still showcase board: Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit.',
+      },
+      {
+        num: '06',
+        heading: "Color Grading & Post-Production Transformation · Still Preview",
+        supportingText:
+          "A still before-and-after board. Open the image for a closer look at the change in color, contrast, and tone.",
+        image: '../../assets/video-before-after.jpg',
+        alt: 'Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish',
+        modalTitle: 'Before & After Color Grade Preview',
+        caption:
+          'Post-production transformation showcase illustrating Color Grading, Exposure & Contrast, Cinematic Look, Detail Enhancement, Audio Sync, and Smooth Transitions.',
+      },
+    ],
     cta: {
       heading: "Let's Bring Your Story to Life",
       subheading: "Have a video project in mind? Let's create something visually impactful.",
@@ -278,7 +286,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     reviewSections: [
       {
         "heading": "About These Previews",
-        "text": "The images on this page are stills. They show composition, color direction, and visual tone."
+        "text": "The boards on this page are still images. They show composition, color direction, and visual tone."
       },
       {
         "heading": "Editing Decisions",
@@ -361,7 +369,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       {
         id: 'primepet-looks',
         title: 'PrimePet Looks',
-        tag: 'Pet Care Branding',
+        tag: 'DOG CARE BRANDING',
         description:
           'A sophisticated gold emblem combining a stylized paw symbol, geometric diamond frame, and elegant typography to create a premium pet brand identity.',
         image: '../../assets/logo-primepet-looks.webp',
@@ -509,7 +517,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Key Learnings",
-        "text": "Metric labels and time frames carry meaning alongside color. The screens present a design case study and are not medical advice."
+        "text": "Metric labels and time frames carry meaning alongside color. A useful next evaluation would ask visitors to explain a reading and find the next question. The screens present a design case study and are not medical advice."
       }
     ],
   },
@@ -528,7 +536,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     overview:
       "APEX Agency is a mobile dashboard UI design showing a performance overview, market breakdown, team navigation, and leaderboard. The figures and names are illustrative.",
     challenge:
-      'Show sales volume, market segments, team communication, and leaderboard rankings in one mobile app while keeping each view quick to read.',
+      'High-performing agency teams often track sales volume, market segments, team communication, and leaderboard rankings across fragmented tools, reducing daily clarity and momentum.',
     solution:
       "A black-and-gold screen system groups the monthly overview, market table, and ranked leaderboard with structured navigation.",
     features: [
@@ -567,7 +575,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       pillars: [
         {
           heading: 'Visual Design Direction',
-          text: 'Matte obsidian surfaces paired with brushed metallic gold hierarchy evoke authority and discipline.',
+          text: 'Matte obsidian surfaces paired with brushed metallic gold hierarchy evoke authority, discipline, and elite fintech precision.',
         },
         {
           heading: 'Information Hierarchy',
@@ -638,7 +646,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     overview:
       'FyleMyStyle is a fashion, lifestyle, e-commerce, and social discovery web platform designed to help style enthusiasts discover curated looks, create personalized wishlists, and shop across categories in a refined black-and-gold experience.',
     challenge:
-      'Bring editorial fashion discovery and everyday shopping together without visual clutter, so curated outfits, categories, and personal wishlists stay easy to reach.',
+      'Fashion discovery and online shopping often feel disconnected or visually cluttered, making it harder for users to explore curated outfits, switch categories, and manage personal wishlists seamlessly.',
     solution:
       'A cohesive luxury web interface pairing an editorial "Style Your World" landing page, a dedicated Shop hub with quick account controls, and a visual "Shop by Categories" directory with golden circular icons.',
     features: [

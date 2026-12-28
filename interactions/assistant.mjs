@@ -238,8 +238,8 @@ export function mountAssistant(scope) {
         </form>
       </div>
 
-      <div class="ai-welcome">
-        <button class="ai-welcome-text" type="button" aria-label="${WELCOME_TEXT} Open chat">${WELCOME_TEXT}</button>
+      <div class="ai-welcome" role="button" tabindex="0" aria-label="Open AI portfolio assistant">
+        <p class="ai-welcome-text">${WELCOME_TEXT}</p>
         <button class="ai-welcome-close" type="button" aria-label="Dismiss welcome message">×</button>
       </div>
 
@@ -660,7 +660,7 @@ export function mountAssistant(scope) {
       try {
         const { portfolioFallback, rateLimitMessage } = await import('../chat-fallback.js');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=4', { signal }).then(response => {
+        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=3', { signal }).then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });
@@ -948,6 +948,13 @@ export function mountAssistant(scope) {
     listen(welcomeEl, 'click', (event) => {
       if (event.target.closest('.ai-welcome-close')) return;
       openPanel();
+    });
+
+    listen(welcomeEl, 'keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPanel();
+      }
     });
 
     listen(welcomeCloseBtn, 'click', (event) => {

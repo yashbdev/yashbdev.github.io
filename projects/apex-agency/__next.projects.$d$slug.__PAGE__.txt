@@ -1,15 +1,16 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/12zzghlqdi8c5.js"
+2:"/_next/static/chunks/3m1ey3ae31zl2.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-16:"ViewportBoundary"
-17:I[97367,["$2"],"$16"]
-18:"MetadataBoundary"
-19:I[97367,["$2"],"$18"]
-1a:"$Sreact.suspense"
-:HL["../case-study.css?v=14","style"]
+6:I[22016,["$2"],""]
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"$Sreact.suspense"
+:HL["../case-study.css?v=4","style"]
 :HL["../../pwa.css?v=2","style"]
-5:T78c,
+5:T708,
         *, *::before, *::after { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
@@ -18,29 +19,28 @@
         h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
         p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
         .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
+        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
         .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
         .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
         .nf-primary:hover { transform: translateY(-1px); }
         .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
         .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-        @media (prefers-reduced-motion: reduce) { .nf-btn, .nf-btn:hover { transition: none; transform: none; } }
-      7:X
-7:C
-8:X
-e:T4d7,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/apex-agency/#case-study","name":"APEX Agency — Agency Performance & Leadership App Case Study","headline":"APEX Agency — Building systems and leaders that outlast us.","description":"Luxury black-and-gold mobile UI/UX case study uniting sales performance overviews, market breakdowns, team communication, and competitive leaderboards.","url":"https://yashbdev.github.io/projects/apex-agency/","image":"https://yashbdev.github.io/assets/apex-agency-hero.jpg","genre":"Agency Performance & Leadership App UI/UX Design","keywords":["Yash Bhardwaj","UI/UX Case Study","APEX Agency","Mobile App Design","Figma"],"author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"APEX Agency Case Study","item":"https://yashbdev.github.io/projects/apex-agency/"}]}]}d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[[[["$","link","../case-study.css?v=14",{"rel":"stylesheet","href":"../case-study.css?v=14","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$e"}}]],"$Lf","$L10","$L11"],["$L12","$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$8"}}]]
-b:[["children",{"s":{"n":"slug","t":"d","k":"apex-agency","s":[]},"h":131184,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","data-theme":"gold","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]}]]}],"p":"$@c","v":null,"s":"$8"},"c":"$Qd"}]]
-9:[["children",{"s":"projects","h":262256,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","a",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","a",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"UI/UX case study for APEX Agency by Yash Bhardwaj: a luxury black-and-gold agency performance, market breakdown, and leadership mobile app."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/apex-agency/"}],["$","meta","6",{"property":"og:title","content":"APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj"}],"$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f"]}]}],null]}],null]}],"p":"$@30","v":null,"s":"$8"}},"u":"$@31","b":"17R0wPuVmmIsPKzWlIx8r"}
-34:"/_next/static/chunks/02kp71xic2m76.js"
-35:"/_next/static/chunks/2pem48im49f8t.js"
+      8:X
+8:C
+9:X
+f:T4d7,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/apex-agency/#case-study","name":"APEX Agency — Agency Performance & Leadership App Case Study","headline":"APEX Agency — Building systems and leaders that outlast us.","description":"Luxury black-and-gold mobile UI/UX case study uniting sales performance overviews, market breakdowns, team communication, and competitive leaderboards.","url":"https://yashbdev.github.io/projects/apex-agency/","image":"https://yashbdev.github.io/assets/apex-agency-hero.jpg","genre":"Agency Performance & Leadership App UI/UX Design","keywords":["Yash Bhardwaj","UI/UX Case Study","APEX Agency","Mobile App Design","Figma"],"author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"APEX Agency Case Study","item":"https://yashbdev.github.io/projects/apex-agency/"}]}]}e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[[[["$","link","../case-study.css?v=4",{"rel":"stylesheet","href":"../case-study.css?v=4","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$f"}}]],"$L10","$L11","$L12"],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"slug","t":"d","k":"apex-agency","s":[]},"h":131184,"d":{"r":["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","className":"is-entering","data-theme":"gold","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]}]]}],"p":"$@d","v":null,"s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"projects","h":262256,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L6",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L6",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"UI/UX case study for APEX Agency by Yash Bhardwaj: a luxury black-and-gold agency performance, market breakdown, and leadership mobile app."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/apex-agency/"}],["$","meta","6",{"property":"og:title","content":"APEX Agency — Mobile App UI/UX Case Study | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"Explore Yash Bhardwaj's UI/UX case study for APEX Agency — luxury black-and-gold agency performance analytics, market breakdown, and team leaderboards."}],"$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f"]}]}],null]}],null]}],"p":"$@30","v":null,"s":"$9"}},"u":"$@31","b":"jVbjUXS_RjpaOpW4P1DFg"}
+34:"/_next/static/chunks/0t0jo69bb-kz1.js"
+35:"/_next/static/chunks/25hzift9yf08h.js"
 36:"PortfolioInteractions"
 37:I[26519,["$34","$35"],"$36"]
 38:I[97367,["$2"],"OutletBoundary"]
 3a:I[27201,["$2"],"IconMark"]
-32:["$","style",null,{"children":".cs-reveal { opacity: 1; transform: none; }"}]
-f:["$","noscript",null,{"children":"$32"}]
-33:T3999,
+32:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}]
+10:["$","noscript",null,{"children":"$32"}]
+33:T397b,
     <header class="cs-topbar">
       <div class="cs-container cs-topbar-inner">
         <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
@@ -61,14 +61,14 @@ f:["$","noscript",null,{"children":"$32"}]
             <h1 class="cs-title" id="cs-project-title">APEX AGENCY</h1>
             <p class="cs-tagline">Building systems and leaders that outlast us.</p>
           </div>
-          <img width="480" height="240" class="cs-hero-logo" src="../../assets/apex-logo.png" alt="APEX Agency metallic gold logo">
+          <img class="cs-hero-logo" src="../../assets/apex-logo.png" alt="APEX Agency metallic gold logo">
         </div>
 
         <figure class="cs-showcase-frame">
-          <img width="1376" height="768" srcset="../../assets/apex-agency-hero-800.webp 800w, ../../assets/apex-agency-hero.jpg 1376w" sizes="(max-width: 1290px) 90vw, 1160px" fetchpriority="high" src="../../assets/apex-agency-hero.jpg" alt="APEX Agency luxury black and gold mobile app showcase featuring navigation drawer, September Performance Overview, August Leaderboard, and splash screen">
+          <img src="../../assets/apex-agency-hero.jpg" alt="APEX Agency luxury black and gold mobile app showcase featuring navigation drawer, September Performance Overview, August Leaderboard, and splash screen">
         </figure>
 
-        <div class="cs-meta-strip" role="group" aria-label="Project details">
+        <div class="cs-meta-strip" aria-label="Project details">
           <div class="cs-meta-item">
             <p class="cs-meta-label">ROLE</p>
             <p class="cs-meta-value">UI/UX Designer</p>
@@ -101,7 +101,7 @@ f:["$","noscript",null,{"children":"$32"}]
               </svg>
             </div>
             <h3>The Challenge</h3>
-            <p>Show sales volume, market segments, team communication, and leaderboard rankings in one mobile app while keeping each view quick to read.</p>
+            <p>High-performing agency teams often track sales volume, market segments, team communication, and leaderboard rankings across fragmented tools, reducing daily clarity and momentum.</p>
           </article>
           <article class="cs-cs-card">
             <div class="cs-cs-icon" aria-hidden="true">
@@ -164,7 +164,7 @@ f:["$","noscript",null,{"children":"$32"}]
           
               <article class="cs-approach-card">
                 <h3>Visual Design Direction</h3>
-                <p>Matte obsidian surfaces paired with brushed metallic gold hierarchy evoke authority and discipline.</p>
+                <p>Matte obsidian surfaces paired with brushed metallic gold hierarchy evoke authority, discipline, and elite fintech precision.</p>
               </article>
             
               <article class="cs-approach-card">
@@ -178,7 +178,7 @@ f:["$","noscript",null,{"children":"$32"}]
               </article>
             
         </div>
-        <div class="cs-process-flow" role="group" aria-label="Design workflow">
+        <div class="cs-process-flow" aria-label="Design workflow">
           
               <div class="cs-process-step">
                 <span>01</span>
@@ -210,7 +210,7 @@ f:["$","noscript",null,{"children":"$32"}]
         </div>
         <figure>
           <div class="cs-landscape-frame">
-            <img width="1024" height="576" srcset="../../assets/apex-wireframes-800.webp 800w, ../../assets/apex-wireframes.jpg 1024w" sizes="(max-width: 1290px) 90vw, 1160px" loading="lazy" src="../../assets/apex-wireframes.jpg" alt="Reconstructed low-fidelity wireframe exploration for APEX Agency showing dashboard chart, navigation drawer, leaderboard podium, and market breakdown table">
+            <img loading="lazy" width="1024" height="576" src="../../assets/apex-wireframes.jpg" alt="Reconstructed low-fidelity wireframe exploration for APEX Agency showing dashboard chart, navigation drawer, leaderboard podium, and market breakdown table">
           </div>
           <figcaption class="cs-caption-note">Reconstructed low-fidelity layout exploration illustrating the screen structure across the Performance Dashboard, Navigation Drawer, August Leaderboard, and Market Breakdown.</figcaption>
         </figure>
@@ -221,7 +221,7 @@ f:["$","noscript",null,{"children":"$32"}]
         <figure>
           <div class="cs-landscape-frame">
             <div class="cs-viewer-toolbar">
-              <div class="cs-zoom-controls" role="group" aria-label="Image zoom controls">
+              <div class="cs-zoom-controls" aria-label="Image zoom controls">
                 <button class="cs-tool-btn" type="button" data-inline-zoom="out" aria-label="Zoom out">−</button>
                 <span class="cs-zoom-label" data-inline-zoom-label>100%</span>
                 <button class="cs-tool-btn" type="button" data-inline-zoom="in" aria-label="Zoom in">+</button>
@@ -234,8 +234,8 @@ f:["$","noscript",null,{"children":"$32"}]
                 <span>Fullscreen Preview</span>
               </button>
             </div>
-            <div class="cs-final-stage" data-final-stage tabindex="0" role="group" aria-label="Final design, scrollable preview">
-              <img width="1024" height="576" srcset="../../assets/apex-final-design-800.webp 800w, ../../assets/apex-final-design.jpg 1024w" sizes="(max-width: 1290px) 90vw, 1160px" loading="lazy" src="../../assets/apex-final-design.jpg" alt="APEX Agency final design showcase displaying the navigation drawer, September Performance Overview dashboard, and August Leaderboard screens" data-final-image>
+            <div class="cs-final-stage" data-final-stage>
+              <img src="../../assets/apex-final-design.jpg" alt="APEX Agency final design showcase displaying the navigation drawer, September Performance Overview dashboard, and August Leaderboard screens" data-final-image>
             </div>
           </div>
           <figcaption class="cs-caption-note">Final high-contrast black and gold UI presentation featuring the Navigation Drawer, September Performance Overview, and August Leaderboard.</figcaption>
@@ -272,7 +272,17 @@ f:["$","noscript",null,{"children":"$32"}]
       </section>
     </main>
 
-    
+    <dialog class="cs-lightbox cs-video-lightbox" aria-label="Video player lightbox" data-video-lightbox>
+      <div class="cs-lightbox-shell">
+        <div class="cs-lightbox-bar">
+          <span class="cs-lightbox-title" data-video-modal-title></span>
+          <button class="cs-tool-btn" type="button" data-close-video aria-label="Close video player">Close ×</button>
+        </div>
+        <div class="cs-video-stage">
+          <video controls playsinline preload="metadata" data-video-player></video>
+        </div>
+      </div>
+    </dialog>
 
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
@@ -287,16 +297,15 @@ f:["$","noscript",null,{"children":"$32"}]
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img loading="lazy" src="../../assets/apex-final-design.jpg" alt="APEX Agency final design showcase displaying the navigation drawer, September Performance Overview dashboard, and August Leaderboard screens" data-modal-image>
+          <img src="../../assets/apex-final-design.jpg" alt="APEX Agency final design showcase displaying the navigation drawer, September Performance Overview dashboard, and August Leaderboard screens" data-modal-image>
         </div>
       </div>
     </dialog>
-  10:["$","div",null,{"className":"cs-page","data-case-study":"apex-agency","data-static-case-study":"","dangerouslySetInnerHTML":{"__html":"$33"}}]
-11:["$","$L37","apex-agency",{"page":"case-study"}]
-12:["$","script","script-0",{"src":"/_next/static/chunks/02kp71xic2m76.js","async":true}]
-13:["$","script","script-1",{"src":"/_next/static/chunks/2pem48im49f8t.js","async":true}]
-14:["$","$L38",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
-1b:["$","meta","7",{"property":"og:description","content":"Explore Yash Bhardwaj's UI/UX case study for APEX Agency — luxury black-and-gold agency performance analytics, market breakdown, and team leaderboards."}]
+  11:["$","div",null,{"className":"cs-page","data-case-study":"apex-agency","data-static-case-study":"","dangerouslySetInnerHTML":{"__html":"$33"}}]
+12:["$","$L37","apex-agency",{"page":"case-study"}]
+13:["$","script","script-0",{"src":"/_next/static/chunks/0t0jo69bb-kz1.js","async":true}]
+14:["$","script","script-1",{"src":"/_next/static/chunks/25hzift9yf08h.js","async":true}]
+15:["$","$L38",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
 1c:["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/apex-agency/"}]
 1d:["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}]
 1e:["$","meta","10",{"property":"og:locale","content":"en_US"}]
@@ -317,12 +326,12 @@ f:["$","noscript",null,{"children":"$32"}]
 2d:["$","link","25",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}]
 2e:["$","link","26",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}]
 2f:["$","$L3a","27",{}]
-8:300
+9:300
 39:null
 31:true
-8:C
-c:"$undefined"
-a:"$undefined"
-6:"$undefined"
+9:C
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
 30:"$undefined"
-15:"$undefined"
+16:"$undefined"

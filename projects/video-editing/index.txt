@@ -1,15 +1,16 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/12zzghlqdi8c5.js"
+2:"/_next/static/chunks/3m1ey3ae31zl2.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-c:I[97367,["$2"],"OutletBoundary"]
-d:"$Sreact.suspense"
-f:"ViewportBoundary"
-10:I[97367,["$2"],"$f"]
-12:"MetadataBoundary"
-13:I[97367,["$2"],"$12"]
-15:I[68027,[],"default",1]
-5:T78c,
+6:I[22016,["$2"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+16:I[68027,[],"default",1]
+5:T708,
         *, *::before, *::after { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
@@ -18,24 +19,23 @@ f:"ViewportBoundary"
         h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
         p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
         .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
+        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
         .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
         .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
         .nf-primary:hover { transform: translateY(-1px); }
         .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
         .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-        @media (prefers-reduced-motion: reduce) { .nf-btn, .nf-btn:hover { transition: none; transform: none; } }
-      6:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/_next/static/chunks/02kp71xic2m76.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2pem48im49f8t.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
-8:[["children",{"s":{"n":"slug","t":"d","k":"video-editing","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L9"]}],"p":false,"v":null},"c":"$Qa"}]]
-7:[["children",{"s":"projects","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q8"}]]
-0:{"P":null,"c":["","projects","video-editing",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","a",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","a",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"17R0wPuVmmIsPKzWlIx8r"}
-:HL["../case-study.css?v=14","style"]
+      7:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lc",[["$","script","script-0",{"src":"/_next/static/chunks/0t0jo69bb-kz1.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/25hzift9yf08h.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"video-editing","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$La"]}],"p":false,"v":null},"c":"$Qb"}]]
+8:[["children",{"s":"projects","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q9"}]]
+0:{"P":null,"c":["","projects","video-editing",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L6",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L6",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jVbjUXS_RjpaOpW4P1DFg"}
+:HL["../case-study.css?v=6","style"]
 :HL["../../pwa.css?v=2","style"]
-6:C
-9:["$","html",null,{"lang":"en","data-theme":"$undefined","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
-16:T517,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/video-editing/#case-study","name":"Video Editing & Motion Graphics — Production & Creative Editing","headline":"Turning raw footage into compelling visual stories.","description":"Engaging video editing, motion graphics, cinematic color grading, audio synchronization, and social media storytelling built in Adobe Premiere Pro and After Effects.","url":"https://yashbdev.github.io/projects/video-editing/","image":"https://yashbdev.github.io/assets/video-editing-hero.jpg","genre":"Video Production & Creative Editing","keywords":["Yash Bhardwaj","Video Editing","Motion Graphics","Color Grading","Adobe Premiere Pro","Adobe After Effects","Short-Form Content"],"author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"Video Editing & Motion Graphics","item":"https://yashbdev.github.io/projects/video-editing/"}]}]}17:["$","style",null,{"children":".cs-reveal { opacity: 1; transform: none; }"}]
-18:T3e83,
+7:C
+a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefined","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
+17:T593,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/video-editing/#case-study","name":"Video Editing & Motion Graphics — Production & Creative Editing","headline":"Turning raw footage into compelling visual stories.","description":"Engaging video editing, motion graphics, cinematic color grading, audio synchronization, and social media storytelling built in Adobe Premiere Pro and After Effects.","url":"https://yashbdev.github.io/projects/video-editing/","image":["https://yashbdev.github.io/assets/video-editing-hero.jpg","https://yashbdev.github.io/assets/video-showcase-preview.jpg","https://yashbdev.github.io/assets/video-before-after.jpg"],"genre":"Video Production & Creative Editing","keywords":["Yash Bhardwaj","Video Editing","Motion Graphics","Color Grading","Adobe Premiere Pro","Adobe After Effects","Short-Form Content"],"author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"Video Editing & Motion Graphics","item":"https://yashbdev.github.io/projects/video-editing/"}]}]}18:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}]
+19:T44de,
     <header class="cs-topbar">
       <div class="cs-container cs-topbar-inner">
         <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
@@ -60,10 +60,10 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
         </div>
 
         <figure class="cs-showcase-frame">
-          <img width="1024" height="576" srcset="../../assets/video-editing-hero-800.webp 800w, ../../assets/video-editing-hero.jpg 1024w" sizes="(max-width: 1290px) 90vw, 1160px" fetchpriority="high" src="../../assets/video-editing-hero.jpg" alt="Video Editing Workspace showing multi-track editing timeline, Lumetri color scopes, dual displays, camera, and audio controls">
+          <img src="../../assets/video-editing-hero.jpg" alt="Video Editing Workspace showing multi-track editing timeline, Lumetri color scopes, dual displays, camera, and audio controls">
         </figure>
 
-        <div class="cs-meta-strip" role="group" aria-label="Project details">
+        <div class="cs-meta-strip" aria-label="Project details">
           <div class="cs-meta-item">
             <p class="cs-meta-label">ROLE</p>
             <p class="cs-meta-value">Video Editor &amp; Motion Designer</p>
@@ -221,7 +221,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
 
       <section class="cs-section cs-reveal" aria-labelledby="cs-workflow-title">
         <h2 id="cs-workflow-title"><span class="cs-section-num">04.</span>Editing Workflow</h2>
-        <div class="cs-video-workflow" role="group" aria-label="Post-production editing workflow">
+        <div class="cs-video-workflow" aria-label="Post-production editing workflow">
           
               <div class="cs-process-step cs-workflow-step">
                 <span>01</span>
@@ -259,35 +259,48 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
       
       
       
-      <section class="cs-section cs-reveal" aria-labelledby="cs-styles-title">
+      <section class="cs-section cs-reveal" aria-labelledby="cs-preview-05">
         <div class="cs-section-head-stack">
-          <h2 id="cs-styles-title"><span class="cs-section-num">05.</span>Edit Styles</h2>
-          <p class="cs-section-subtitle">Five story-led styles from my editing work.</p>
+          <h2 id="cs-preview-05"><span class="cs-section-num">05.</span>Video Showcase Preview · Still Preview</h2>
+          <p class="cs-section-subtitle">A still presentation board of five edit styles. Open the image for a closer look at composition and visual tone.</p>
         </div>
-        <ul class="cs-tools-showcase" aria-label="Edit Styles">
-          <li class="cs-tool-pill">Spiritual Story Edit</li><li class="cs-tool-pill">Horror Story Edit</li><li class="cs-tool-pill">Emotional Short</li><li class="cs-tool-pill">Motivational Edit</li><li class="cs-tool-pill">Cinematic Travel Edit</li>
-        </ul>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="../../assets/video-showcase-preview.jpg"
+            data-zoom-alt="Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails"
+            data-zoom-title="Video Showcase Preview"
+            aria-label="Zoom Video Showcase Preview · Still Preview"
+          >
+            <img loading="lazy" src="../../assets/video-showcase-preview.jpg" alt="Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          <figcaption class="cs-caption-note">Still showcase board: Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit.</figcaption>
+        </figure>
       </section>
     
-      
-      <section class="cs-section cs-reveal" aria-labelledby="cs-grade-title">
+      <section class="cs-section cs-reveal" aria-labelledby="cs-preview-06">
         <div class="cs-section-head-stack">
-          <h2 id="cs-grade-title"><span class="cs-section-num">06.</span>Color Grading · Still Preview</h2>
-          <p class="cs-section-subtitle">A still illustration of a color grade, before and after.</p>
+          <h2 id="cs-preview-06"><span class="cs-section-num">06.</span>Color Grading &amp; Post-Production Transformation · Still Preview</h2>
+          <p class="cs-section-subtitle">A still before-and-after board. Open the image for a closer look at the change in color, contrast, and tone.</p>
         </div>
-        <div class="cs-two-col">
-          
-              <figure>
-                <div class="cs-landscape-frame"><img width="448" height="269" loading="lazy" src="../../assets/video-grade-before.webp" alt="Before grading: a hiker with a backpack on a rocky ridge in flat, gray light"></div>
-                <figcaption class="cs-caption-note">Before</figcaption>
-              </figure>
-            
-              <figure>
-                <div class="cs-landscape-frame"><img width="448" height="269" loading="lazy" src="../../assets/video-grade-after.webp" alt="After grading: the hiker on the ridge in warm sunset light with deeper contrast"></div>
-                <figcaption class="cs-caption-note">After</figcaption>
-              </figure>
-            
-        </div>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="../../assets/video-before-after.jpg"
+            data-zoom-alt="Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish"
+            data-zoom-title="Before &amp; After Color Grade Preview"
+            aria-label="Zoom Color Grading &amp; Post-Production Transformation · Still Preview"
+          >
+            <img loading="lazy" src="../../assets/video-before-after.jpg" alt="Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          <figcaption class="cs-caption-note">Post-production transformation showcase illustrating Color Grading, Exposure &amp; Contrast, Cinematic Look, Detail Enhancement, Audio Sync, and Smooth Transitions.</figcaption>
+        </figure>
       </section>
     
     
@@ -295,7 +308,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
       
         <section class="cs-section cs-reveal" aria-labelledby="cs-review-0">
           <h2 id="cs-review-0">About These Previews</h2>
-          <div class="cs-surface-box"><p class="cs-lead">The images on this page are stills. They show composition, color direction, and visual tone.</p></div>
+          <div class="cs-surface-box"><p class="cs-lead">The boards on this page are still images. They show composition, color direction, and visual tone.</p></div>
         </section>
         <section class="cs-section cs-reveal" aria-labelledby="cs-review-1">
           <h2 id="cs-review-1">Editing Decisions</h2>
@@ -313,7 +326,17 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
       </section>
     </main>
 
-    
+    <dialog class="cs-lightbox cs-video-lightbox" aria-label="Video player lightbox" data-video-lightbox>
+      <div class="cs-lightbox-shell">
+        <div class="cs-lightbox-bar">
+          <span class="cs-lightbox-title" data-video-modal-title></span>
+          <button class="cs-tool-btn" type="button" data-close-video aria-label="Close video player">Close ×</button>
+        </div>
+        <div class="cs-video-stage">
+          <video controls playsinline preload="metadata" data-video-player></video>
+        </div>
+      </div>
+    </dialog>
 
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
@@ -328,17 +351,17 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img loading="lazy" src="../../assets/video-editing-hero.jpg" alt="Video Editing Workspace showing multi-track editing timeline, Lumetri color scopes, dual displays, camera, and audio controls" data-modal-image>
+          <img src="../../assets/video-editing-hero.jpg" alt="Video Editing Workspace showing multi-track editing timeline, Lumetri color scopes, dual displays, camera, and audio controls" data-modal-image>
         </div>
       </div>
     </dialog>
-  b:[[[["$","link","../case-study.css?v=14",{"rel":"stylesheet","href":"../case-study.css?v=14","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}]],["$","noscript",null,{"children":"$17"}],["$","div",null,{"className":"cs-page","data-case-study":"video-editing","data-static-case-study":"","style":"$undefined","dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]
-1a:"/_next/static/chunks/02kp71xic2m76.js"
-1b:"/_next/static/chunks/2pem48im49f8t.js"
-1c:"PortfolioInteractions"
-1d:I[26519,["$1a","$1b"],"$1c"]
-19:["$","$L1d","video-editing",{"page":"case-study"}]
-11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]
-1e:I[27201,["$2"],"IconMark"]
-e:null
-14:[["$","title","0",{"children":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"Video Editing & Motion Graphics by Yash Bhardwaj: Premiere Pro and After Effects, color grading, audio sync, motion graphics and short-form edits."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/video-editing/"}],["$","meta","6",{"property":"og:title","content":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"Turning raw footage into compelling visual stories. Explore Yash Bhardwaj's video editing, motion graphics, color grading, and post-production workflow."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/video-editing/"}],["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/video-editing-hero.jpg"}],["$","meta","12",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","13",{"property":"og:image:width","content":"1024"}],["$","meta","14",{"property":"og:image:height","content":"576"}],["$","meta","15",{"property":"og:image:alt","content":"Video Editing Workspace showcasing multi-track timeline and color grading scopes by Yash Bhardwaj"}],["$","meta","16",{"property":"og:type","content":"article"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","19",{"name":"twitter:description","content":"Turning raw footage into compelling visual stories. Video editing and motion graphics by Yash Bhardwaj."}],["$","meta","20",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/video-editing-hero.jpg"}],["$","meta","21",{"name":"twitter:image:alt","content":"Video Editing Workspace showcase by Yash Bhardwaj"}],["$","link","22",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48","type":"$undefined"}],["$","link","23",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}],["$","link","24",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}],["$","link","25",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}],["$","link","26",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}],["$","$L1e","27",{}]]
+  c:[[[["$","link","../case-study.css?v=6",{"rel":"stylesheet","href":"../case-study.css?v=6","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$17"}}]],["$","noscript",null,{"children":"$18"}],["$","div",null,{"className":"cs-page","data-case-study":"video-editing","data-static-case-study":"","style":"$undefined","dangerouslySetInnerHTML":{"__html":"$19"}}],"$L1a"]
+1b:"/_next/static/chunks/0t0jo69bb-kz1.js"
+1c:"/_next/static/chunks/25hzift9yf08h.js"
+1d:"PortfolioInteractions"
+1e:I[26519,["$1b","$1c"],"$1d"]
+1a:["$","$L1e","video-editing",{"page":"case-study"}]
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]
+1f:I[27201,["$2"],"IconMark"]
+f:null
+15:[["$","title","0",{"children":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"Video Editing & Motion Graphics by Yash Bhardwaj: Premiere Pro, After Effects, color grading, audio sync, and short-form edits. Still previews live."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/video-editing/"}],["$","meta","6",{"property":"og:title","content":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"Turning raw footage into compelling visual stories. Explore Yash Bhardwaj's video editing, motion graphics, color grading, and post-production workflow."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/video-editing/"}],["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/video-editing-hero.jpg"}],["$","meta","12",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","13",{"property":"og:image:width","content":"1024"}],["$","meta","14",{"property":"og:image:height","content":"576"}],["$","meta","15",{"property":"og:image:alt","content":"Video Editing Workspace showcasing multi-track timeline and color grading scopes by Yash Bhardwaj"}],["$","meta","16",{"property":"og:type","content":"article"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj"}],["$","meta","19",{"name":"twitter:description","content":"Turning raw footage into compelling visual stories. Video editing and motion graphics by Yash Bhardwaj."}],["$","meta","20",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/video-editing-hero.jpg"}],["$","meta","21",{"name":"twitter:image:alt","content":"Video Editing Workspace showcase by Yash Bhardwaj"}],["$","link","22",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48","type":"$undefined"}],["$","link","23",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}],["$","link","24",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}],["$","link","25",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}],["$","link","26",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}],["$","$L1f","27",{}]]

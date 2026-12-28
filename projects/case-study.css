@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: Lato;
-  src: url("../assets/lato-medium.woff2") format("woff2");
+  src: url("../assets/lato-medium.ttf") format("truetype");
   font-weight: 500;
   font-display: swap;
 }
@@ -123,12 +123,11 @@ img {
   opacity: 1;
   transform: translateY(0);
   transition: opacity 240ms var(--cs-ease), transform 240ms var(--cs-ease);
-  /* Plays as soon as the page arrives, without waiting for its scripts. */
-  animation: cs-enter 240ms var(--cs-ease) backwards;
 }
 
-@keyframes cs-enter {
-  from { opacity: 0.01; transform: translateY(10px); }
+html.is-entering .cs-page {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 html.is-leaving .cs-page {
@@ -750,9 +749,6 @@ html:has(.cs-lightbox[open]) {
   }
 
   .cs-page,
-  .cs-video-card,
-  .cs-video-play,
-  .cs-video-thumb img,
   .cs-reveal,
   .cs-back-btn,
   .cs-cta-button,
@@ -763,7 +759,6 @@ html:has(.cs-lightbox[open]) {
   .cs-zoom-badge,
   .cs-final-stage img,
   .cs-lightbox-body img {
-    animation: none !important;
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
@@ -1048,11 +1043,6 @@ html:has(.cs-lightbox[open]) {
   max-height: 460px;
 }
 
-.cs-video-card.is-square .cs-video-thumb {
-  aspect-ratio: 1;
-  max-height: 460px;
-}
-
 .cs-video-thumb img {
   position: absolute;
   inset: 0;
@@ -1117,17 +1107,6 @@ html:has(.cs-lightbox[open]) {
 
 .cs-video-stage video[data-aspect="9/16"] {
   max-width: min(92vw, 440px);
-}
-
-.cs-video-stage video[data-aspect="1/1"] {
-  max-width: min(92vw, 720px);
-}
-
-.cs-video-error {
-  padding: 24px;
-  color: #d7e2ee;
-  font: 400 16px/1.6 var(--cs-ui);
-  text-align: center;
 }
 
 .cs-ba-compare {

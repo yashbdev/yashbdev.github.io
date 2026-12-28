@@ -131,13 +131,13 @@ export function renderCaseStudy(project) {
             data-zoom-src="${escapeHtml(project.designToDev.image)}"
             data-zoom-alt="${escapeHtml(project.designToDev.alt)}"
             data-zoom-title="Design to Development"
-            aria-label="Click to zoom: Design to Development illustration"
+            aria-label="Zoom Design to Development illustration"
           >
             <img loading="lazy" src="${escapeHtml(project.designToDev.image)}" alt="${escapeHtml(project.designToDev.alt)}">
             <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
           </button>
         </figure>
-        <div class="cs-video-workflow" role="group" aria-label="Design to development workflow">
+        <div class="cs-video-workflow" aria-label="Design to development workflow">
           ${project.designToDev.steps
             .map(
               (step) => `
@@ -198,7 +198,7 @@ export function renderCaseStudy(project) {
             data-zoom-src="${escapeHtml(project.liveShowcase.image)}"
             data-zoom-alt="${escapeHtml(project.liveShowcase.alt)}"
             data-zoom-title="Live Website Showcase (Conceptual Illustration)"
-            aria-label="Click to zoom: Live Website Showcase illustration"
+            aria-label="Zoom Live Website Showcase illustration"
           >
             <img loading="lazy" src="${escapeHtml(project.liveShowcase.image)}" alt="${escapeHtml(project.liveShowcase.alt)}">
             <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
@@ -220,64 +220,56 @@ export function renderCaseStudy(project) {
   }
 
   function renderVideoSections() {
-    // Sections 05 onwards depend on what has been supplied, so they number themselves.
-    let next = 5;
-    const num = () => String(next++).padStart(2, '0');
-
-    const videosHtml = project.videos?.length
-      ? `
+    const videosHtml =
+      Array.isArray(project.videos) && project.videos.length > 0
+        ? `
       <section class="cs-section cs-reveal" aria-labelledby="cs-video-gallery-title">
         <div class="cs-section-heading">
-          <h2 id="cs-video-gallery-title"><span class="cs-section-num">${num()}.</span>Video Showcase</h2>
-          <span class="cs-exploration-note">Select a Video to Watch</span>
+          <h2 id="cs-video-gallery-title"><span class="cs-section-num">05.</span>Video Showcase</h2>
+          <span class="cs-exploration-note">Click Any Edit to Watch</span>
         </div>
         <div class="cs-video-grid">
           ${project.videos
-            .map((video) => {
-              const aspect = ['9/16', '1/1'].includes(video.aspect) ? video.aspect : '16/9';
-              const shape = { '9/16': 'is-portrait', '1/1': 'is-square', '16/9': 'is-landscape' }[aspect];
-              return `
-              <article class="cs-video-card ${shape}">
+            .map(
+              (video) => `
+              <article class="cs-video-card ${video.aspect === '9/16' ? 'is-portrait' : 'is-landscape'}">
                 <button
                   class="cs-video-thumb"
                   type="button"
                   data-video-trigger
                   data-video-src="${escapeHtml(video.src)}"
-                  data-video-webm="${escapeHtml(video.webm || '')}"
                   data-video-poster="${escapeHtml(video.poster || '')}"
-                  data-video-captions="${escapeHtml(video.captions || '')}"
                   data-video-title="${escapeHtml(video.title)}"
-                  data-video-aspect="${aspect}"
-                  aria-haspopup="dialog"
-                  aria-label="Play video: ${escapeHtml(video.title)}${video.duration ? `, ${escapeHtml(video.duration)}` : ''}"
+                  data-video-aspect="${escapeHtml(video.aspect === '9/16' ? '9/16' : '16/9')}"
+                  aria-label="Play video: ${escapeHtml(video.title)}"
                 >
-                  ${video.poster ? `<img loading="lazy" src="${escapeHtml(video.poster)}" alt="">` : ''}
+                  ${video.poster ? `<img loading="lazy" src="${escapeHtml(video.poster)}" alt="${escapeHtml(video.alt || video.title)}">` : ''}
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                       <polygon points="7 4 20 12 7 20 7 4"/>
                     </svg>
                   </span>
-                  ${video.duration ? `<span class="cs-video-duration" aria-hidden="true">${escapeHtml(video.duration)}</span>` : ''}
+                  ${video.duration ? `<span class="cs-video-duration">${escapeHtml(video.duration)}</span>` : ''}
                 </button>
                 <div class="cs-logo-meta">
                   ${video.category ? `<span class="cs-logo-tag">${escapeHtml(video.category)}</span>` : ''}
                   <h3>${escapeHtml(video.title)}</h3>
                 </div>
               </article>
-            `;
-            })
+            `
+            )
             .join('')}
         </div>
       </section>
     `
-      : '';
+        : '';
 
     const beforeAfterHtml =
       project.beforeAfter?.beforeSrc && project.beforeAfter?.afterSrc
         ? `
       <section class="cs-section cs-reveal" aria-labelledby="cs-ba-title">
         <div class="cs-section-head-stack">
-          <h2 id="cs-ba-title"><span class="cs-section-num">${num()}.</span>Before &amp; After</h2>
+          <h2 id="cs-ba-title"><span class="cs-section-num">06.</span>Before &amp; After</h2>
           <p class="cs-section-subtitle">Drag the handle to compare raw footage with the graded final cut.</p>
         </div>
         <div class="cs-ba-compare" data-ba-compare style="--ba-pos: 50%;">
@@ -294,43 +286,33 @@ export function renderCaseStudy(project) {
     `
         : '';
 
-    const { editStyles, gradePreview } = project;
-    const editStylesHtml = editStyles
-      ? `
-      <section class="cs-section cs-reveal" aria-labelledby="cs-styles-title">
+    const visualPreviewsHtml = (project.visualPreviews || [])
+      .map(
+        (preview) => `
+      <section class="cs-section cs-reveal" aria-labelledby="cs-preview-${escapeHtml(preview.num)}">
         <div class="cs-section-head-stack">
-          <h2 id="cs-styles-title"><span class="cs-section-num">${num()}.</span>${escapeHtml(editStyles.heading)}</h2>
-          <p class="cs-section-subtitle">${escapeHtml(editStyles.supportingText)}</p>
+          <h2 id="cs-preview-${escapeHtml(preview.num)}"><span class="cs-section-num">${escapeHtml(preview.num)}.</span>${escapeHtml(preview.heading)}</h2>
+          <p class="cs-section-subtitle">${escapeHtml(preview.supportingText)}</p>
         </div>
-        <ul class="cs-tools-showcase" aria-label="${escapeHtml(editStyles.heading)}">
-          ${editStyles.items.map((item) => `<li class="cs-tool-pill">${escapeHtml(item)}</li>`).join('')}
-        </ul>
+        <figure>
+          <button
+            class="cs-landscape-frame cs-clickable-frame"
+            type="button"
+            data-zoom-trigger
+            data-zoom-src="${escapeHtml(preview.image)}"
+            data-zoom-alt="${escapeHtml(preview.alt)}"
+            data-zoom-title="${escapeHtml(preview.modalTitle || preview.heading)}"
+            aria-label="Zoom ${escapeHtml(preview.heading)}"
+          >
+            <img loading="lazy" src="${escapeHtml(preview.image)}" alt="${escapeHtml(preview.alt)}">
+            <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
+          </button>
+          ${preview.caption ? `<figcaption class="cs-caption-note">${escapeHtml(preview.caption)}</figcaption>` : ''}
+        </figure>
       </section>
     `
-      : '';
-
-    const gradePreviewHtml = gradePreview
-      ? `
-      <section class="cs-section cs-reveal" aria-labelledby="cs-grade-title">
-        <div class="cs-section-head-stack">
-          <h2 id="cs-grade-title"><span class="cs-section-num">${num()}.</span>${escapeHtml(gradePreview.heading)}</h2>
-          <p class="cs-section-subtitle">${escapeHtml(gradePreview.supportingText)}</p>
-        </div>
-        <div class="cs-two-col">
-          ${gradePreview.images
-            .map(
-              (image) => `
-              <figure>
-                <div class="cs-landscape-frame"><img loading="lazy" src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}"></div>
-                <figcaption class="cs-caption-note">${escapeHtml(image.label)}</figcaption>
-              </figure>
-            `
-            )
-            .join('')}
-        </div>
-      </section>
-    `
-      : '';
+      )
+      .join('');
 
     return `
       <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
@@ -381,7 +363,7 @@ export function renderCaseStudy(project) {
 
       <section class="cs-section cs-reveal" aria-labelledby="cs-workflow-title">
         <h2 id="cs-workflow-title"><span class="cs-section-num">04.</span>Editing Workflow</h2>
-        <div class="cs-video-workflow" role="group" aria-label="Post-production editing workflow">
+        <div class="cs-video-workflow" aria-label="Post-production editing workflow">
           ${project.workflow
             .map(
               (step) => `
@@ -397,8 +379,7 @@ export function renderCaseStudy(project) {
 
       ${videosHtml}
       ${beforeAfterHtml}
-      ${editStylesHtml}
-      ${gradePreviewHtml}
+      ${visualPreviewsHtml}
     `;
   }
 
@@ -448,7 +429,7 @@ export function renderCaseStudy(project) {
             data-zoom-src="${escapeHtml(project.sketches.image)}"
             data-zoom-alt="${escapeHtml(project.sketches.alt)}"
             data-zoom-title="Concept & Sketches"
-            aria-label="Click to zoom: concept and sketches showcase"
+            aria-label="Zoom concept and sketches showcase"
           >
             <img loading="lazy" src="${escapeHtml(project.sketches.image)}" alt="${escapeHtml(project.sketches.alt)}">
             <span class="cs-zoom-badge" aria-hidden="true">Click to Zoom ↗</span>
@@ -511,7 +492,7 @@ export function renderCaseStudy(project) {
         <figure>
           <div class="cs-landscape-frame">
             <div class="cs-viewer-toolbar">
-              <div class="cs-zoom-controls" role="group" aria-label="Image zoom controls">
+              <div class="cs-zoom-controls" aria-label="Image zoom controls">
                 <button class="cs-tool-btn" type="button" data-inline-zoom="out" aria-label="Zoom out">−</button>
                 <span class="cs-zoom-label" data-inline-zoom-label>100%</span>
                 <button class="cs-tool-btn" type="button" data-inline-zoom="in" aria-label="Zoom in">+</button>
@@ -524,8 +505,8 @@ export function renderCaseStudy(project) {
                 <span>Fullscreen Preview</span>
               </button>
             </div>
-            <div class="cs-final-stage" data-final-stage tabindex="0" role="group" aria-label="${escapeHtml(project.applications.heading)}, scrollable preview">
-              <img loading="lazy" src="${escapeHtml(project.applications.image)}" alt="${escapeHtml(project.applications.alt)}" data-final-image>
+            <div class="cs-final-stage" data-final-stage>
+              <img src="${escapeHtml(project.applications.image)}" alt="${escapeHtml(project.applications.alt)}" data-final-image>
             </div>
           </div>
           <figcaption class="cs-caption-note">${escapeHtml(project.applications.caption)}</figcaption>
@@ -592,7 +573,7 @@ export function renderCaseStudy(project) {
               <article class="cs-feature-item">
                 <span class="cs-feature-index">${String(idx + 1).padStart(2, '0')}</span>
                 <h3>${escapeHtml(feature.title)}</h3>
-                ${feature.description ? `<p>${escapeHtml(feature.description)}</p>` : ''}
+                <p>${escapeHtml(feature.description)}</p>
               </article>
             `
             )
@@ -614,7 +595,7 @@ export function renderCaseStudy(project) {
             )
             .join('')}
         </div>
-        <div class="cs-process-flow" role="group" aria-label="Design workflow">
+        <div class="cs-process-flow" aria-label="Design workflow">
           ${project.approach.processSteps
             .map(
               (step) => `
@@ -631,13 +612,13 @@ export function renderCaseStudy(project) {
       <section class="cs-section cs-reveal" aria-labelledby="cs-wireframes-title">
         <div class="cs-section-heading">
           <h2 id="cs-wireframes-title"><span class="cs-section-num">04.</span>Wireframe Exploration</h2>
-          ${project.wireframes.badge ? `<span class="cs-exploration-note">${escapeHtml(project.wireframes.badge)}</span>` : ''}
+          <span class="cs-exploration-note">${escapeHtml(project.wireframes.badge)}</span>
         </div>
         <figure>
           <div class="cs-landscape-frame">
-            <img loading="lazy" src="${escapeHtml(project.wireframes.image)}" alt="${escapeHtml(project.wireframes.alt)}">
+            <img loading="lazy" width="1024" height="576" src="${escapeHtml(project.wireframes.image)}" alt="${escapeHtml(project.wireframes.alt)}">
           </div>
-          ${project.wireframes.caption ? `<figcaption class="cs-caption-note">${escapeHtml(project.wireframes.caption)}</figcaption>` : ''}
+          <figcaption class="cs-caption-note">${escapeHtml(project.wireframes.caption)}</figcaption>
         </figure>
       </section>
 
@@ -646,7 +627,7 @@ export function renderCaseStudy(project) {
         <figure>
           <div class="cs-landscape-frame">
             <div class="cs-viewer-toolbar">
-              <div class="cs-zoom-controls" role="group" aria-label="Image zoom controls">
+              <div class="cs-zoom-controls" aria-label="Image zoom controls">
                 <button class="cs-tool-btn" type="button" data-inline-zoom="out" aria-label="Zoom out">−</button>
                 <span class="cs-zoom-label" data-inline-zoom-label>100%</span>
                 <button class="cs-tool-btn" type="button" data-inline-zoom="in" aria-label="Zoom in">+</button>
@@ -659,11 +640,11 @@ export function renderCaseStudy(project) {
                 <span>Fullscreen Preview</span>
               </button>
             </div>
-            <div class="cs-final-stage" data-final-stage tabindex="0" role="group" aria-label="Final design, scrollable preview">
-              <img loading="lazy" src="${escapeHtml(project.finalDesign.image)}" alt="${escapeHtml(project.finalDesign.alt)}" data-final-image>
+            <div class="cs-final-stage" data-final-stage>
+              <img src="${escapeHtml(project.finalDesign.image)}" alt="${escapeHtml(project.finalDesign.alt)}" data-final-image>
             </div>
           </div>
-          ${project.finalDesign.caption ? `<figcaption class="cs-caption-note">${escapeHtml(project.finalDesign.caption)}</figcaption>` : ''}
+          <figcaption class="cs-caption-note">${escapeHtml(project.finalDesign.caption)}</figcaption>
         </figure>
       </section>
     `;
@@ -700,10 +681,10 @@ export function renderCaseStudy(project) {
         </div>
 
         <figure class="cs-showcase-frame">
-          <img fetchpriority="high" src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroAlt)}">
+          <img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroAlt)}">
         </figure>
 
-        <div class="cs-meta-strip" role="group" aria-label="Project details">
+        <div class="cs-meta-strip" aria-label="Project details">
           <div class="cs-meta-item">
             <p class="cs-meta-label">ROLE</p>
             <p class="cs-meta-value">${escapeHtml(project.role)}</p>
@@ -750,22 +731,17 @@ export function renderCaseStudy(project) {
       </section>
     </main>
 
-    ${
-      project.videos?.length
-        ? `<dialog class="cs-lightbox cs-video-lightbox" aria-labelledby="cs-video-dialog-title" data-video-lightbox>
+    <dialog class="cs-lightbox cs-video-lightbox" aria-label="Video player lightbox" data-video-lightbox>
       <div class="cs-lightbox-shell">
         <div class="cs-lightbox-bar">
-          <span class="cs-lightbox-title" id="cs-video-dialog-title" data-video-modal-title></span>
+          <span class="cs-lightbox-title" data-video-modal-title></span>
           <button class="cs-tool-btn" type="button" data-close-video aria-label="Close video player">Close ×</button>
         </div>
         <div class="cs-video-stage">
           <video controls playsinline preload="metadata" data-video-player></video>
-          <p class="cs-video-error" role="alert" data-video-error hidden></p>
         </div>
       </div>
-    </dialog>`
-        : ''
-    }
+    </dialog>
 
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
@@ -780,7 +756,7 @@ export function renderCaseStudy(project) {
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img loading="lazy" src="${escapeHtml(defaultModalImage)}" alt="${escapeHtml(defaultModalAlt)}" data-modal-image>
+          <img src="${escapeHtml(defaultModalImage)}" alt="${escapeHtml(defaultModalAlt)}" data-modal-image>
         </div>
       </div>
     </dialog>
