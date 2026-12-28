@@ -115,3 +115,22 @@ test('chat-fallback.js handles contact, experience, mobile apps, and processChat
   assert.match(svc.payload.reply, /VIONIX/);
   assert.match(svc.payload.reply, /CHRONOVILLE/);
 });
+
+test('Gemini is always told to state the VIONIX and CHRONOVILLE status', async (t) => {
+  let instructions = '';
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    instructions = JSON.parse(options.body).systemInstruction.parts[0].text;
+    const text = JSON.stringify({ reply: 'ok', needsRephrase: false, suggestions: [], suggestedLinks: [] });
+    return Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }] });
+  });
+  const result = await processChatRequest({
+    body: { message: 'Tell me about VIONIX' },
+    ip: 'status-test',
+    env: { GEMINI_API_KEY: 'test-only' },
+    reserve: async () => ({ allowed: true }),
+  });
+  assert.equal(result.payload.mode, 'gemini');
+  assert.match(instructions, /mentions VIONIX or CHRONOVILLE, always state its current status/);
+  assert.match(instructions, /VIONIX is under development and testing and is not publicly released/);
+  assert.match(instructions, /CHRONOVILLE is under active development, with its public demo coming soon/);
+});
