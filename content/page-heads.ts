@@ -9,7 +9,7 @@ const SITE = "https://yashbdev.github.io/";
 function briefHead(project: UiUxProject) {
   const template = basePages.therapy;
   const url = `${SITE}projects/${project.slug}/`;
-  const title = `${project.name} — UI/UX Case Study | Yash Bhardwaj`;
+  const title = `${project.name} — ${project.discipline ?? "UI/UX"} Case Study | Yash Bhardwaj`;
   const description = project.metaDescription ?? project.cardDescription;
   const image = `${SITE}${projectAsset(project.slug, project.logo.file)}`;
   return {

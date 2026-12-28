@@ -30,6 +30,8 @@ export type UiUxProject = {
   review?: { role?: string[]; challenges?: string[]; decisions?: string[]; learnings?: string[] };
   /** `file` is inside assets/projects/<slug>/. `backdrop` is the plate behind the logo. */
   logo: { file: string; alt: string; backdrop: string };
+  /** Word(s) before "Case Study" in the page title; defaults to UI/UX. */
+  discipline?: string;
   /** Set once the page is complete: lets search engines index it (otherwise `noindex`). */
   indexable?: boolean;
   /** Meta description for search results; defaults to cardDescription. */
