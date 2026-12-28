@@ -522,7 +522,7 @@ export function renderCaseStudy(project) {
     const label = `<span>${escapeHtml(live.label)}</span>`;
     const button = live.url
       ? `<a class="cs-try-btn" href="${escapeHtml(live.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : `<span class="cs-try-btn is-disabled" role="link" aria-disabled="true">${label}</span>`;
+      : `<span class="cs-try-btn is-disabled" role="link" aria-disabled="true"><span>${escapeHtml(live.unavailableLabel || live.label)}</span></span>`;
     return `
       <section class="cs-section cs-reveal cs-try" aria-labelledby="cs-try-title">
         <div class="cs-try-card">

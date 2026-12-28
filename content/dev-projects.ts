@@ -10,6 +10,15 @@ import { uiUxProjects, type UiUxProject } from "./ui-ux-projects";
 
 const DARK = "#070a0f";
 
+/**
+ * The CHRONOVILLE simulation runs on a local dev server for now. Its address is used only when
+ * the site is built for local work (`next dev`, or a build with CHRONOVILLE_LOCAL=1). A normal
+ * production build leaves it out, so the public page shows "Live Demo — Coming Soon" until the
+ * public address is added as `url` below.
+ */
+const CHRONOVILLE_LOCAL_URL = "http://localhost:5173/#top";
+const localBuild = process.env.NODE_ENV === "development" || process.env.CHRONOVILLE_LOCAL === "1";
+
 export const devProjects = [
   {
     slug: "vionix",
@@ -118,7 +127,9 @@ export const devProjects = [
       description: "Explore an interactive AI-powered city and discover how decisions shape different futures.",
       label: "Launch Live Simulation",
       badge: "Interactive Demo \u00b7 Under Active Development",
-      // url: "https://…",  // Add the live CHRONOVILLE address here to enable the button.
+      unavailableLabel: "Live Demo \u2014 Coming Soon",
+      // Public address goes here when available; until then only local builds get a working link.
+      url: localBuild ? CHRONOVILLE_LOCAL_URL : undefined,
     },
     features: [
       "Interactive 3D World",

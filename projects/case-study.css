@@ -1341,7 +1341,7 @@ html:has(.cs-lightbox[open]) {
   box-shadow: 0 10px 28px rgba(0, 229, 255, 0.2);
   transition: transform 220ms var(--cs-ease), box-shadow 220ms var(--cs-ease), filter 220ms var(--cs-ease);
 }
-.cs-try-btn::after { content: "\2197"; margin-left: 8px; }
+a.cs-try-btn::after { content: "\2197"; margin-left: 8px; }
 .cs-try-btn:not(.is-disabled):hover, .cs-try-btn:not(.is-disabled):focus-visible {
   transform: translateY(-2px);
   filter: brightness(1.08);

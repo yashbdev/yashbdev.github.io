@@ -47,7 +47,7 @@ export type UiUxProject = {
   /** Text for the three Design Approach cards, replacing the "To be added." placeholders. */
   approachPillars?: { heading: string; text: string }[];
   /** "Try it" panel under the hero. Without `url` the button shows but is disabled. */
-  tryLive?: { heading: string; description: string; label: string; badge: string; url?: string };
+  tryLive?: { heading: string; description: string; label: string; badge: string; url?: string; unavailableLabel?: string };
   /** Extra closing sections, shown after the four standard ones. */
   extraSections?: { heading: string; items: string[] }[];
   images: {
