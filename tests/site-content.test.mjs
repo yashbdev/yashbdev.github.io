@@ -160,3 +160,11 @@ test('MotoPacker is spelled one way and EmailJS is pinned to the tested version'
     assert.match(read(file), /@emailjs\/browser@5\.0\.3\//, file);
   }
 });
+
+test('the corrected résumé replaces the earlier copy everywhere', () => {
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url));
+  assert.equal(read('assets/Yash-Bhardwaj-Resume-2026.pdf').length, 2655304);
+  assert.match(String(read('interactions/resume.mjs')), /Yash-Bhardwaj-Resume-2026\.pdf\?v=2'/);
+  assert.match(String(read('components/home-content.tsx')), /Yash-Bhardwaj-Resume-2026\.pdf\?v=2" download=/);
+  assert.match(String(read('sw.js')), /js\|css\|pdf/);
+});

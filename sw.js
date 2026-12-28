@@ -239,8 +239,8 @@ async function handleStaticAsset(request) {
   const targetCacheName = reqUrl.pathname.includes('/assets/') ? ASSET_CACHE : CORE_CACHE;
   const cache = await caches.open(targetCacheName);
 
-  // A new versioned script or stylesheet must never resolve to an older cached version.
-  const isVersionedAsset = Boolean(reqUrl.search) && (reqUrl.pathname.endsWith('.js') || reqUrl.pathname.endsWith('.css'));
+  // A new versioned script, stylesheet or résumé must never resolve to an older cached version.
+  const isVersionedAsset = Boolean(reqUrl.search) && /\.(?:js|css|pdf)$/.test(reqUrl.pathname);
   const cached = (await cache.match(request)) || (isVersionedAsset
     ? undefined
     : await cache.match(request, { ignoreSearch: true }));

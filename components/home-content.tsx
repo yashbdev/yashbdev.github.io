@@ -7,7 +7,7 @@ export function HomeContent() {
       <header className="site-header container">
         <div className="header-main">
           <p className="brand">Design by <span className="accent">Yash Bhardwaj</span></p>
-          <a className="cv-button glass" href="assets/Yash-Bhardwaj-Resume-2026.pdf" download="Yash-Bhardwaj-Resume-2026.pdf">
+          <a className="cv-button glass" href="assets/Yash-Bhardwaj-Resume-2026.pdf?v=2" download="Yash-Bhardwaj-Resume-2026.pdf">
             <span className="download-icon"><img src="assets/icon-download.svg" alt="" /></span>
             Get Resume
           </a>
