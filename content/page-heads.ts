@@ -10,26 +10,27 @@ function briefHead(project: UiUxProject) {
   const template = basePages.therapy;
   const url = `${SITE}projects/${project.slug}/`;
   const title = `${project.name} — UI/UX Case Study | Yash Bhardwaj`;
+  const description = project.metaDescription ?? project.cardDescription;
   const image = `${SITE}${projectAsset(project.slug, project.logo.file)}`;
   return {
     title,
     canonical: url,
     meta: {
-      description: project.cardDescription,
+      description,
       author: "Yash Bhardwaj",
-      // Kept out of search results until the project artwork is in place.
-      robots: "noindex, follow",
+      // Pages stay out of search results until marked `indexable` (content and artwork complete).
+      robots: project.indexable ? "index, follow" : "noindex, follow",
       "og:site_name": template.meta["og:site_name"],
       "og:locale": template.meta["og:locale"],
       "og:title": title,
-      "og:description": project.cardDescription,
+      "og:description": description,
       "og:url": url,
       "og:image": image,
       "og:image:secure_url": image,
       "og:image:type": project.logo.file.endsWith(".png") ? "image/png" : "image/webp",
       "og:image:alt": project.logo.alt,
       "twitter:title": title,
-      "twitter:description": project.cardDescription,
+      "twitter:description": description,
       "twitter:image": image,
       "twitter:image:alt": project.logo.alt,
     },
@@ -40,7 +41,7 @@ function briefHead(project: UiUxProject) {
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.name,
-      description: project.cardDescription,
+      description,
       url,
       author: { "@type": "Person", name: "Yash Bhardwaj", url: SITE },
     },

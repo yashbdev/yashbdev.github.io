@@ -41,6 +41,8 @@ const CORE_PRECACHE = [
   './projects/verde-springs/',
   './projects/questboard/',
   './projects/macro-tech-titan/',
+  './projects/vionix/',
+  './projects/chronoville/',
   './archive/ui-ux/',
   './archive/graphic/',
   './archive/video/',
@@ -153,6 +155,8 @@ const ASSET_PRECACHE = [
   './assets/projects/verde-springs/logo.webp',
   './assets/projects/questboard/logo.webp',
   './assets/projects/macro-tech-titan/logo-banner.webp',
+  './assets/projects/vionix/logo.png',
+  './assets/projects/chronoville/logo.png',
 ];
 
 const OFFLINE_FALLBACK_HTML = `<!doctype html>

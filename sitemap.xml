@@ -123,4 +123,32 @@
       <image:title>FyleMyStyle Desktop Wireframe Exploration</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://yashbdev.github.io/projects/vionix/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/projects/vionix/logo.png</image:loc>
+      <image:title>VIONIX — AI Personal Assistant logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/projects/vionix/header.png</image:loc>
+      <image:title>VIONIX app showcase</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yashbdev.github.io/projects/chronoville/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/projects/chronoville/logo.png</image:loc>
+      <image:title>CHRONOVILLE — AI Life Simulator logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://yashbdev.github.io/assets/projects/chronoville/header.png</image:loc>
+      <image:title>CHRONOVILLE showcase</image:title>
+    </image:image>
+  </url>
 </urlset>
