@@ -26,7 +26,7 @@ function briefHead(project: UiUxProject) {
       "og:url": url,
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": "image/webp",
+      "og:image:type": project.logo.file.endsWith(".png") ? "image/png" : "image/webp",
       "og:image:alt": project.logo.alt,
       "twitter:title": title,
       "twitter:description": project.cardDescription,
