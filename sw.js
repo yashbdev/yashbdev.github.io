@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v53';
+const CACHE_VERSION = 'yb-portfolio-next-v55';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,6 +6,9 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
+  "./_next/static/7yTfzENHhVEQ7-kj--Fkf/_buildManifest.js",
+  "./_next/static/7yTfzENHhVEQ7-kj--Fkf/_clientMiddlewareManifest.js",
+  "./_next/static/7yTfzENHhVEQ7-kj--Fkf/_ssgManifest.js",
   "./_next/static/chunks/00-0l-noqhz28.js",
   "./_next/static/chunks/03p3l7dy-ltzy.js",
   "./_next/static/chunks/067zaput3eg6e.js",
@@ -13,15 +16,12 @@ const CORE_PRECACHE = [
   "./_next/static/chunks/12zzghlqdi8c5.js",
   "./_next/static/chunks/26fhlc34xg0v9.js",
   "./_next/static/chunks/29fxa1gbpd88_.js",
+  "./_next/static/chunks/2edn8chzt1k0_.css",
   "./_next/static/chunks/3ecpogktuq5yl.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
-  "./_next/static/chunks/3tv39eb-2yhoh.css",
   "./_next/static/chunks/41uk0p_stmmti.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-  "./_next/static/g9OEN3qarsveSefyssSGm/_buildManifest.js",
-  "./_next/static/g9OEN3qarsveSefyssSGm/_clientMiddlewareManifest.js",
-  "./_next/static/g9OEN3qarsveSefyssSGm/_ssgManifest.js",
   "./_not-found/__next._not-found.__PAGE__.txt",
   "./_not-found/__next._tree.txt",
   "./_not-found/index.txt",
@@ -41,6 +41,9 @@ const CORE_PRECACHE = [
   "./projects/apex-agency/__next._tree.txt",
   "./projects/apex-agency/__next.projects.$d$slug.__PAGE__.txt",
   "./projects/apex-agency/index.txt",
+  "./projects/chronoville/__next._tree.txt",
+  "./projects/chronoville/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/chronoville/index.txt",
   "./projects/design-development/__next._tree.txt",
   "./projects/design-development/__next.projects.$d$slug.__PAGE__.txt",
   "./projects/design-development/index.txt",
@@ -74,6 +77,9 @@ const CORE_PRECACHE = [
   "./projects/video-editing/__next._tree.txt",
   "./projects/video-editing/__next.projects.$d$slug.__PAGE__.txt",
   "./projects/video-editing/index.txt",
+  "./projects/vionix/__next._tree.txt",
+  "./projects/vionix/__next.projects.$d$slug.__PAGE__.txt",
+  "./projects/vionix/index.txt",
   './',
   './index.html',
   './manifest.webmanifest',
@@ -112,10 +118,13 @@ const CORE_PRECACHE = [
   './projects/verde-springs/',
   './projects/questboard/',
   './projects/macro-tech-titan/',
+  './projects/vionix/',
+  './projects/chronoville/',
   './archive/ui-ux/',
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
+  './projects/case-study.css?v=14',
   './projects/case-study.css?v=13',
   './projects/case-study.css?v=4',
   './projects/case-study.css?v=5',
@@ -223,6 +232,8 @@ const ASSET_PRECACHE = [
   './assets/projects/verde-springs/logo.webp',
   './assets/projects/questboard/logo.webp',
   './assets/projects/macro-tech-titan/logo-banner.webp',
+  './assets/projects/vionix/logo.png',
+  './assets/projects/chronoville/logo.png',
 ];
 
 const OFFLINE_FALLBACK_HTML = `<!doctype html>

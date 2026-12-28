@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/3tv39eb-2yhoh.css","style"]
+:HL["/_next/static/chunks/2edn8chzt1k0_.css","style"]
 :HL["styles.css?v=7","style"]
 :HL["assistant.css?v=6","style"]
 :HL["pwa.css?v=2","style"]
@@ -26,4 +26,4 @@
 :HL["assets/icon-email.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"(home)","h":112,"c":"$Q2"}]]
-0:{"b":"g9OEN3qarsveSefyssSGm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7yTfzENHhVEQ7-kj--Fkf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

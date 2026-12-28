@@ -518,6 +518,22 @@ export function renderCaseStudy(project) {
     return approachHtml + appsHtml;
   }
 
+  function renderTryLive(live) {
+    const label = `<span>${escapeHtml(live.label)}</span>`;
+    const button = live.url
+      ? `<a class="cs-try-btn" href="${escapeHtml(live.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      : `<span class="cs-try-btn is-disabled" role="link" aria-disabled="true"><span>${escapeHtml(live.unavailableLabel || live.label)}</span></span>`;
+    return `
+      <section class="cs-section cs-reveal cs-try" aria-labelledby="cs-try-title">
+        <div class="cs-try-card">
+          <p class="cs-try-badge"><span class="cs-try-dot" aria-hidden="true"></span>${escapeHtml(live.badge)}</p>
+          <h2 id="cs-try-title">${escapeHtml(live.heading)}</h2>
+          <p class="cs-try-text">${escapeHtml(live.description)}</p>
+          ${button}
+        </div>
+      </section>`;
+  }
+
   function renderCaseStudySections() {
     return `
       <section class="cs-section cs-reveal" aria-labelledby="cs-overview-title">
@@ -683,6 +699,8 @@ export function renderCaseStudy(project) {
           </div>
         </div>
       </section>
+
+      ${project.tryLive ? renderTryLive(project.tryLive) : ''}
 
       ${
         project.layout === 'branding'
