@@ -55,6 +55,14 @@ async function listFiles(directory) {
   return paths;
 }
 
+/** Files Git knows about, so unfinished assets are never published by accident. */
+function trackedAssets() {
+  return execFileSync("git", ["ls-files", "-z", "--", "assets/"], { encoding: "utf8" }).split("\0").filter(Boolean);
+}
+
+/** The 800px copies of the showcase pictures: stored up front, so every page has its images offline. */
+const smallImages = () => trackedAssets().filter((path) => path.endsWith("-800.webp"));
+
 async function exportWorker(directory, extraFiles = []) {
   let worker = await readFile("sw.js", "utf8");
   const version = "const CACHE_VERSION = 'yb-portfolio-v";
@@ -66,8 +74,9 @@ async function exportWorker(directory, extraFiles = []) {
     throw new Error("The legacy service worker structure changed");
   }
   worker = worker
-    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v59';")
+    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v61';")
     .replace("const CORE_PRECACHE = [", `const CORE_PRECACHE = [\n  ${extras.map((path) => JSON.stringify(path)).join(",\n  ")},`)
+    .replace("const ASSET_PRECACHE = [", `const ASSET_PRECACHE = [\n  ${smallImages().map((path) => JSON.stringify(`./${path}`)).join(",\n  ")},`)
     .replace(
       ".filter((name) => name !== CORE_CACHE && name !== ASSET_CACHE)",
       ".filter((name) => /^yb-portfolio-(?:next-)?v\\d+-(?:core|assets)$/.test(name) && name !== CORE_CACHE && name !== ASSET_CACHE)",
@@ -76,9 +85,7 @@ async function exportWorker(directory, extraFiles = []) {
 }
 
 async function prepare() {
-  const assets = execFileSync("git", ["ls-files", "-z", "--", "assets/"], { encoding: "utf8" })
-    .split("\0")
-    .filter(Boolean);
+  const assets = trackedAssets();
   if (!assets.length) throw new Error("No tracked portfolio assets found");
   const allowed = [...files, ...assets];
   await mkdir(publicDir, { recursive: true });
@@ -107,6 +114,12 @@ async function finalize() {
     throw new Error("The static export is missing its Next.js client chunks");
   }
   await exportWorker(exportDir, paths);
+  // Next renders the 404 page without a layout, so its language is set here.
+  for (const page of ["404.html", "_not-found/index.html", "404/index.html"]) {
+    const path = join(exportDir, page);
+    const html = await readFile(path, "utf8").catch(() => null);
+    if (html) await writeFile(path, html.replace(/<html(?![^>]*\slang=)/, '<html lang="en"'));
+  }
   // GitHub Pages' Jekyll step drops underscore-prefixed folders (_next, _not-found) without this marker.
   await writeFile(join(exportDir, ".nojekyll"), "");
 }

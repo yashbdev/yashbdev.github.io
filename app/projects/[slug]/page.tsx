@@ -30,7 +30,7 @@ export default async function CaseStudyPage({ params }: RouteProps) {
     <>
       <PageResources page={slug} />
       <noscript>
-        <style>{"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}</style>
+        <style>{".cs-reveal { opacity: 1; transform: none; }"}</style>
       </noscript>
       <div
         className="cs-page"

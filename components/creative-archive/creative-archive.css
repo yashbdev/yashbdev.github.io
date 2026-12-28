@@ -233,8 +233,10 @@
 /* ---- Category page. The animation's last frame uses the same surface, so the swap is unseen. ---- */
 .ca-surface { background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), linear-gradient(160deg, #161a21, #090a0d 70%) #090a0d; }
 .ca-page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: clamp(20px, 5vw, 64px) clamp(18px, 5vw, 48px); color: #ebebeb; }
-.ca-page-body { max-width: 1100px; margin: 0 auto; animation: ca-fade .35s ease both; }
+.ca-page-body { max-width: 1100px; margin: 0 auto; animation: ca-page-in .35s ease backwards; }
+@keyframes ca-page-in { from { opacity: .01; } }
 .ca-back-btn { display: inline-block; margin-bottom: 18px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; color: #fff; text-decoration: none; font: 500 13px/1 var(--ui); }
+@media (pointer: coarse) { .ca-back-btn { display: inline-flex; align-items: center; min-height: 44px; } }
 .ca-back-btn:focus-visible, .ca-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ca-panel-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 12px; color: var(--accent); }
 .ca-panel-head > :nth-child(n+3) { grid-column: 1 / -1; }

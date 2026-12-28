@@ -8,5 +8,5 @@ type LayoutProps = Readonly<{ children: ReactNode; params: Promise<{ slug: strin
 export default async function ProjectLayout({ children, params }: LayoutProps) {
   const { slug } = await params;
   const theme = slug === "apex-agency" || slug === "fyle-my-style" ? "gold" : undefined;
-  return <DocumentShell caseStudy theme={theme}>{children}</DocumentShell>;
+  return <DocumentShell theme={theme}>{children}</DocumentShell>;
 }

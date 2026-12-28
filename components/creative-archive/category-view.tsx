@@ -5,8 +5,7 @@ import { CategoryBack } from "./category-back";
 import "./creative-archive.css";
 
 /**
- * A category's own page. Previews and copy are editable dummy content; the project links are
- * the real case studies.
+ * A category's own page. Copy and links come from content/creative-archive.ts.
  */
 export function CategoryView({ category }: { category: ArchiveCategory }) {
   const { showcase } = category;
@@ -34,7 +33,11 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
               </div>
             ) : (
               <a className="ca-showcase project-case-study-link" href={`/${showcase.image.href}`} aria-label={showcase.image.linkLabel}>
-                <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} />
+                {/* <picture> also keeps the home page from preloading this image with its link. */}
+                <picture>
+                  <source type="image/webp" media="(max-width: 860px) and (max-resolution: 2dppx)" srcSet={`/${showcase.image.src.replace(/\.jpg$/, "-800.webp")}`} />
+                  <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} fetchPriority="high" />
+                </picture>
               </a>
             )}
             {showcase.featured && (
@@ -43,10 +46,10 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
                 <ul className="ca-featured-grid">
                   {showcase.featured.projects.map((project) => (
                     <li key={project.href}>
-                      <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
+                      <a className="ca-project project-case-study-link" href={`/${project.href}`}>
                         {project.logo && (
                           <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
-                            <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
+                            <img src={`/${project.logo.src}`} alt="" loading="lazy" />
                           </span>
                         )}
                         <span className="ca-project-name">{project.cta}</span>
@@ -71,10 +74,10 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
           <ul className={category.projects.length > 3 ? "ca-panel-projects ca-panel-projects-many" : "ca-panel-projects"}>
             {category.projects.map((project, i) => (
               <li key={project.href}>
-                <a className="ca-project project-case-study-link" href={`/${project.href}`} aria-label={project.ariaLabel}>
+                <a className="ca-project project-case-study-link" href={`/${project.href}`}>
                   {project.logo ? (
                     <span className="ca-project-art ca-project-logo" style={{ background: project.logo.backdrop }}>
-                      <img src={`/${project.logo.src}`} alt={project.logo.alt} loading="lazy" />
+                      <img src={`/${project.logo.src}`} alt="" loading="lazy" />
                     </span>
                   ) : (
                     <span className="ca-project-art" data-variant={i % 3} aria-hidden="true"><i /><i /><i /></span>

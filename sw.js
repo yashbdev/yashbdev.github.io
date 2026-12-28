@@ -6,16 +6,16 @@ const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=7',
-  './assistant.css?v=7',
+  './styles.css?v=8',
+  './assistant.css?v=8',
   './pwa.css?v=2',
   './resume-modal.css?v=3',
-  './faq-navigator.css?v=2',
+  './faq-navigator.css?v=3',
   './robot-stage.css?v=10',
   './script.js?v=8',
   './assistant.js?v=16',
-  './chat-fallback.js?v=2',
-  './portfolio-knowledge.json?v=3',
+  './chat-fallback.js?v=3',
+  './portfolio-knowledge.json?v=4',
   './pwa.js?v=2',
   './interactions/assistant.mjs',
   './interactions/case-study.mjs',
@@ -47,11 +47,7 @@ const CORE_PRECACHE = [
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
-  './projects/case-study.css?v=13',
-  './projects/case-study.css?v=4',
-  './projects/case-study.css?v=6',
-  './projects/case-study.css?v=8',
-  './projects/case-study.css?v=9',
+  './projects/case-study.css?v=14',
   './projects/case-study-data.js?v=10',
   './projects/case-study.js?v=7',
   './projects/case-study-render.mjs',
@@ -69,7 +65,7 @@ const ASSET_PRECACHE = [
   './assets/pwa-icon-maskable-512.png',
   './assets/orbitron.woff2',
   './assets/lato-bold.woff2',
-  './assets/lato-medium.ttf',
+  './assets/lato-medium.woff2',
   './assets/poppins-regular.woff2',
   './assets/poppins-medium.woff2',
   './assets/poppins-medium-italic.woff2',
@@ -79,9 +75,10 @@ const ASSET_PRECACHE = [
   './assets/hero-mask.svg',
   './assets/hero-glow-top.svg',
   './assets/hero-glow-bottom.svg',
-  './assets/hero-designer.png',
-  './assets/hero-planet.png',
-  './assets/hero-texture.png',
+  './assets/hero-designer.webp',
+  './assets/hero-planet.webp',
+  './assets/hero-texture.webp',
+  './assets/hero-texture-small.webp',
   './assets/background-orb.svg',
   './assets/background-orb-top.svg',
   './assets/background-orb-small.svg',
@@ -94,12 +91,6 @@ const ASSET_PRECACHE = [
   './assets/social-instagram%20old.svg',
   './assets/social-linkedin.svg',
   './assets/social-email.png',
-  './assets/highlight-sketches.webp?v=2',
-  './assets/highlight-therapy.webp',
-  './assets/highlight-video-editing.webp',
-  './assets/highlight-apex.webp',
-  './assets/highlight-fyle-my-style.webp',
-  './assets/highlight-development-workspace.webp',
   './assets/logo-stylistic.webp',
   './assets/logo-travelmedvault.webp',
   './assets/logo-primepet-looks.webp',
@@ -126,6 +117,9 @@ const ASSET_PRECACHE = [
   './assets/projects/macro-tech-titan/logo-banner.webp',
   './assets/projects/vionix/logo.jpg',
   './assets/projects/chronoville/logo.png',
+  './assets/video-grade-before.webp',
+  './assets/video-grade-after.webp',
+  // scripts/static-files.mjs adds the 800px copy of every showcase picture (*-800.webp).
 ];
 
 const OFFLINE_FALLBACK_HTML = `<!doctype html>
@@ -145,8 +139,8 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
 <body>
   <div class="card">
     <h1>You're currently offline</h1>
-    <p>This page wasn't cached yet, but you can return to the cached portfolio and explore projects offline.</p>
-    <a href="./">Back to Portfolio</a>
+    <p>This page wasn't cached yet, but you can return to the portfolio and explore the projects offline.</p>
+    <a href="/">Back to Portfolio</a>
   </div>
 </body>
 </html>`;
@@ -223,13 +217,16 @@ async function handleNavigation(request) {
       if (slashMatch) return slashMatch;
     }
 
-    const rootUrl = new URL('./', self.registration.scope).href;
-    const homeFallback =
-      (await core.match(rootUrl)) ||
-      (await core.match(`${rootUrl}index.html`)) ||
-      (await core.match('./'));
-    if (homeFallback) return homeFallback;
+    // The home page, also when opened with a query string (?utm_source=…).
+    const rootUrl = new URL('./', self.registration.scope);
+    if (reqUrl.pathname === rootUrl.pathname || reqUrl.pathname === `${rootUrl.pathname}index.html`) {
+      const home = await core.match(rootUrl.href);
+      if (home) return home;
+    }
+    const samePage = await core.match(request, { ignoreSearch: true });
+    if (samePage) return samePage;
 
+    // Any other address: say so. Showing the home page there would break its relative links.
     return new Response(OFFLINE_FALLBACK_HTML, {
       status: 200,
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
@@ -264,6 +261,14 @@ async function handleStaticAsset(request) {
 
   const networkResponse = await networkFetch;
   if (networkResponse) return networkResponse;
+
+  // Offline: showcase pictures come in two sizes, so use whichever one is stored.
+  const { pathname } = reqUrl;
+  const otherSize = pathname.endsWith('-800.webp')
+    ? pathname.replace(/-800\.webp$/, '.jpg')
+    : pathname.replace(/\.jpg$/, '-800.webp');
+  const stored = otherSize !== pathname && (await cache.match(otherSize, { ignoreSearch: true }));
+  if (stored) return stored;
 
   return new Response('', { status: 504, statusText: 'Offline' });
 }

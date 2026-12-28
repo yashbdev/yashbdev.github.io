@@ -65,5 +65,5 @@ test('project status is accurate and never a phase count', () => {
   }
   assert.match(ask('Is VIONIX released on the Play Store?'), /Not publicly released/);
   assert.match(ask('What features does VIONIX have?'), /Not yet implemented: AI Video Generation, Live Video Understanding/);
-  assert.match(ask('What features does CHRONOVILLE have?'), /some of these may be unfinished/);
+  assert.match(ask('What features does CHRONOVILLE have?'), /some of these may be unfinished/i);
 });

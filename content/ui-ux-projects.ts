@@ -2,11 +2,12 @@
  * The newer UI/UX case studies. Edit this file to change their copy or add artwork.
  * Each one gets a page at /projects/<slug>/ and a card on the UI/UX Design category page.
  *
- * Every page uses the same template as the Therapy case study. Text not supplied yet reads
- * "To be added." there, and each image slot shows the logo.
+ * Every page uses the same template as the Therapy case study. The build stops if a required
+ * text or image is missing, so an unfinished page cannot be published.
  *
- * Adding images later: put 16:9 files in assets/projects/<slug>/, `git add` them (the build
- * only publishes tracked assets) and fill the matching slot under `images`.
+ * Images: put 16:9 files in assets/projects/<slug>/, `git add` them (the build only publishes
+ * tracked assets) and fill the matching slot under `images`. A copy named <file>-800.webp,
+ * 800px wide, is used on phones and offline when it exists.
  */
 
 export type ProjectImage = { file: string; alt: string; caption?: string };
@@ -21,13 +22,15 @@ export type UiUxProject = {
   heroSubtitle?: string;
   overview: string;
   objective: string;
+  /** Text of the Challenge card (defaults to the objective). */
+  challenge?: string;
   /** Design tools used, for the TOOLS field. */
-  tools?: string;
+  tools: string;
   /** Either a flat list or named groups. */
   features?: string[];
   featureGroups?: { title: string; items: string[] }[];
   /** Bullet points for the four closing sections of the page. */
-  review?: { role?: string[]; challenges?: string[]; decisions?: string[]; learnings?: string[] };
+  review: { role: string[]; challenges: string[]; decisions: string[]; learnings: string[] };
   /** `file` is inside assets/projects/<slug>/. `backdrop` is the plate behind the logo. */
   logo: { file: string; alt: string; backdrop: string };
   /** Word(s) before "Case Study" in the page title; defaults to UI/UX. */
@@ -50,16 +53,16 @@ export type UiUxProject = {
   featureDescriptions?: string[];
   /** Marks every feature card; use to separate implemented work from planned work. */
   featureLabel?: string;
-  /** Text for the three Design Approach cards, replacing the "To be added." placeholders. */
-  approachPillars?: { heading: string; text: string }[];
+  /** Text for the three Design Approach cards. */
+  approachPillars: { heading: string; text: string }[];
   /** "Try it" panel under the hero. Without `url` the button shows but is disabled. */
   tryLive?: { heading: string; description: string; label: string; badge: string; url?: string; unavailableLabel?: string };
   /** Extra closing sections, shown after the four standard ones. */
   extraSections?: { heading: string; items: string[] }[];
   images: {
-    hero?: ProjectImage;
-    wireframes?: ProjectImage;
-    finalDesign?: ProjectImage;
+    hero: ProjectImage;
+    wireframes: ProjectImage;
+    finalDesign: ProjectImage;
   };
 };
 
@@ -71,10 +74,14 @@ export const uiUxProjects = [
     slug: "helpella",
     name: "HelpElla",
     category: "Healthcare & Caregiving",
+    metaDescription: "UI/UX case study for HelpElla by Yash Bhardwaj: a care platform connecting families with independent caregivers through two clear journeys.",
     cardDescription: "Connecting families with trusted caregivers through a seamless, flexible and reliable care platform.",
     heroTitle: "One Platform, Two Journeys.",
     overview: "HelpElla connects families seeking reliable care with independent caregivers looking for flexible work opportunities. The platform brings care coordination, scheduling, payment security and insurance documentation into one unified experience.",
     objective: "Create an intuitive, trustworthy and accessible experience for both families and independent care providers.",
+    challenge: "Families looking for dependable care and caregivers looking for flexible work need different things from the same platform, including scheduling and payment details that are easy to follow.",
+    solution: "Separate journeys for families and caregivers, joined by one care-management system for scheduling, care teams, backup care pods, insurance receipts and escrow payouts.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "Two-Sided Care Platform UI/UX",
     features: ["Reliable Family Care", "Independent Caregiver Platform", "Flexible Scheduling", "Care Team Management", "Backup Care Pods", "Automated Insurance Receipts", "Secure Escrow and Guaranteed Payouts"],
@@ -83,7 +90,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Role-based journeys separate family care coordination from caregiver workflows while keeping scheduling and financial details structured." },
       { heading: "User Experience Considerations", text: "Consistent interface patterns and accessible navigation simplify complex care coordination for both user groups." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for families and independent caregivers.", "Structuring two distinct user journeys within one platform.", "Designing interfaces for care coordination and scheduling.", "Simplifying payment and insurance-related information."],
       challenges: ["Balancing the different needs of families and caregivers.", "Establishing trust through a clear and approachable interface.", "Simplifying complex scheduling and financial information.", "Maintaining accessibility across both user journeys."],
@@ -99,12 +105,16 @@ export const uiUxProjects = [
   },
   {
     slug: "motopacker",
-    name: "Motopacker",
+    name: "MotoPacker",
     category: "Travel & Motorcycle Utilities",
+    metaDescription: "UI/UX case study for MotoPacker by Yash Bhardwaj: motorcycle packing lists, weight and volume calculations, and community loadouts.",
     cardDescription: "A smarter motorcycle packing experience with personalized gear lists, weight management and community inspiration.",
     heroTitle: "Pack Smarter. Ride Further.",
-    overview: "Motopacker helps motorcycle riders prepare for weekend adventures and long-distance journeys. Riders can create personalized packing lists, organize their equipment, calculate luggage weight and volume, and explore community-created loadouts.",
+    overview: "MotoPacker helps motorcycle riders prepare for weekend adventures and long-distance journeys. Riders can create personalized packing lists, organize their equipment, calculate luggage weight and volume, and explore community-created loadouts.",
     objective: "Simplify motorcycle trip preparation through an organized, practical and rider-friendly digital experience.",
+    challenge: "Riders have to plan gear, luggage weight and bag volume for very different trips, without the numbers becoming hard to read.",
+    solution: "Personalized packing lists with structured gear categories, automatic weight and volume calculations, reusable templates and community-created loadouts.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "Trip Packing & Utility App UI/UX",
     features: ["Custom Packing Lists", "Motorcycle Gear Organization", "Automatic Weight Calculation", "Bag Volume Calculation", "Load Distribution", "Community Loadouts", "Reusable Packing Templates", "Moto Camp Nerd Community"],
@@ -113,7 +123,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Clear visual grouping presents luggage weight and bag volume calculations without overwhelming riders preparing for a trip." },
       { heading: "User Experience Considerations", text: "Flexible layouts support different motorcycle travel scenarios while keeping community loadouts secondary to core packing tasks." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for motorcycle packing and trip preparation.", "Structuring personalized packing lists and gear categories.", "Designing weight and volume management interfaces.", "Organizing community loadouts and reusable templates."],
       challenges: ["Presenting weight and volume information without overwhelming users.", "Supporting different motorcycle types and travel requirements.", "Making detailed packing lists easy to manage.", "Balancing practical tools with community features."],
@@ -122,19 +131,23 @@ export const uiUxProjects = [
     },
     logo: { file: "logo.webp", alt: "MotoPacker logo: a loaded motorcycle with an orange check mark and the line Pack well. Camp easy.", backdrop: LIGHT },
     images: {
-      hero: { file: "header.jpg", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
-      wireframes: { file: "wireframes.jpg", alt: "Motopacker wireframes showing the template picker, dashboard and weight analysis layouts" },
-      finalDesign: { file: "header.jpg", alt: "Motopacker app mockup showing the template picker, dashboard and weight analysis screens" },
+      hero: { file: "header.jpg", alt: "MotoPacker app mockup showing the template picker, dashboard and weight analysis screens" },
+      wireframes: { file: "wireframes.jpg", alt: "MotoPacker wireframes showing the template picker, dashboard and weight analysis layouts" },
+      finalDesign: { file: "header.jpg", alt: "MotoPacker app mockup showing the template picker, dashboard and weight analysis screens" },
     },
   },
   {
     slug: "free420",
     name: "Free420",
     category: "Lifestyle & Premium Membership",
+    metaDescription: "UI/UX case study for Free420 by Yash Bhardwaj: a premium membership and loyalty app with points, rewards and exclusive collections.",
     cardDescription: "A premium membership and loyalty experience featuring exclusive collections, points and member rewards.",
     heroTitle: "A Premium Membership Experience.",
     overview: "Free420 Premium is a membership platform centered around cannabis culture, loyalty rewards and exclusive member benefits. The experience organizes membership information, reward balances, limited collections and exclusive opportunities into a cohesive interface.",
     objective: "Present membership benefits, reward information and exclusive content through a clear, visually engaging interface.",
+    challenge: "Points, multipliers, early access, golden tickets and giveaways all need clear explanations, and premium content has to stand apart from standard membership.",
+    solution: "A premium dashboard with structured points and benefits sections, consistent visual treatments, and dedicated referral, daily spin and mystery box screens.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "Membership & Loyalty App UI/UX",
     features: ["Premium Membership Dashboard", "2,500 Monthly Points", "Early Access to Limited Drops", "Double Points Multiplier", "Premium-Only Merchandise", "Golden Ticket Management", "Exclusive Collections", "Giveaway Information"],
@@ -143,7 +156,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Dedicated visual hierarchy separates monthly points, benefits, and standard versus premium membership content clearly." },
       { heading: "User Experience Considerations", text: "Structured rewards and giveaway sections prioritize clarity and transparent presentation of membership benefits." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for the premium membership experience.", "Organizing membership benefits and loyalty information.", "Designing interfaces for point balances and exclusive content.", "Establishing a consistent premium visual identity."],
       challenges: ["Presenting multiple membership benefits clearly.", "Communicating point allocations and reward information.", "Differentiating premium and standard membership content.", "Maintaining visual consistency across membership features."],
@@ -167,6 +179,9 @@ export const uiUxProjects = [
     heroSubtitle: "Premium Water. Delivered Seamlessly.",
     overview: "Verde Springs presents premium glass-bottled water through a clean, sophisticated digital experience focused on product presentation and convenient delivery.",
     objective: "Communicate premium product quality through elegant typography, minimal layouts and a clear customer journey.",
+    challenge: "Convey a premium glass-bottled product through restrained design while keeping delivery details easy to find.",
+    solution: "Minimal layouts, refined typography and generous spacing that put the product first, with a focused journey across the login, dashboard and delivery details screens.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "E-commerce & Brand UI/UX",
     features: ["Premium Product Presentation", "Glass-Bottled Water", "Delivery-Focused Experience", "Refined Brand Presentation", "Minimal User Interface"],
@@ -175,7 +190,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Minimal layouts balance product presentation with clear delivery details without unnecessary visual clutter." },
       { heading: "User Experience Considerations", text: "A focused customer journey guides visitors cleanly across login, dashboard, and delivery details." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for a premium water brand.", "Structuring product presentation and delivery-focused interfaces.", "Translating brand identity into a digital experience.", "Maintaining consistency across typography and visual elements."],
       challenges: ["Communicating premium product quality through minimal design.", "Balancing brand storytelling with product information.", "Maintaining a clean and focused customer journey.", "Creating visual interest without unnecessary complexity."],
@@ -193,10 +207,14 @@ export const uiUxProjects = [
     slug: "questboard",
     name: "QuestBoard",
     category: "Marketplace & Community",
+    metaDescription: "UI/UX case study for QuestBoard by Yash Bhardwaj: a community marketplace where people post everyday tasks and local workers find them.",
     cardDescription: "A community-driven marketplace connecting everyday tasks with local talent and flexible work opportunities.",
     heroTitle: "Get Things Done. Discover New Opportunities.",
     overview: "QuestBoard connects individuals who need assistance with local people looking for flexible work. From home repairs and yard work to everyday tasks, the platform simplifies finding help and discovering earning opportunities within local communities.",
     objective: "Create a simple and approachable marketplace experience that supports both task posters and skilled workers.",
+    challenge: "Serve two groups in one marketplace: people posting everyday tasks, and local workers deciding which ones to take.",
+    solution: "Distinct paths for posting and finding quests, structured task cards that show the essential details, and consistent patterns for managing tasks.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "Two-Sided Marketplace UI/UX",
     features: ["Create and Post Quests", "Discover Local Tasks", "Find Skilled Workers", "Flexible Work Opportunities", "Community Connections", "Task Management", "Secure Payment Experience"],
@@ -205,7 +223,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Structured task cards surface essential details so both task posters and local workers can evaluate quests quickly." },
       { heading: "User Experience Considerations", text: "Distinct navigation paths balance posting tasks and finding flexible work across a two-sided marketplace." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for a community-driven task marketplace.", "Structuring experiences for task posters and workers.", "Designing task discovery and management interfaces.", "Organizing community and work-related information."],
       challenges: ["Supporting two different marketplace user groups.", "Simplifying task creation and discovery.", "Communicating trust and reliability through interface design.", "Maintaining clarity across different task categories."],
@@ -223,10 +240,14 @@ export const uiUxProjects = [
     slug: "macro-tech-titan",
     name: "Macro Tech Titan (MTT)",
     category: "Smart Utilities & Artificial Intelligence",
+    metaDescription: "UI/UX case study for Macro Tech Titan (MTT) by Yash Bhardwaj: one app for smart utilities, measurement, navigation, wellness and AI.",
     cardDescription: "An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI.",
     heroTitle: "One App. Multiple Possibilities.",
     overview: "Macro Tech Titan brings a wide range of everyday digital tools into one unified mobile experience. The platform combines practical utilities, measurement capabilities, navigation tools, wellness features, entertainment and artificial intelligence.",
     objective: "Organize a diverse collection of tools into an intuitive, accessible and consistent interface.",
+    challenge: "Fit 15 different tools into one app without feature overload or complicated navigation.",
+    solution: "Tools grouped into five clear categories, with consistent icons, reusable components and a focused, modular layout for each one.",
+    indexable: true,
     metaThirdLabel: "FOCUS",
     tools: "Multi-Utility & AI App UI/UX",
     featureGroups: [
@@ -241,7 +262,6 @@ export const uiUxProjects = [
       { heading: "Information Hierarchy", text: "Logical grouping organizes all 15 features into five clear categories to prevent feature overload and reduce cognitive load." },
       { heading: "User Experience Considerations", text: "Modular layouts and clear navigation let each individual tool stay focused while preserving a cohesive app experience." },
     ],
-    // Draft copy: confirm the role and learning statements before publishing.
     review: {
       role: ["UI/UX design for a multifunctional utility application.", "Organizing all 15 features into logical categories.", "Establishing consistent interfaces across different tools.", "Structuring navigation for utilities, wellness and AI features."],
       challenges: ["Managing 15 different features within one application.", "Preventing feature overload and navigation complexity.", "Maintaining consistency across different utility interfaces.", "Balancing technical functionality with everyday usability."],

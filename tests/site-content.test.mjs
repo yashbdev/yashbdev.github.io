@@ -19,7 +19,7 @@ const PHASE_COUNT = /\b\d+\s*(?:of|\/|out of)\s*12\b|development phases/i;
 const INTERNAL_NOTES = [
   /to be added/i, /placeholder/i, /\blorem\b/i, /\bis pending an?\b/i, /footage is pending/i, /requires? (?:confirmation|verification)/i,
   /remains to be documented/i, /are unverified/i, /not been individually verified/i, /once final/i, /1024-pixel/i,
-  /not original research artifacts/i, /\bdraft copy\b/i,
+  /not original research artifacts/i, /\bdraft copy\b/i, /still previews? live/i, /coming here soon/i,
 ];
 
 test('case studies have their titles', () => {
@@ -73,6 +73,32 @@ test('the employer name is the same everywhere', () => {
   }
 });
 
+test('the video page has no fake players, and real clips get a working one', () => {
+  const empty = renderCaseStudy(studies['video-editing']);
+  assert.doesNotMatch(empty, /<video|cs-video-play|data-video-trigger|video-showcase-preview|video-before-after|0:20/);
+  assert.match(empty, /Edit Styles/);
+  const clip = { title: 'Test <clip>', src: '../../assets/videos/test.mp4', aspect: '9/16', duration: '0:03', captions: '../../assets/videos/test.vtt' };
+  const html = renderCaseStudy({ ...studies['video-editing'], videos: [clip] });
+  assert.match(html, /aria-label="Play video: Test &lt;clip&gt;, 0:03"/);
+  assert.match(html, /data-video-aspect="9\/16"/);
+  assert.match(html, /<video controls playsinline/);
+  assert.match(html, /05\.<\/span>Video Showcase/);
+  assert.match(html, /06\.<\/span>Edit Styles/);
+});
+
+test('the service worker is prepared for this release', () => {
+  const worker = read('sw.js');
+  const heads = read('content/page-heads.json') + read('content/page-heads.ts');
+  // Every versioned stylesheet a page asks for is in the offline list, with the same version.
+  for (const [, file] of heads.matchAll(/"(?:\.\.\/)*((?:projects\/)?[\w-]+\.css\?v=\d+)"/g)) {
+    assert.ok(worker.includes(`/${file}'`), `${file} is not stored for offline use`);
+  }
+  for (const [, path] of worker.matchAll(/^  '\.\/(assets\/[^'?]+)/gm)) {
+    assert.ok(existsSync(new URL(`../${decodeURI(path)}`, import.meta.url)), `${path} does not exist`);
+  }
+  assert.doesNotMatch(worker, /\.png'.*hero|highlight-/);
+});
+
 // Run after `npm run build`, as the release process does.
 test('the built pages are complete', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {
   const pages = ['out/index.html', 'out/404.html', ...['archive', 'projects'].flatMap((dir) =>
@@ -86,8 +112,51 @@ test('the built pages are complete', { skip: !existsSync(new URL('../out/index.h
     assert.notEqual(heading(html), '', path);
     assert.doesNotMatch(text, /\bundefined\b|localhost/i, path);
     for (const note of [...INTERNAL_NOTES, PHASE_COUNT]) assert.doesNotMatch(text, note, path);
+    assert.match(html, /<html[^>]*\blang="en"/, path);
+    if (path.includes('/projects/')) assert.doesNotMatch(html, /<(p|figcaption|h[1-6]|li)\b[^>]*>\s*<\/\1>/, `${path} has an empty element`);
   }
   const chronoville = plainText(read('out/projects/chronoville/index.html'));
   assert.match(chronoville, /Project status: Under Active Development/);
   assert.match(chronoville, /Live Demo — Coming Soon/);
+});
+
+test('search engines can find every finished page', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {
+  const sitemap = read('out/sitemap.xml');
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/yashbdev\.github\.io\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(listed.length, 19);
+  for (const path of listed) {
+    const html = read(`out/${path}index.html`);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://yashbdev\\.github\\.io/${path}"`), path);
+    assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, path);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
+    if (path) assert.match(html, /BreadcrumbList/, path);
+  }
+  for (const [, file] of sitemap.matchAll(/<image:loc>https:\/\/yashbdev\.github\.io\/([^<]+)</g)) {
+    assert.ok(existsSync(new URL(`../out/${file}`, import.meta.url)), file);
+  }
+  assert.match(read('out/404.html'), /noindex/);
+});
+
+test('every case-study picture is available offline', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {
+  const worker = read('out/sw.js');
+  for (const { name } of readdirSync(new URL('../out/projects/', import.meta.url), { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    const html = read(`out/projects/${name}/index.html`);
+    for (const [, file] of html.matchAll(/<img\b[^>]*?\ssrc="\.\.\/\.\.\/(assets\/[^"?]+)/g)) {
+      const small = file.replace(/\.jpg$/, '-800.webp');
+      assert.ok(worker.includes(`./${file}`) || worker.includes(`./${small}`), `${name}: ${file}`);
+    }
+  }
+});
+
+test('MotoPacker is spelled one way and EmailJS is pinned to the tested version', () => {
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  for (const file of [
+    'chat-fallback.js', 'portfolio-knowledge.json', 'sitemap.xml', 'content/page-heads.json',
+    'content/ui-ux-projects.ts', 'content/creative-archive.ts',
+  ]) {
+    assert.doesNotMatch(read(file), /Motopacker|Moto Packer|MotoPackers/, file);
+  }
+  for (const file of ['components/portfolio-interactions.tsx', 'index.html']) {
+    assert.match(read(file), /@emailjs\/browser@5\.0\.3\//, file);
+  }
 });

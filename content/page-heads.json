@@ -62,11 +62,11 @@
       }
     ],
     "styles": [
-      "styles.css?v=7",
-      "assistant.css?v=7",
+      "styles.css?v=8",
+      "assistant.css?v=8",
       "pwa.css?v=2",
       "resume-modal.css?v=3",
-      "faq-navigator.css?v=2",
+      "faq-navigator.css?v=3",
       "robot-stage.css?v=10"
     ],
     "schema": {
@@ -178,6 +178,36 @@
               "@type": "CreativeWork",
               "name": "FyleMyStyle — Fashion & E-Commerce Web Case Study",
               "url": "https://yashbdev.github.io/projects/fyle-my-style/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "HelpElla — Healthcare & Caregiving Case Study",
+              "url": "https://yashbdev.github.io/projects/helpella/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "MotoPacker — Motorcycle Packing App Case Study",
+              "url": "https://yashbdev.github.io/projects/motopacker/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "Free420 — Premium Membership App Case Study",
+              "url": "https://yashbdev.github.io/projects/free420/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "Verde Springs — Premium Water E-commerce Case Study",
+              "url": "https://yashbdev.github.io/projects/verde-springs/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "QuestBoard — Community Marketplace Case Study",
+              "url": "https://yashbdev.github.io/projects/questboard/"
+            },
+            {
+              "@type": "CreativeWork",
+              "name": "Macro Tech Titan (MTT) — Utility & AI App Case Study",
+              "url": "https://yashbdev.github.io/projects/macro-tech-titan/"
             },
             {
               "@type": "CreativeWork",
@@ -300,7 +330,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=4",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -414,7 +444,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=9",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -534,7 +564,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=4",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -649,7 +679,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=8",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -775,7 +805,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=4",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -833,7 +863,7 @@
     "title": "Video Editing & Motion Graphics — Production Portfolio | Yash Bhardwaj",
     "canonical": "https://yashbdev.github.io/projects/video-editing/",
     "meta": {
-      "description": "Video Editing & Motion Graphics by Yash Bhardwaj: Premiere Pro, After Effects, color grading, audio sync, and short-form edits. Still previews live.",
+      "description": "Video Editing & Motion Graphics by Yash Bhardwaj: Premiere Pro and After Effects, color grading, audio sync, motion graphics and short-form edits.",
       "author": "Yash Bhardwaj",
       "robots": "index, follow, max-image-preview:large",
       "og:type": "article",
@@ -889,7 +919,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=6",
+      "../case-study.css?v=14",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -902,11 +932,7 @@
           "headline": "Turning raw footage into compelling visual stories.",
           "description": "Engaging video editing, motion graphics, cinematic color grading, audio synchronization, and social media storytelling built in Adobe Premiere Pro and After Effects.",
           "url": "https://yashbdev.github.io/projects/video-editing/",
-          "image": [
-            "https://yashbdev.github.io/assets/video-editing-hero.jpg",
-            "https://yashbdev.github.io/assets/video-showcase-preview.jpg",
-            "https://yashbdev.github.io/assets/video-before-after.jpg"
-          ],
+          "image": "https://yashbdev.github.io/assets/video-editing-hero.jpg",
           "genre": "Video Production & Creative Editing",
           "keywords": [
             "Yash Bhardwaj",

@@ -5,12 +5,13 @@ import { runInNewContext } from "node:vm";
 import { renderCaseStudy } from "../projects/case-study-render.mjs";
 import type { ProjectSlug } from "./page-heads";
 import { caseStudyProjects, devProjects } from "./dev-projects";
+import { withImageSizes } from "./image-markup";
 import { projectAsset, uiUxProjects, type ProjectImage, type UiUxProject } from "./ui-ux-projects";
 
 /** The parts of the Therapy study that the newer projects share with it. */
 type TemplateStudy = {
   role: string;
-  approach: { pillars: { heading: string }[]; processSteps: { num: string; label: string }[] };
+  approach: { processSteps: { num: string; label: string }[] };
   cta: { heading: string; subheading: string; label: string; href: string };
   reviewSections: { heading: string }[];
 };
@@ -23,9 +24,6 @@ const source = readFileSync(join(process.cwd(), "projects/case-study-data.js"), 
 // the same source, so the rendered content and the interaction settings stay in sync.
 runInNewContext(source, scope, { filename: "projects/case-study-data.js", timeout: 1000 });
 
-/** Shown wherever the text has not been written yet, so nothing is made up. */
-const PENDING = "To be added.";
-
 /**
  * Turn an entry of ui-ux-projects.ts into the same shape as the Therapy case study, so it is
  * rendered by the same template: same sections, in the same order.
@@ -34,12 +32,7 @@ function projectStudy(project: UiUxProject, index: number) {
   const template = scope.window.PORTFOLIO_CASE_STUDIES!.therapy as unknown as TemplateStudy;
   const src = (file: string) => `../../${projectAsset(project.slug, file)}`;
   const logo = src(project.logo.file);
-  // Each image slot falls back to the logo until real artwork is added.
-  const slot = (image: ProjectImage | undefined, pending: string) => ({
-    image: image ? src(image.file) : logo,
-    alt: image?.alt ?? project.logo.alt,
-    caption: image ? image.caption ?? "" : pending,
-  });
+  const slot = ({ file, alt, caption }: ProjectImage) => ({ image: src(file), alt, caption });
   const { hero, wireframes, finalDesign } = project.images;
   const features = project.featureGroups
     ? project.featureGroups.flatMap((group) => group.items.map((title) => ({ title, description: group.title })))
@@ -59,32 +52,30 @@ function projectStudy(project: UiUxProject, index: number) {
     category: project.category,
     role: project.roleSummary ?? template.role,
     ...(project.metaThirdLabel ? { metaThirdLabel: project.metaThirdLabel } : {}),
-    tools: project.tools ?? PENDING,
+    tools: project.tools,
     logo,
     logoAlt: project.logo.alt,
-    heroImage: hero ? src(hero.file) : logo,
-    heroAlt: hero?.alt ?? project.logo.alt,
+    heroImage: src(hero.file),
+    heroAlt: hero.alt,
     overview: project.overview,
-    challenge: project.objective,
+    challenge: project.challenge ?? project.objective,
     solution: project.solution ?? project.cardDescription,
     features,
     approach: {
-      pillars: project.approachPillars ?? template.approach.pillars.map(({ heading }) => ({ heading, text: PENDING })),
+      pillars: project.approachPillars,
       processSteps: template.approach.processSteps,
     },
     wireframes: {
-      badge: wireframes ? "Wireframe Exploration" : "Wireframes to be added",
-      ...slot(wireframes, "Wireframes to be added."),
+      ...slot(wireframes),
     },
-    finalDesign: slot(finalDesign, "Final design screens to be added."),
+    finalDesign: slot(finalDesign),
     ...(project.tryLive ? { tryLive: project.tryLive } : {}),
     cta: template.cta,
     // The template's headings, in its order: role, challenges, decisions, learnings.
     reviewSections: (["role", "challenges", "decisions", "learnings"] as const).map((key, i) => {
       const heading = project.reviewHeadings?.[i] ?? template.reviewSections[i].heading;
-      const items = project.review?.[key];
-      return items ? { heading, items } : { heading, text: PENDING };
-    }).concat((project.extraSections ?? []).map(({ heading, items }) => ({ heading, items }))),
+      return { heading, items: project.review[key] as readonly string[] };
+    }).concat(project.extraSections ?? []),
   };
 }
 
@@ -97,5 +88,5 @@ export function caseStudyMarkup(slug: ProjectSlug) {
   const html = renderCaseStudy(study);
   // A missing field is printed as "undefined" by the template; stop the build instead of publishing it.
   if (/>\s*undefined\s*<|="undefined"/.test(html)) throw new Error(`Case study ${slug} has a missing field`);
-  return html;
+  return withImageSizes(html, slug);
 }

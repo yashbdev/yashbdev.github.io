@@ -1,9 +1,8 @@
 /**
  * Editable content for the Creative Archive section.
  *
- * Presentation lives in components/creative-archive/*. To change copy, order, colours or
- * links, edit this file only. Project links point at the existing case-study pages and are
- * real; descriptions marked `placeholder: true` are temporary and will be replaced later.
+ * Presentation lives in components/creative-archive/*. To change copy, order, colors or
+ * links, edit this file only. A category marked `placeholder: true` stays out of search results.
  */
 
 import { devProjects } from "./dev-projects";
@@ -17,8 +16,6 @@ export type ArchiveProject = {
   href: string;
   /** Visible link text. */
   cta: string;
-  /** Accessible name, kept identical to the original project links. */
-  ariaLabel: string;
   /** Short line under the name on the category page. */
   summary?: string;
   /** Shown on the card instead of the placeholder preview. `src` is relative to the site root. */
@@ -46,12 +43,12 @@ export type ArchiveCategory = {
   number: string;
   title: string;
   subtitle: string;
-  /** Category accent colour (any CSS colour). */
+  /** Category accent color (any CSS color). */
   accent: string;
   icon: ArchiveIcon;
-  /** Short line shown on the card under the heading (editable dummy copy). */
+  /** Short line shown on the card under the heading . */
   blurb: string;
-  /** Focus areas listed in the category view (editable dummy copy). */
+  /** Focus areas listed in the category view . */
   focus: string[];
   /** Introduction shown in the category view. */
   description: string;
@@ -97,14 +94,13 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Mobile apps, web platforms, and digital product experiences designed around clarity and usability.",
     placeholder: false,
     projects: inUiUxOrder([
-      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", ariaLabel: "View Case Study: Therapy", logo: { src: "assets/therapy-logo.png", alt: "THERAPY logo", backdrop: "#070a0f" } },
-      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", ariaLabel: "View Case Study: Apex Agency", logo: { src: "assets/apex-logo.png", alt: "APEX Agency logo", backdrop: "#070a0f" } },
-      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", ariaLabel: "View Case Study: Fyle My Style", logo: { src: "assets/fylemystyle-logo.png", alt: "FyleMyStyle logo", backdrop: "#070a0f" } },
+      { title: "Therapy", href: "projects/therapy/", cta: "Therapy", summary: "Awaken your body, calm your mind.", logo: { src: "assets/therapy-logo.png", alt: "THERAPY logo", backdrop: "#070a0f" } },
+      { title: "APEX Agency", href: "projects/apex-agency/", cta: "APEX Agency", summary: "Building systems and leaders that outlast us.", logo: { src: "assets/apex-logo.png", alt: "APEX Agency logo", backdrop: "#070a0f" } },
+      { title: "FyleMyStyle", href: "projects/fyle-my-style/", cta: "FyleMyStyle", summary: "Style Your World.", logo: { src: "assets/fylemystyle-logo.png", alt: "FyleMyStyle logo", backdrop: "#070a0f" } },
       ...uiUxProjects.map((project) => ({
         title: project.name,
         href: `projects/${project.slug}/`,
         cta: project.name,
-        ariaLabel: `View Case Study: ${project.name}`,
         summary: project.cardDescription,
         logo: { src: projectAsset(project.slug, project.logo.file), alt: project.logo.alt, backdrop: project.logo.backdrop },
       })),
@@ -138,7 +134,7 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Creating meaningful visuals that communicate ideas and strengthen brand identity.",
     placeholder: false,
     projects: [
-      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding", ariaLabel: "View Project: Logo & Brand Identity" },
+      { title: "Logo Design & Branding", href: "projects/logo-design/", cta: "Logo Design & Branding" },
     ],
   },
   {
@@ -149,7 +145,7 @@ export const archiveCategories: ArchiveCategory[] = [
     accent: "#FFB547",
     icon: "video",
     blurb: "Edits and motion that carry a story from start to finish.",
-    focus: ["Editing and pacing", "Motion graphics", "Colour and sound"],
+    focus: ["Editing and pacing", "Motion graphics", "Color and sound"],
     showcase: {
       image: {
         src: "assets/video-editing-showcase.jpg",
@@ -169,7 +165,7 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Transforming raw footage into engaging visual stories through creative editing and motion.",
     placeholder: false,
     projects: [
-      { title: "Video Editing", href: "projects/video-editing/", cta: "Video Editing", ariaLabel: "View Project: Video Editing & Motion Graphics" },
+      { title: "Video Editing", href: "projects/video-editing/", cta: "Video Editing" },
     ],
   },
   {
@@ -196,7 +192,6 @@ export const archiveCategories: ArchiveCategory[] = [
           title: project.name,
           href: `projects/${project.slug}/`,
           cta: project.name,
-          ariaLabel: `View Case Study: ${project.name}`,
           summary: project.cardDescription,
           platform: project.platform,
           logo: { src: projectAsset(project.slug, project.logo.file), alt: project.logo.alt, backdrop: project.logo.backdrop },
@@ -212,7 +207,7 @@ export const archiveCategories: ArchiveCategory[] = [
     description: "Turning creative ideas into functional digital experiences through AI-assisted development.",
     placeholder: false,
     projects: [
-      { title: "Design & Development", href: "projects/design-development/", cta: "Design & Development", ariaLabel: "View Project: Design & Development Workspace" },
+      { title: "Design & Development", href: "projects/design-development/", cta: "Design & Development" },
     ],
   },
 ];

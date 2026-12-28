@@ -23,7 +23,10 @@ export function HomeContent() {
         <section className="intro" aria-labelledby="page-title">
           <div className="hero">
             <div className="hero-panel" aria-hidden="true">
-              <img className="hero-texture" src="assets/hero-texture.png" alt="" />
+              <picture>
+                <source media="(max-width: 700px)" srcSet="assets/hero-texture-small.webp" />
+                <img className="hero-texture" src="assets/hero-texture.webp" alt="" fetchPriority="high" />
+              </picture>
               <img className="hero-glow hero-glow-top" src="assets/hero-glow-top.svg" alt="" />
               <img className="hero-glow hero-glow-bottom" src="assets/hero-glow-bottom.svg" alt="" />
             </div>
@@ -32,8 +35,8 @@ export function HomeContent() {
             <h1 id="page-title">Yash Bhardwaj</h1>
             <img className="hero-orbit" src="assets/hero-orbit.svg" alt="" />
             <img className="hero-star" src="assets/hero-star.svg" alt="" />
-            <img className="hero-designer" src="assets/hero-designer.png" alt="3D illustration representing UI/UX designer Yash Bhardwaj working on digital interfaces" />
-            <img className="hero-planet" src="assets/hero-planet.png" alt="" />
+            <img className="hero-designer" src="assets/hero-designer.webp" width="1024" height="919" fetchPriority="high" alt="3D illustration representing UI/UX designer Yash Bhardwaj working on digital interfaces" />
+            <img className="hero-planet" src="assets/hero-planet.webp" alt="" />
             <div className="hero-tools">
               <p>Design &amp; Creative Tools</p>
               <ul aria-label="Design tools">
@@ -166,26 +169,26 @@ export function HomeContent() {
               </div>
 
               <div className="faq-stage" aria-live="polite">
-                <article className="faq-panel is-active" id="faq-panel-0" role="tabpanel" aria-labelledby="faq-tab-0" data-faq-panel="0">
+                <div className="faq-panel is-active" id="faq-panel-0" role="tabpanel" aria-labelledby="faq-tab-0" data-faq-panel="0">
                   <h3 className="faq-panel-question">What services do you offer?</h3>
                   <p className="faq-panel-answer">I offer UI/UX design, graphic design, video editing, and AI-assisted development, creating visually engaging and user-focused digital experiences.</p>
-                </article>
-                <article className="faq-panel" id="faq-panel-1" role="tabpanel" aria-labelledby="faq-tab-1" aria-hidden="true" data-faq-panel="1">
+                </div>
+                <div className="faq-panel" id="faq-panel-1" role="tabpanel" aria-labelledby="faq-tab-1" aria-hidden="true" data-faq-panel="1">
                   <h3 className="faq-panel-question">How do you start a new project?</h3>
                   <p className="faq-panel-answer">I begin by understanding your goals, target audience, and requirements. Then, I explore creative directions and develop a solution tailored to your needs.</p>
-                </article>
-                <article className="faq-panel" id="faq-panel-2" role="tabpanel" aria-labelledby="faq-tab-2" aria-hidden="true" data-faq-panel="2">
+                </div>
+                <div className="faq-panel" id="faq-panel-2" role="tabpanel" aria-labelledby="faq-tab-2" aria-hidden="true" data-faq-panel="2">
                   <h3 className="faq-panel-question">How long does a project take?</h3>
                   <p className="faq-panel-answer">Project timelines depend on complexity, requirements, and feedback. I establish a clear timeline before starting to ensure a smooth workflow.</p>
-                </article>
-                <article className="faq-panel" id="faq-panel-3" role="tabpanel" aria-labelledby="faq-tab-3" aria-hidden="true" data-faq-panel="3">
+                </div>
+                <div className="faq-panel" id="faq-panel-3" role="tabpanel" aria-labelledby="faq-tab-3" aria-hidden="true" data-faq-panel="3">
                   <h3 className="faq-panel-question">Can you redesign an existing app or website?</h3>
                   <p className="faq-panel-answer">Yes, I can redesign existing digital products to improve usability, visual appeal, accessibility, and overall user experience.</p>
-                </article>
-                <article className="faq-panel" id="faq-panel-4" role="tabpanel" aria-labelledby="faq-tab-4" aria-hidden="true" data-faq-panel="4">
+                </div>
+                <div className="faq-panel" id="faq-panel-4" role="tabpanel" aria-labelledby="faq-tab-4" aria-hidden="true" data-faq-panel="4">
                   <h3 className="faq-panel-question">Do you use AI in your creative and development process?</h3>
                   <p className="faq-panel-answer">Yes, I integrate AI-powered tools into design, video editing, and development workflows to improve efficiency, explore creative possibilities, and build functional digital solutions.</p>
-                </article>
+                </div>
               </div>
 
               <div className="faq-card-footer">
@@ -212,7 +215,7 @@ export function HomeContent() {
         </section>
 
         <section className="section contact" aria-labelledby="contact-title">
-          <div className="contact-robot-stage glass" data-robot-stage="" aria-label="Interactive AI companion showcase">
+          <div className="contact-robot-stage glass" data-robot-stage="" role="group" aria-label="Interactive AI companion showcase">
             <div className="cosmic-space" aria-hidden="true">
               <div className="cosmic-backdrop"></div>
               <div className="cosmic-nebula" data-parallax-layer="nebula"></div>
@@ -281,7 +284,7 @@ export function HomeContent() {
           </div>
           <div className="contact-content">
             <h2 id="contact-title">Let’s work <span className="accent">together</span></h2>
-            <p>Have a Project in Mind? Send me a Message.</p>
+            <p>Have a project in mind? Send me a message.</p>
             <form className="contact-form" aria-describedby="form-status" noValidate>
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="website-honeypot">Leave this field empty</label>

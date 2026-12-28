@@ -9,13 +9,12 @@ export const portfolioViewport: Viewport = {
 
 type DocumentProps = Readonly<{
   children: ReactNode;
-  caseStudy?: boolean;
   theme?: "gold";
 }>;
 
-export function DocumentShell({ children, caseStudy, theme }: DocumentProps) {
+export function DocumentShell({ children, theme }: DocumentProps) {
   return (
-    <html lang="en" className={caseStudy ? "is-entering" : undefined} data-theme={theme}>
+    <html lang="en" data-theme={theme}>
       <body>{children}</body>
     </html>
   );

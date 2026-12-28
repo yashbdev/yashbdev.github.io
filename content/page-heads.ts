@@ -11,12 +11,10 @@ function briefHead(project: UiUxProject) {
   const url = `${SITE}projects/${project.slug}/`;
   const title = `${project.name} — ${project.discipline ?? "UI/UX"} Case Study | Yash Bhardwaj`;
   const description = project.metaDescription ?? project.cardDescription;
-  const hero = project.images.hero;
-  const ogFile = hero?.file ?? project.logo.file;
-  const ogAlt = hero?.alt ?? project.logo.alt;
+  const { file: ogFile, alt: ogAlt } = project.images.hero;
   const ogIsDev = project.slug === "vionix" || project.slug === "chronoville";
-  const ogWidth = hero ? "1672" : undefined;
-  const ogHeight = hero ? (ogIsDev ? "1254" : "941") : undefined;
+  const ogWidth = "1672";
+  const ogHeight = ogIsDev ? "1254" : "941";
   const image = `${SITE}${projectAsset(project.slug, ogFile)}`;
   return {
     title,
@@ -25,7 +23,7 @@ function briefHead(project: UiUxProject) {
       description,
       author: "Yash Bhardwaj",
       // Pages stay out of search results until marked `indexable` (content and artwork complete).
-      robots: project.indexable ? "index, follow" : "noindex, follow",
+      robots: project.indexable ? "index, follow, max-image-preview:large" : "noindex, follow",
       "og:site_name": template.meta["og:site_name"],
       "og:locale": template.meta["og:locale"],
       "og:title": title,
@@ -33,7 +31,7 @@ function briefHead(project: UiUxProject) {
       "og:url": url,
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": ogFile.endsWith(".jpg") ? "image/jpeg" : ogFile.endsWith(".png") ? "image/png" : "image/webp",
+      "og:image:type": "image/jpeg",
       "og:image:width": ogWidth,
       "og:image:height": ogHeight,
       "og:image:alt": ogAlt,
@@ -43,15 +41,30 @@ function briefHead(project: UiUxProject) {
       "twitter:image:alt": ogAlt,
     },
     links: template.links,
-    // A newer stylesheet version, so a cached copy without the logo rules is not reused.
-    styles: ["../case-study.css?v=13", "../../pwa.css?v=2"],
+    styles: ["../case-study.css?v=14", "../../pwa.css?v=2"],
     schema: {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      name: project.name,
-      description,
-      url,
-      author: { "@type": "Person", name: "Yash Bhardwaj", url: SITE },
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": `${url}#case-study`,
+          name: `${project.name} — ${project.category} Case Study`,
+          headline: project.heroTitle,
+          description,
+          url,
+          image,
+          genre: project.category,
+          author: { "@type": "Person", "@id": `${SITE}#person`, name: "Yash Bhardwaj", url: SITE },
+          isPartOf: { "@type": "WebSite", "@id": `${SITE}#website`, url: SITE },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Yash Bhardwaj Portfolio", item: SITE },
+            { "@type": "ListItem", position: 2, name: `${project.name} Case Study`, item: url },
+          ],
+        },
+      ],
     },
   };
 }

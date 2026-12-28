@@ -4,7 +4,7 @@
  * template as the UI/UX projects but are kept out of `uiUxProjects`, which lists the UI/UX
  * category cards.
  *
- * Only facts supplied by the project owner are written here. Anything else reads "To be added."
+ * Only facts supplied by the project owner are written here.
  */
 import { uiUxProjects, type UiUxProject } from "./ui-ux-projects";
 
@@ -32,6 +32,7 @@ export const devProjects = [
     heroTitle: "Beyond Imagination.",
     overview: "VIONIX is an all-in-one AI-powered personal assistant designed for Android and iOS. It combines conversational intelligence, voice interaction, image generation, visual understanding, document intelligence, and everyday productivity tools into a unified mobile experience.",
     objective: "Building a cross-platform AI assistant within a short development timeline: 4 days of initial development, as a solo project.",
+    solution: "One Flutter app for Android and iOS that unifies conversational AI, voice interaction and document intelligence around a glowing AI orb, on a modular backend built for future features.",
     roleSummary: "Product Concept, UI/UX Design & AI-Assisted Development",
     metaThirdLabel: "TOOLS & TECHNOLOGIES",
     tools: "Flutter, Dart, Node.js, PostgreSQL, Cloudflare Workers AI, Figma, Claude Code, OpenAI Codex",

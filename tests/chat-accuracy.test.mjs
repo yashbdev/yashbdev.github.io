@@ -12,7 +12,7 @@ test('portfolio-knowledge.json includes all 14 projects with clean links', () =>
   assert.equal(knowledge.projects.length, 14);
   for (const required of [
     'Therapy', 'Apex Agency', 'FyleMyStyle',
-    'HelpElla', 'Motopacker', 'Free420', 'Verde Springs', 'QuestBoard', 'Macro Tech Titan (MTT)',
+    'HelpElla', 'MotoPacker', 'Free420', 'Verde Springs', 'QuestBoard', 'Macro Tech Titan (MTT)',
     'Logo & Brand Identity', 'Video Editing & Motion Graphics', 'Design & Development Workspace',
     'VIONIX', 'CHRONOVILLE',
   ]) {
@@ -78,7 +78,7 @@ test('chat-fallback.js answers project-specific tool questions and all 6 newer U
 
   for (const [query, expected] of [
     ['Tell me about HelpElla', 'HelpElla'],
-    ['What is Motopacker?', 'Motopacker'],
+    ['What is MotoPacker?', 'MotoPacker'],
     ['Show me Free420', 'Free420'],
     ['Tell me about Verde Springs', 'Verde Springs'],
     ['What is QuestBoard?', 'QuestBoard'],
@@ -133,4 +133,26 @@ test('Gemini is always told to state the VIONIX and CHRONOVILLE status', async (
   assert.match(instructions, /mentions VIONIX or CHRONOVILLE, always state its current status/);
   assert.match(instructions, /VIONIX is under development and testing and is not publicly released/);
   assert.match(instructions, /CHRONOVILLE is under active development, with its public demo coming soon/);
+});
+
+test('every offline answer about VIONIX and CHRONOVILLE states its development status', () => {
+  const questions = (name) => [
+    `What is ${name}?`, `Which tools does ${name} use?`, `What features does ${name} have?`,
+    `What was your role on ${name}?`, `What is the status of ${name}?`, `Is there a live demo of ${name}?`,
+    `${name} kya hai?`, `${name} ke tools kya hain?`, `${name} ke features kya hain?`, `${name} mein tumhara role kya tha?`,
+    `${name} क्या है?`, `${name} के टूल्स क्या हैं?`, `${name} के फीचर क्या हैं?`, `${name} में आपकी भूमिका क्या थी?`,
+  ];
+  for (const question of questions('VIONIX')) {
+    const { reply } = portfolioFallback(question, knowledge);
+    assert.match(reply, /VIONIX/, question);
+    assert.match(reply, /active development|under development|सक्रिय विकास|डेवलपमेंट/i, `${question} -> ${reply}`);
+    assert.match(reply, /test|टेस्ट/i, `${question} -> ${reply}`);
+  }
+  for (const question of questions('CHRONOVILLE')) {
+    const { reply } = portfolioFallback(question, knowledge);
+    assert.match(reply, /CHRONOVILLE/, question);
+    assert.match(reply, /under active development|active development|सक्रिय विकास/i, `${question} -> ${reply}`);
+    assert.match(reply, /coming soon/i, `${question} -> ${reply}`);
+    assert.doesNotMatch(reply, /localhost|\d+\/12/i, question);
+  }
 });
