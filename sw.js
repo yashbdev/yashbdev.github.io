@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v63';
+const CACHE_VERSION = 'yb-portfolio-next-v64';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,22 +6,22 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_buildManifest.js",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_clientMiddlewareManifest.js",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_ssgManifest.js",
   "./_next/static/chunks/02kp71xic2m76.js",
   "./_next/static/chunks/0cz1d0mv5g_q7.js",
   "./_next/static/chunks/0szbmmdqj8-q2.js",
   "./_next/static/chunks/12zzghlqdi8c5.js",
   "./_next/static/chunks/13u0i7zp4cn9u.js",
   "./_next/static/chunks/29fxa1gbpd88_.js",
-  "./_next/static/chunks/2zwjm-2y54omt.js",
+  "./_next/static/chunks/2pem48im49f8t.js",
   "./_next/static/chunks/38szjmn1dn67q.css",
   "./_next/static/chunks/3ecpogktuq5yl.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
   "./_next/static/chunks/41uk0p_stmmti.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-  "./_next/static/fFYz87UA9SdHwhof7tIvt/_buildManifest.js",
-  "./_next/static/fFYz87UA9SdHwhof7tIvt/_clientMiddlewareManifest.js",
-  "./_next/static/fFYz87UA9SdHwhof7tIvt/_ssgManifest.js",
   "./_not-found/__next._not-found.__PAGE__.txt",
   "./_not-found/__next._tree.txt",
   "./_not-found/index.txt",
@@ -348,8 +348,8 @@ async function handleStaticAsset(request) {
   const targetCacheName = reqUrl.pathname.includes('/assets/') ? ASSET_CACHE : CORE_CACHE;
   const cache = await caches.open(targetCacheName);
 
-  // A new versioned script, stylesheet or résumé must never resolve to an older cached version.
-  const isVersionedAsset = Boolean(reqUrl.search) && /\.(?:js|css|pdf)$/.test(reqUrl.pathname);
+  // A new versioned script or stylesheet must never resolve to an older cached version.
+  const isVersionedAsset = Boolean(reqUrl.search) && (reqUrl.pathname.endsWith('.js') || reqUrl.pathname.endsWith('.css'));
   const cached = (await cache.match(request)) || (isVersionedAsset
     ? undefined
     : await cache.match(request, { ignoreSearch: true }));

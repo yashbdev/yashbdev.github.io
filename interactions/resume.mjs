@@ -1,6 +1,6 @@
 export function mountResume(scope) {
   const { listen, setTimeout, clearTimeout, requestAnimationFrame, signal, onDispose } = scope;
-  const RESUME_PDF_URL = '/assets/Yash-Bhardwaj-Resume-2026.pdf?v=2';
+  const RESUME_PDF_URL = '/assets/Yash-Bhardwaj-Resume-2026.pdf';
   const RESUME_FILENAME = 'Yash-Bhardwaj-Resume-2026.pdf';
   const PDFJS_MODULE_URL = '/assets/pdfjs/pdf.min.mjs';
   const PDFJS_WORKER_URL = '/assets/pdfjs/pdf.worker.min.mjs';
@@ -131,18 +131,8 @@ export function mountResume(scope) {
     return dialog;
   }
 
-  // Right after an update, the outgoing service worker can still hold the previous résumé under the plain address.
-  async function forgetPreviousResume() {
-    try {
-      const names = (await caches.keys()).filter((name) => name.startsWith('yb-portfolio'));
-      await Promise.all(names.map(async (name) => (await caches.open(name)).delete(RESUME_PDF_URL.split('?')[0])));
-    } catch {
-      // No cache storage here, so there is no old copy either.
-    }
-  }
-
   async function getPdfBytes() {
-    pdfBytesPromise ??= forgetPreviousResume().then(() => fetch(RESUME_PDF_URL, { signal })).then((response) => {
+    pdfBytesPromise ??= fetch(RESUME_PDF_URL, { signal }).then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.arrayBuffer();
     }).catch((error) => {
