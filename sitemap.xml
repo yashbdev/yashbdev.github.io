@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://yashbdev.github.io/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -124,16 +124,40 @@
     </image:image>
   </url>
   <url>
+    <loc>https://yashbdev.github.io/archive/ui-ux/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashbdev.github.io/archive/graphic/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashbdev.github.io/archive/video/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashbdev.github.io/archive/development/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://yashbdev.github.io/projects/vionix/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/vionix/logo.png</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/projects/vionix/logo.jpg</image:loc>
       <image:title>VIONIX — AI Personal Assistant logo</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/vionix/header.png</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/projects/vionix/header.jpg</image:loc>
       <image:title>VIONIX app showcase</image:title>
     </image:image>
   </url>
@@ -147,7 +171,7 @@
       <image:title>CHRONOVILLE — AI Life Simulator logo</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://yashbdev.github.io/assets/projects/chronoville/header.png</image:loc>
+      <image:loc>https://yashbdev.github.io/assets/projects/chronoville/header.jpg</image:loc>
       <image:title>CHRONOVILLE showcase</image:title>
     </image:image>
   </url>

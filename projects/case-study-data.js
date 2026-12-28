@@ -1,7 +1,7 @@
 window.PORTFOLIO_CASE_STUDIES = {
   'design-development': {
     layout: 'dev',
-    indexLabel: 'FEATURED PROJECT / 03',
+    indexLabel: 'AI DEVELOPMENT / 01',
     title: 'Design & Development Workspace',
     tagline: 'Bridging creative design and functional digital experiences through AI-assisted development.',
     category: 'Design & AI-Assisted Development',
@@ -182,7 +182,7 @@ window.PORTFOLIO_CASE_STUDIES = {
   },
   'video-editing': {
     layout: 'video',
-    indexLabel: 'FEATURED PROJECT / 02',
+    indexLabel: 'VIDEO EDITING / 01',
     title: 'Video Editing & Motion Graphics',
     tagline: 'Turning raw footage into compelling visual stories.',
     category: 'Video Production & Creative Editing',
@@ -258,18 +258,18 @@ window.PORTFOLIO_CASE_STUDIES = {
         num: '05',
         heading: "Video Showcase Preview · Still Preview",
         supportingText:
-          "Visual presentation board. Open the image to inspect composition and visual tone. Playable footage is pending.",
+          "A still presentation board of five edit styles. Open the image for a closer look at composition and visual tone.",
         image: '../../assets/video-showcase-preview.jpg',
         alt: 'Video Showcase visual board presenting Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit thumbnails',
         modalTitle: 'Video Showcase Preview',
         caption:
-          'Visual project showcase preview; playable video streams will appear once final exported video files are uploaded.',
+          'Still showcase board: Spiritual Story Edit, Horror Story Edit, Emotional Short, Motivational Edit, and Cinematic Travel Edit.',
       },
       {
         num: '06',
         heading: "Color Grading & Post-Production Transformation · Still Preview",
         supportingText:
-          "Visual presentation board. Open the image to inspect composition and visual tone. Playable footage is pending.",
+          "A still before-and-after board. Open the image for a closer look at the change in color, contrast, and tone.",
         image: '../../assets/video-before-after.jpg',
         alt: 'Before and After post-production comparison board illustrating flat raw footage transformed with warm cinematic color grading, contrast, and audio polish',
         modalTitle: 'Before & After Color Grade Preview',
@@ -285,18 +285,18 @@ window.PORTFOLIO_CASE_STUDIES = {
     },
     reviewSections: [
       {
-        "heading": "Available Samples",
-        "text": "The boards below are still visual previews. Playable video integration is pending an approved exported sample."
+        "heading": "About These Previews",
+        "text": "The boards on this page are still images. They show composition, color direction, and visual tone."
       },
       {
         "heading": "Editing Decisions",
-        "text": "Shot selection and sequence establish the story. Motion graphics explain or emphasize an idea; transitions connect shots. Color correction balances exposure before grading creates a consistent tone. Audio synchronization aligns speech, cuts, and music. These skills need a playable sample for evaluation."
+        "text": "Shot selection and sequence establish the story. Motion graphics explain or emphasize an idea; transitions connect shots. Color correction balances exposure before grading creates a consistent tone. Audio synchronization aligns speech, cuts, and music."
       }
     ],
   },
   'logo-design': {
     layout: 'branding',
-    indexLabel: 'FEATURED PROJECT / 01',
+    indexLabel: 'GRAPHIC DESIGN / 01',
     title: 'Logo & Brand Identity',
     tagline: 'Transforming ideas into distinctive and memorable visual identities.',
     category: 'Graphic Design & Branding',
@@ -407,12 +407,12 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Applications & Scope",
-        "text": "The application board places the marks on apparel packaging, stationery, pet-care packaging, and awards. These are conceptual mockups. Client commissioning, production use, and QR scanning behavior require verification."
+        "text": "The application board places the marks on apparel packaging, stationery, pet-care packaging, and awards. These are conceptual mockups."
       }
     ],
   },
   therapy: {
-    indexLabel: 'FEATURED PROJECT / 01',
+    indexLabel: 'UI/UX CASE STUDY / 01',
     title: 'THERAPY',
     tagline: 'Awaken your body, calm your mind.',
     category: 'Health & Wellness Mobile App',
@@ -484,7 +484,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       ],
     },
     wireframes: {
-      badge: 'Reconstructed Wireframes · Visual Exploration (Not Original Research Artifacts)',
+      badge: 'Reconstructed Wireframes · Visual Exploration',
       image: '../../assets/therapy-wireframes.jpg',
       alt: 'Reconstructed low-fidelity wireframe exploration for THERAPY showing Dashboard, Stress Response & Coping prompt, two-week summary, and Body Impact layout structure',
       caption:
@@ -505,7 +505,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     reviewSections: [
       {
         "heading": "My Role & Responsibilities",
-        "text": "UI/UX Designer. The portfolio shows dashboard composition, the Stress Response & Coping screens, and Body Impact Explorer. Detailed ownership of research and delivery remains to be documented."
+        "text": "UI/UX Designer. The portfolio shows dashboard composition, the Stress Response & Coping screens, and Body Impact Explorer."
       },
       {
         "heading": "Design Challenges",
@@ -517,12 +517,12 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Key Learnings",
-        "text": "Metric labels and time frames carry meaning alongside color. A useful next evaluation would ask visitors to explain a reading and find the next question. Medical validation and usability results are unverified."
+        "text": "Metric labels and time frames carry meaning alongside color. A useful next evaluation would ask visitors to explain a reading and find the next question. The screens present a design case study and are not medical advice."
       }
     ],
   },
   'apex-agency': {
-    indexLabel: 'FEATURED PROJECT / 02',
+    indexLabel: 'UI/UX CASE STUDY / 02',
     title: 'APEX AGENCY',
     tagline: 'Building systems and leaders that outlast us.',
     category: 'Agency Performance & Leadership App',
@@ -594,7 +594,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       ],
     },
     wireframes: {
-      badge: 'Reconstructed Wireframes · Visual Exploration (Not Original Research Artifacts)',
+      badge: 'Reconstructed Wireframes · Visual Exploration',
       image: '../../assets/apex-wireframes.jpg',
       alt: 'Reconstructed low-fidelity wireframe exploration for APEX Agency showing dashboard chart, navigation drawer, leaderboard podium, and market breakdown table',
       caption:
@@ -615,7 +615,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     reviewSections: [
       {
         "heading": "My Role & Responsibilities",
-        "text": "UI/UX Designer. Presented work includes dashboard hierarchy, a market table, navigation drawer, and leaderboard composition. Specific team responsibilities require confirmation."
+        "text": "UI/UX Designer. Presented work includes dashboard hierarchy, a market table, navigation drawer, and leaderboard composition."
       },
       {
         "heading": "Project Objectives & Challenges",
@@ -627,12 +627,12 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Key Learnings",
-        "text": "A trophy establishes emphasis; names, ranks, and amounts explain the comparison. All displayed figures and names are illustrative. Production data connections and business results are unverified."
+        "text": "A trophy establishes emphasis; names, ranks, and amounts explain the comparison. All displayed figures and names are illustrative."
       }
     ],
   },
   'fyle-my-style': {
-    indexLabel: 'FEATURED PROJECT / 03',
+    indexLabel: 'UI/UX CASE STUDY / 03',
     title: 'FYLEMYSTYLE',
     tagline: 'Style Your World.',
     category: 'Fashion, Lifestyle & E-Commerce Web Platform',
@@ -704,7 +704,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       ],
     },
     wireframes: {
-      badge: 'Reconstructed Wireframes · Visual Exploration (Not Original Research Artifacts)',
+      badge: 'Reconstructed Wireframes · Visual Exploration',
       image: '../../assets/fylemystyle-wireframes.jpg',
       alt: 'Reconstructed desktop wireframe exploration for FyleMyStyle showing Shop navigation with dropdown, Style Your World landing layout, and Shop by Categories grid',
       caption:
@@ -725,7 +725,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     reviewSections: [
       {
         "heading": "My Role & Responsibilities",
-        "text": "UI/UX Designer. The displayed work covers the landing page, Shop header and account dropdown, and category directory. The original brief and detailed ownership require confirmation."
+        "text": "UI/UX Designer. The displayed work covers the landing page, Shop header and account dropdown, and category directory."
       },
       {
         "heading": "Design Objectives",
@@ -737,7 +737,7 @@ window.PORTFOLIO_CASE_STUDIES = {
       },
       {
         "heading": "Key Learnings",
-        "text": "The introduction and directory need different reading speeds. Inspect the original composite using Fullscreen Preview and zoom. The available 1024-pixel image limits how much fine text can be recovered."
+        "text": "The introduction and directory need different reading speeds: the hero sets the visual direction, while repeated category tiles support quick scanning."
       }
     ],
   },
