@@ -19,7 +19,7 @@ export const devProjects = [
     cardDescription: "AI-Powered Personal Assistant",
     heroTitle: "Beyond Imagination.",
     overview: "VIONIX is an all-in-one AI-powered personal assistant designed for Android and iOS. It combines conversational intelligence, voice interaction, image generation, visual understanding, document intelligence, and everyday productivity tools into a unified mobile experience.",
-    objective: "To be added.",
+    objective: "Building a cross-platform AI assistant within a short development timeline: 4 days of initial development, as a solo project.",
     roleSummary: "Product Concept, UI/UX Design & AI-Assisted Development",
     metaThirdLabel: "TOOLS & TECHNOLOGIES",
     tools: "Flutter, Dart, Node.js, PostgreSQL, Cloudflare Workers AI, Figma, Claude Code, OpenAI Codex",
@@ -35,7 +35,35 @@ export const devProjects = [
       "AI Memory, Chat History & Account Sync",
     ],
     reviewHeadings: ["My Role & Responsibilities", "Development Challenges", "Design & Development Decisions", "Key Learnings"],
+    approachPillars: [
+      { heading: "Design-First Workflow", text: "A design-first development workflow that combines intuitive interface design with AI-assisted engineering." },
+      { heading: "Prototyping & Integration", text: "Functional prototyping and API integration to turn the design into a working application." },
+      { heading: "Iterative Testing", text: "Iterative testing and refinement throughout development." },
+    ],
     review: {
+      challenges: [
+        "Building a cross-platform AI assistant within a short development timeline.",
+        "Voice response latency.",
+        "Scanned document processing.",
+        "Backend connectivity.",
+        "Authentication and account data isolation.",
+        "Consistent performance across Android and iOS.",
+      ],
+      decisions: [
+        "Created a distinctive glowing AI orb as the central visual identity.",
+        "Used Flutter for cross-platform mobile development.",
+        "Integrated conversational AI, voice interaction and document intelligence into a unified experience.",
+        "Used a modular backend architecture to support future feature expansion.",
+        "Refined functionality through iterative debugging and testing.",
+      ],
+      learnings: [
+        "Cross-platform application development.",
+        "AI model and backend API integration.",
+        "Voice interaction and OCR implementation.",
+        "Authentication and account data security.",
+        "Debugging, automated testing and release builds.",
+        "Transforming design concepts into functional applications using AI-assisted development.",
+      ],
       role: [
         "Product Concept & Strategy",
         "UI/UX Design",
@@ -46,9 +74,18 @@ export const devProjects = [
     },
     extraSections: [
       {
+        heading: "Project Details",
+        items: [
+          "Project type: Personal AI Development Project.",
+          "Platform: Android & iOS.",
+          "Project duration: 4 days (initial development).",
+          "Team size: solo / independent.",
+          "Development method: AI-assisted development.",
+        ],
+      },
+      {
         heading: "Project Status & Upcoming Features",
         items: [
-          "Project type: Personal AI Development Project, for Android and iOS.",
           "Status: Active development and testing. Full real-device validation of the latest build is still pending.",
           "VIONIX is not publicly released and is not presented as production-ready.",
           "Upcoming, not yet implemented: AI Video Generation.",

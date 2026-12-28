@@ -40,6 +40,8 @@ export type UiUxProject = {
   reviewHeadings?: [string, string, string, string];
   /** Marks every feature card; use to separate implemented work from planned work. */
   featureLabel?: string;
+  /** Text for the three Design Approach cards, replacing the "To be added." placeholders. */
+  approachPillars?: { heading: string; text: string }[];
   /** Extra closing sections, shown after the four standard ones. */
   extraSections?: { heading: string; items: string[] }[];
   images: {

@@ -63,7 +63,7 @@ function projectStudy(project: UiUxProject, index: number) {
     solution: project.cardDescription,
     features,
     approach: {
-      pillars: template.approach.pillars.map(({ heading }) => ({ heading, text: PENDING })),
+      pillars: project.approachPillars ?? template.approach.pillars.map(({ heading }) => ({ heading, text: PENDING })),
       processSteps: template.approach.processSteps,
     },
     wireframes: {
