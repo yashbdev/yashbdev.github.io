@@ -54,9 +54,9 @@ const PROJECT_SUMMARIES = {
     hinglish: 'HelpElla ek two-sided caregiving UI/UX case study hai jo families ko independent caregivers se jodti hai.',
   },
   motopacker: {
-    en: 'Motopacker is a motorcycle trip-packing UI/UX case study covering custom gear lists, weight and volume calculation, and community loadouts.',
-    hi: 'Motopacker मोटरसाइकिल ट्रिप पैकिंग का UI/UX केस स्टडी है, जिसमें गियर लिस्ट, वज़न और वॉल्यूम कैलकुलेशन शामिल हैं।',
-    hinglish: 'Motopacker motorcycle packing app ka UI/UX case study hai jisme gear lists, weight aur volume calculation hain.',
+    en: 'MotoPacker is a motorcycle trip-packing UI/UX case study covering custom gear lists, weight and volume calculation, and community loadouts.',
+    hi: 'MotoPacker मोटरसाइकिल ट्रिप पैकिंग का UI/UX केस स्टडी है, जिसमें गियर लिस्ट, वज़न और वॉल्यूम कैलकुलेशन शामिल हैं।',
+    hinglish: 'MotoPacker motorcycle packing app ka UI/UX case study hai jisme gear lists, weight aur volume calculation hain.',
   },
   free420: {
     en: 'Free420 is a lifestyle membership and loyalty UI/UX case study organizing member rewards, monthly points, limited drops, and Golden Ticket benefits.',
@@ -92,6 +92,20 @@ const PROJECT_SUMMARIES = {
     en: 'Design & Development Workspace highlights how Yash combines 5+ years of design experience with newer AI-assisted web development skills.',
     hi: 'Design & Development Workspace दिखाता है कि यश 5+ साल के डिज़ाइन अनुभव को AI-assisted web development के साथ कैसे जोड़ते हैं।',
     hinglish: 'Design & Development Workspace dikhata hai ki Yash 5+ saal ke design experience ko AI-assisted web development ke saath kaise combine karte hain.',
+  },
+};
+
+// Added to every answer about an unfinished project that does not already say so.
+const STATUS_NOTES = {
+  vionix: {
+    en: 'VIONIX is in active development and testing and is not publicly released yet.',
+    hi: 'VIONIX अभी सक्रिय विकास और टेस्टिंग में है और पब्लिक रिलीज़ नहीं हुआ है।',
+    hinglish: 'VIONIX abhi active development aur testing mein hai aur publicly released nahi hai.',
+  },
+  chronoville: {
+    en: 'CHRONOVILLE is under active development, and its live demo is coming soon.',
+    hi: 'CHRONOVILLE अभी सक्रिय विकास में है और इसका लाइव डेमो Coming Soon है।',
+    hinglish: 'CHRONOVILLE abhi active development mein hai aur iska live demo coming soon hai.',
   },
 };
 
@@ -167,8 +181,10 @@ function findProjects(q, projects, namePatterns) {
   return { hits: hits.sort((a, b) => a.index - b.index), rest };
 }
 
-function describeProject({ project, slug }, aspect, lang, text) {
+function describeProject({ project, slug }, aspect, lang, translate) {
   const { name } = project;
+  const note = STATUS_NOTES[slug]?.[lang];
+  const text = (...replies) => [translate(...replies), note].filter(Boolean).join(' ');
   if (aspect === 'tools') {
     if (!project.tools?.length) {
       return text(`The portfolio doesn't list the tools used for ${name}.`,
@@ -194,9 +210,9 @@ function describeProject({ project, slug }, aspect, lang, text) {
     }
     if (project.describedFeatures) {
       const described = project.describedFeatures.join(', ');
-      return text(`${name} is being built around: ${described}. It is under active development, so some of these may be unfinished.`,
-        `${name} इन फ़ीचर पर बन रहा है: ${described}। यह अभी Under Active Development है, इसलिए कुछ अधूरे हो सकते हैं।`,
-        `${name} in features par ban raha hai: ${described}. Abhi Under Active Development hai, isliye kuch unfinished ho sakte hain.`);
+      return text(`${name} is being built around: ${described}. Some of these may be unfinished.`,
+        `${name} इन फ़ीचर पर बन रहा है: ${described}। इनमें से कुछ अभी अधूरे हो सकते हैं।`,
+        `${name} in features par ban raha hai: ${described}. Inme se kuch abhi unfinished ho sakte hain.`);
     }
     return `${name}: ${project.description}`;
   }
@@ -275,9 +291,9 @@ export function portfolioFallback(question, knowledge) {
 
   if (/\b(coding|developer|development|programming|react|javascript|vibe)\b|कोडिंग|डेवलपमेंट/.test(q) && !/\bprojects?\b/.test(q)) {
     return answer(text(
-      `Yash’s ${owner.professionalDesignExperience} of professional experience are in design. Yash is expanding into AI-assisted web development, HTML, CSS, JavaScript, and React through hands-on projects like VIONIX and CHRONOVILLE.`,
-      `यश का ${years} साल का पेशेवर अनुभव डिज़ाइन में है। वे VIONIX और CHRONOVILLE जैसे प्रोजेक्ट्स के ज़रिए AI-assisted development सीख रहे हैं।`,
-      `Yash ka ${years} saal ka professional experience design mein hai. Woh VIONIX aur CHRONOVILLE jaise projects se AI-assisted development seekh rahe hain.`));
+      `Yash’s ${owner.professionalDesignExperience} of professional experience are in design. Yash is expanding into AI-assisted web development, HTML, CSS, JavaScript, and React through hands-on projects still in development, such as VIONIX and CHRONOVILLE.`,
+      `यश का ${years} साल का पेशेवर अनुभव डिज़ाइन में है। वे VIONIX और CHRONOVILLE जैसे सक्रिय विकास वाले प्रोजेक्ट्स के ज़रिए AI-assisted development सीख रहे हैं।`,
+      `Yash ka ${years} saal ka professional experience design mein hai. Woh VIONIX aur CHRONOVILLE jaise projects (abhi active development mein) se AI-assisted development seekh rahe hain.`));
   }
 
   if (EXPERIENCE.test(q)) {
@@ -330,9 +346,9 @@ export function portfolioFallback(question, knowledge) {
 
   if (/\bmobile\s*apps?\b/.test(q)) {
     return answer(text(
-      'Mobile app work includes VIONIX (an Android & iOS AI assistant in active development) and UI/UX case studies for Therapy, Apex Agency, Motopacker, QuestBoard, and Macro Tech Titan (MTT).',
-      'मोबाइल ऐप प्रोजेक्ट्स में VIONIX (Android व iOS, सक्रिय विकास) और Therapy, Apex Agency, Motopacker, QuestBoard व MTT के UI/UX केस स्टडी शामिल हैं।',
-      'Mobile app projects mein VIONIX (Android & iOS, active development) aur Therapy, Apex Agency, Motopacker, QuestBoard aur MTT ke UI/UX case studies shaamil hain.'), 'explore-work');
+      'Mobile app work includes VIONIX (an Android & iOS AI assistant in active development) and UI/UX case studies for Therapy, Apex Agency, MotoPacker, QuestBoard, and Macro Tech Titan (MTT).',
+      'मोबाइल ऐप प्रोजेक्ट्स में VIONIX (Android व iOS, सक्रिय विकास) और Therapy, Apex Agency, MotoPacker, QuestBoard व MTT के UI/UX केस स्टडी शामिल हैं।',
+      'Mobile app projects mein VIONIX (Android & iOS, active development) aur Therapy, Apex Agency, MotoPacker, QuestBoard aur MTT ke UI/UX case studies shaamil hain.'), 'explore-work');
   }
   if (/\be[ -]?commerce\b/.test(q)) {
     return answer(text(
@@ -348,9 +364,9 @@ export function portfolioFallback(question, knowledge) {
   }
   if (/\b(projects?|case stud(?:y|ies)|portfolio)\b|प्रोजेक्ट/.test(q)) {
     return answer(text(
-      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, Motopacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing, the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
-      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing, Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE) शामिल हैं।',
-      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing, Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE) shaamil hain.'), 'explore-work');
+      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, MotoPacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing, the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
+      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing, Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE, सक्रिय विकास में) शामिल हैं।',
+      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing, Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE, abhi active development mein) shaamil hain.'), 'explore-work');
   }
   if (/\b(who is yash|about yash|yash kaun)\b|यश कौन/.test(q)) {
     return answer(text(

@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: Lato;
-  src: url("assets/lato-medium.ttf") format("truetype");
+  src: url("assets/lato-medium.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -1043,6 +1043,9 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 .footer-links a {
+  /* Taller touch area without moving anything. */
+  padding-block: 11px;
+  margin-block: -11px;
   color: #cfdbe8;
   text-decoration: none;
   transition: color 180ms var(--motion-ease);

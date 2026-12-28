@@ -1,16 +1,15 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/3m1ey3ae31zl2.js"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-6:I[22016,["$2"],""]
-d:I[97367,["$2"],"OutletBoundary"]
-e:"$Sreact.suspense"
-10:"ViewportBoundary"
-11:I[97367,["$2"],"$10"]
-13:"MetadataBoundary"
-14:I[97367,["$2"],"$13"]
-16:I[68027,[],"default",1]
-5:T708,
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,[],"default",1]
+5:T78c,
         *, *::before, *::after { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; min-height: 100vh; background: #111111; color: #eef3f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { display: grid; place-items: center; padding: 24px; background-image: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.14), transparent 52%); }
@@ -19,23 +18,24 @@ e:"$Sreact.suspense"
         h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 28px); font-weight: 600; color: #ffffff; }
         p { margin: 0 0 28px; color: #b5c3d3; font-size: 16px; line-height: 1.6; }
         .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .nf-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
+        .nf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
         .nf-btn:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
         .nf-primary { background: linear-gradient(90deg, #2ab7ff, #00e5ff); color: #061018; }
         .nf-primary:hover { transform: translateY(-1px); }
         .nf-secondary { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #eef3f9; }
         .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
-      7:X
-b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lc",[["$","script","script-0",{"src":"/_next/static/chunks/0t0jo69bb-kz1.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/25hzift9yf08h.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
-9:[["children",{"s":{"n":"slug","t":"d","k":"macro-tech-titan","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$La"]}],"p":false,"v":null},"c":"$Qb"}]]
-8:[["children",{"s":"projects","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q9"}]]
-0:{"P":null,"c":["","projects","macro-tech-titan",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","$L6",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","$L6",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jVbjUXS_RjpaOpW4P1DFg"}
-:HL["../case-study.css?v=13","style"]
+        @media (prefers-reduced-motion: reduce) { .nf-btn, .nf-btn:hover { transition: none; transform: none; } }
+      6:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/_next/static/chunks/02kp71xic2m76.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2pem48im49f8t.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"macro-tech-titan","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L9"]}],"p":false,"v":null},"c":"$Qa"}]]
+7:[["children",{"s":"projects","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q8"}]]
+0:{"P":null,"c":["","projects","macro-tech-titan",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","a",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","a",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"17R0wPuVmmIsPKzWlIx8r"}
+:HL["../case-study.css?v=14","style"]
 :HL["../../pwa.css?v=2","style"]
-7:C
-a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefined","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
-17:["$","style",null,{"children":"html.is-entering .cs-page, .cs-reveal { opacity: 1; transform: none; }"}]
-18:T3d9b,
+6:C
+9:["$","html",null,{"lang":"en","data-theme":"$undefined","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
+16:T481,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/macro-tech-titan/#case-study","name":"Macro Tech Titan (MTT) — Smart Utilities & Artificial Intelligence Case Study","headline":"One App. Multiple Possibilities.","description":"UI/UX case study for Macro Tech Titan (MTT) by Yash Bhardwaj: one app for smart utilities, measurement, navigation, wellness and AI.","url":"https://yashbdev.github.io/projects/macro-tech-titan/","image":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg","genre":"Smart Utilities & Artificial Intelligence","author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"Macro Tech Titan (MTT) Case Study","item":"https://yashbdev.github.io/projects/macro-tech-titan/"}]}]}17:["$","style",null,{"children":".cs-reveal { opacity: 1; transform: none; }"}]
+18:T3dd6,
     <header class="cs-topbar">
       <div class="cs-container cs-topbar-inner">
         <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
@@ -56,14 +56,14 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
             <h1 class="cs-title" id="cs-project-title">Macro Tech Titan (MTT)</h1>
             <p class="cs-tagline">One App. Multiple Possibilities.</p>
           </div>
-          <img class="cs-hero-logo" src="../../assets/projects/macro-tech-titan/logo-banner.webp" alt="Macro Tech Titan logo: blue MTT lettering inside a glowing arc">
+          <img width="1200" height="703" class="cs-hero-logo" src="../../assets/projects/macro-tech-titan/logo-banner.webp" alt="Macro Tech Titan logo: blue MTT lettering inside a glowing arc">
         </div>
 
         <figure class="cs-showcase-frame">
-          <img src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens">
+          <img width="1672" height="941" srcset="../../assets/projects/macro-tech-titan/header-800.webp 800w, ../../assets/projects/macro-tech-titan/header.jpg 1672w" sizes="(max-width: 1290px) 90vw, 1160px" fetchpriority="high" src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens">
         </figure>
 
-        <div class="cs-meta-strip" aria-label="Project details">
+        <div class="cs-meta-strip" role="group" aria-label="Project details">
           <div class="cs-meta-item">
             <p class="cs-meta-label">ROLE</p>
             <p class="cs-meta-value">UI/UX Designer</p>
@@ -96,7 +96,7 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
               </svg>
             </div>
             <h3>The Challenge</h3>
-            <p>Organize a diverse collection of tools into an intuitive, accessible and consistent interface.</p>
+            <p>Fit 15 different tools into one app without feature overload or complicated navigation.</p>
           </article>
           <article class="cs-cs-card">
             <div class="cs-cs-icon" aria-hidden="true">
@@ -105,7 +105,7 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
               </svg>
             </div>
             <h3>The Solution</h3>
-            <p>An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI.</p>
+            <p>Tools grouped into five clear categories, with consistent icons, reusable components and a focused, modular layout for each one.</p>
           </article>
         </div>
       </section>
@@ -227,7 +227,7 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
               </article>
             
         </div>
-        <div class="cs-process-flow" aria-label="Design workflow">
+        <div class="cs-process-flow" role="group" aria-label="Design workflow">
           
               <div class="cs-process-step">
                 <span>01</span>
@@ -255,13 +255,13 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
       <section class="cs-section cs-reveal" aria-labelledby="cs-wireframes-title">
         <div class="cs-section-heading">
           <h2 id="cs-wireframes-title"><span class="cs-section-num">04.</span>Wireframe Exploration</h2>
-          <span class="cs-exploration-note">Wireframe Exploration</span>
+          
         </div>
         <figure>
           <div class="cs-landscape-frame">
-            <img loading="lazy" width="1024" height="576" src="../../assets/projects/macro-tech-titan/wireframes.jpg" alt="Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts">
+            <img width="1672" height="941" srcset="../../assets/projects/macro-tech-titan/wireframes-800.webp 800w, ../../assets/projects/macro-tech-titan/wireframes.jpg 1672w" sizes="(max-width: 1290px) 90vw, 1160px" loading="lazy" src="../../assets/projects/macro-tech-titan/wireframes.jpg" alt="Macro Tech Titan wireframes showing the AI chat, compass and altitude layouts">
           </div>
-          <figcaption class="cs-caption-note"></figcaption>
+          
         </figure>
       </section>
 
@@ -270,7 +270,7 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
         <figure>
           <div class="cs-landscape-frame">
             <div class="cs-viewer-toolbar">
-              <div class="cs-zoom-controls" aria-label="Image zoom controls">
+              <div class="cs-zoom-controls" role="group" aria-label="Image zoom controls">
                 <button class="cs-tool-btn" type="button" data-inline-zoom="out" aria-label="Zoom out">−</button>
                 <span class="cs-zoom-label" data-inline-zoom-label>100%</span>
                 <button class="cs-tool-btn" type="button" data-inline-zoom="in" aria-label="Zoom in">+</button>
@@ -283,11 +283,11 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
                 <span>Fullscreen Preview</span>
               </button>
             </div>
-            <div class="cs-final-stage" data-final-stage>
-              <img src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" data-final-image>
+            <div class="cs-final-stage" data-final-stage tabindex="0" role="group" aria-label="Final design, scrollable preview">
+              <img width="1672" height="941" srcset="../../assets/projects/macro-tech-titan/header-800.webp 800w, ../../assets/projects/macro-tech-titan/header.jpg 1672w" sizes="(max-width: 1290px) 90vw, 1160px" loading="lazy" src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" data-final-image>
             </div>
           </div>
-          <figcaption class="cs-caption-note"></figcaption>
+          
         </figure>
       </section>
     
@@ -321,17 +321,7 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
       </section>
     </main>
 
-    <dialog class="cs-lightbox cs-video-lightbox" aria-label="Video player lightbox" data-video-lightbox>
-      <div class="cs-lightbox-shell">
-        <div class="cs-lightbox-bar">
-          <span class="cs-lightbox-title" data-video-modal-title></span>
-          <button class="cs-tool-btn" type="button" data-close-video aria-label="Close video player">Close ×</button>
-        </div>
-        <div class="cs-video-stage">
-          <video controls playsinline preload="metadata" data-video-player></video>
-        </div>
-      </div>
-    </dialog>
+    
 
     <dialog class="cs-lightbox" aria-label="Fullscreen design preview" data-lightbox>
       <div class="cs-lightbox-shell">
@@ -346,17 +336,17 @@ a:["$","html",null,{"lang":"en","className":"is-entering","data-theme":"$undefin
           </div>
         </div>
         <div class="cs-lightbox-body">
-          <img src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" data-modal-image>
+          <img loading="lazy" src="../../assets/projects/macro-tech-titan/header.jpg" alt="Macro Tech Titan app mockup showing the AI chat, compass and altitude screens" data-modal-image>
         </div>
       </div>
     </dialog>
-  c:[[[["$","link","../case-study.css?v=13",{"rel":"stylesheet","href":"../case-study.css?v=13","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"CreativeWork\",\"name\":\"Macro Tech Titan (MTT)\",\"description\":\"An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI.\",\"url\":\"https://yashbdev.github.io/projects/macro-tech-titan/\",\"author\":{\"@type\":\"Person\",\"name\":\"Yash Bhardwaj\",\"url\":\"https://yashbdev.github.io/\"}}"}}]],["$","noscript",null,{"children":"$17"}],["$","div",null,{"className":"cs-page","data-case-study":"macro-tech-titan","data-static-case-study":"","style":{"--logo-plate":"#04121f"},"dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]
-1a:"/_next/static/chunks/0t0jo69bb-kz1.js"
-1b:"/_next/static/chunks/25hzift9yf08h.js"
+  b:[[[["$","link","../case-study.css?v=14",{"rel":"stylesheet","href":"../case-study.css?v=14","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}]],["$","noscript",null,{"children":"$17"}],["$","div",null,{"className":"cs-page","data-case-study":"macro-tech-titan","data-static-case-study":"","style":{"--logo-plate":"#04121f"},"dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]
+1a:"/_next/static/chunks/02kp71xic2m76.js"
+1b:"/_next/static/chunks/2pem48im49f8t.js"
 1c:"PortfolioInteractions"
 1d:I[26519,["$1a","$1b"],"$1c"]
 19:["$","$L1d","macro-tech-titan",{"page":"case-study"}]
-12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]
 1e:I[27201,["$2"],"IconMark"]
-f:null
-15:[["$","title","0",{"children":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"robots","content":"noindex, follow"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/macro-tech-titan/"}],["$","meta","6",{"property":"og:title","content":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/macro-tech-titan/"}],["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","12",{"property":"og:image:secure_url","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","13",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","14",{"property":"og:image:width","content":"1672"}],["$","meta","15",{"property":"og:image:height","content":"941"}],["$","meta","16",{"property":"og:image:alt","content":"Macro Tech Titan app mockup showing the AI chat, compass and altitude screens"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","20",{"name":"twitter:description","content":"An all-in-one digital toolkit combining smart utilities, measurement tools, navigation, wellness and AI."}],["$","meta","21",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","22",{"name":"twitter:image:alt","content":"Macro Tech Titan app mockup showing the AI chat, compass and altitude screens"}],["$","link","23",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48","type":"$undefined"}],["$","link","24",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}],["$","link","25",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}],["$","link","26",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}],["$","link","27",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}],["$","$L1e","28",{}]]
+e:null
+14:[["$","title","0",{"children":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","1",{"name":"description","content":"UI/UX case study for Macro Tech Titan (MTT) by Yash Bhardwaj: one app for smart utilities, measurement, navigation, wellness and AI."}],["$","meta","2",{"name":"author","content":"Yash Bhardwaj"}],["$","link","3",{"rel":"manifest","href":"../../manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","5",{"rel":"canonical","href":"https://yashbdev.github.io/projects/macro-tech-titan/"}],["$","meta","6",{"property":"og:title","content":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","7",{"property":"og:description","content":"UI/UX case study for Macro Tech Titan (MTT) by Yash Bhardwaj: one app for smart utilities, measurement, navigation, wellness and AI."}],["$","meta","8",{"property":"og:url","content":"https://yashbdev.github.io/projects/macro-tech-titan/"}],["$","meta","9",{"property":"og:site_name","content":"Yash Bhardwaj Design Portfolio"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:image","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","12",{"property":"og:image:secure_url","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","13",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","14",{"property":"og:image:width","content":"1672"}],["$","meta","15",{"property":"og:image:height","content":"941"}],["$","meta","16",{"property":"og:image:alt","content":"Macro Tech Titan app mockup showing the AI chat, compass and altitude screens"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"Macro Tech Titan (MTT) — UI/UX Case Study | Yash Bhardwaj"}],["$","meta","20",{"name":"twitter:description","content":"UI/UX case study for Macro Tech Titan (MTT) by Yash Bhardwaj: one app for smart utilities, measurement, navigation, wellness and AI."}],["$","meta","21",{"name":"twitter:image","content":"https://yashbdev.github.io/assets/projects/macro-tech-titan/header.jpg"}],["$","meta","22",{"name":"twitter:image:alt","content":"Macro Tech Titan app mockup showing the AI chat, compass and altitude screens"}],["$","link","23",{"rel":"icon","href":"../../favicon.ico?v=2","sizes":"48x48","type":"$undefined"}],["$","link","24",{"rel":"icon","href":"../../assets/favicon-32x32.png?v=2","sizes":"32x32","type":"image/png"}],["$","link","25",{"rel":"icon","href":"../../assets/favicon-16x16.png?v=2","sizes":"16x16","type":"image/png"}],["$","link","26",{"rel":"icon","href":"../../assets/favicon-192x192.png?v=2","sizes":"192x192","type":"image/png"}],["$","link","27",{"rel":"apple-touch-icon","href":"../../assets/apple-touch-icon.png?v=2","sizes":"180x180"}],["$","$L1e","28",{}]]

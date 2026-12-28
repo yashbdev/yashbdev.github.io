@@ -1,5 +1,5 @@
 export function mountCaseStudy(scope) {
-  const { listen, setTimeout, requestAnimationFrame, observe, onDispose } = scope;
+  const { listen, setTimeout, observe, onDispose } = scope;
   const SCROLL_KEY = 'yb_portfolio_scroll';
   const RETURN_KEY = 'yb_return_from_case_study';
 
@@ -13,11 +13,6 @@ export function mountCaseStudy(scope) {
   const defaultModalImage = previewImage.getAttribute('src');
   const defaultModalAlt = previewImage.alt;
   const defaultModalLabel = root.dataset.caseStudy === 'logo-design' ? 'Brand Applications' : 'Final Design';
-
-  // Smooth entry transition
-  requestAnimationFrame(() => {
-    document.documentElement.classList.remove('is-entering');
-  });
 
   // Scroll-reveal animation
   const reveals = root.querySelectorAll('.cs-reveal');
@@ -55,6 +50,8 @@ export function mountCaseStudy(scope) {
   if (finalStage && finalImg) {
     const applyInlineZoom = (next) => {
       inlineScale = Math.min(250, Math.max(100, next));
+      // Phones start with a smaller copy; use the full picture once it is enlarged.
+      if (inlineScale > 100) finalImg.removeAttribute('srcset');
       finalImg.style.width = `${inlineScale}%`;
       finalStage.classList.toggle('is-zoomed', inlineScale > 100);
       inlineLabel.textContent = `${inlineScale}%`;
@@ -187,27 +184,54 @@ export function mountCaseStudy(scope) {
   const videoPlayer = root.querySelector('[data-video-player]');
   const videoModalTitle = root.querySelector('[data-video-modal-title]');
   const closeVideoBtn = root.querySelector('[data-close-video]');
+  const videoError = root.querySelector('[data-video-error]');
 
   function closeVideoPlayer() {
     if (videoPlayer) {
       videoPlayer.pause();
-      videoPlayer.removeAttribute('src');
+      videoPlayer.replaceChildren();
       videoPlayer.removeAttribute('poster');
       videoPlayer.load();
     }
   }
 
+  function showVideoError() {
+    if (!videoLightbox.open) return;
+    videoPlayer.hidden = true;
+    videoError.textContent = navigator.onLine
+      ? 'This video could not be played. Please try again later.'
+      : 'You are offline. Reconnect to the internet to watch this video.';
+    videoError.hidden = false;
+  }
+
   if (videoLightbox && videoPlayer) {
+    listen(videoPlayer, 'error', showVideoError);
     root.querySelectorAll('[data-video-trigger]').forEach((trigger) => {
       listen(trigger, 'click', () => {
-        const src = trigger.dataset.videoSrc;
-        if (!src || typeof videoLightbox.showModal !== 'function') return;
-        videoPlayer.src = src;
-        if (trigger.dataset.videoPoster) videoPlayer.poster = trigger.dataset.videoPoster;
-        videoPlayer.dataset.aspect = trigger.dataset.videoAspect || '16/9';
-        if (videoModalTitle) videoModalTitle.textContent = trigger.dataset.videoTitle || projectTitle;
+        const { videoSrc, videoWebm, videoPoster, videoCaptions, videoAspect, videoTitle } = trigger.dataset;
+        if (!videoSrc || typeof videoLightbox.showModal !== 'function') return;
+        const sources = [videoWebm, videoSrc].filter(Boolean).map((src) => {
+          const source = document.createElement('source');
+          source.src = src;
+          if (/\.(?:webm|mp4)$/i.test(src)) source.type = src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
+          return source;
+        });
+        // The browser reports "nothing playable" on the last source, or on the player while loading.
+        listen(sources.at(-1), 'error', showVideoError, { once: true });
+        if (videoCaptions) {
+          const track = document.createElement('track');
+          Object.assign(track, { kind: 'captions', src: videoCaptions, srclang: 'en', label: 'English', default: true });
+          sources.push(track);
+        }
+        videoError.hidden = true;
+        videoPlayer.hidden = false;
+        if (videoPoster) videoPlayer.poster = videoPoster;
+        videoPlayer.dataset.aspect = videoAspect || '16/9';
+        videoModalTitle.textContent = videoTitle || projectTitle;
+        videoPlayer.replaceChildren(...sources);
+        videoPlayer.load();
         videoLightbox.showModal();
-        videoPlayer.muted = true;
+        // Opened by a click, so sound is allowed; if the browser still refuses, the controls remain.
         videoPlayer.play().catch(() => {});
       });
     });

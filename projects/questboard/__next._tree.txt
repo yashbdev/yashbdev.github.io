@@ -1,6 +1,6 @@
-:HL["../case-study.css?v=13","style"]
+:HL["../case-study.css?v=14","style"]
 :HL["../../pwa.css?v=2","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"questboard","s":[]},"h":131184,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":262256,"c":"$Q2"}]]
-0:{"b":"jVbjUXS_RjpaOpW4P1DFg","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"17R0wPuVmmIsPKzWlIx8r","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

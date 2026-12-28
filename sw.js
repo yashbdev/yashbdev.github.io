@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v59';
+const CACHE_VERSION = 'yb-portfolio-next-v61';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,24 +6,22 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_buildManifest.js",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_clientMiddlewareManifest.js",
+  "./_next/static/17R0wPuVmmIsPKzWlIx8r/_ssgManifest.js",
+  "./_next/static/chunks/02kp71xic2m76.js",
   "./_next/static/chunks/0cz1d0mv5g_q7.js",
-  "./_next/static/chunks/0t0jo69bb-kz1.js",
+  "./_next/static/chunks/0szbmmdqj8-q2.js",
   "./_next/static/chunks/12zzghlqdi8c5.js",
-  "./_next/static/chunks/2-ue40fbvxqhl.js",
-  "./_next/static/chunks/25hzift9yf08h.js",
-  "./_next/static/chunks/2i_dkp_h-59ll.js",
-  "./_next/static/chunks/34vemo18oa5wa.js",
+  "./_next/static/chunks/13u0i7zp4cn9u.js",
+  "./_next/static/chunks/29fxa1gbpd88_.js",
+  "./_next/static/chunks/2pem48im49f8t.js",
+  "./_next/static/chunks/38szjmn1dn67q.css",
   "./_next/static/chunks/3ecpogktuq5yl.js",
-  "./_next/static/chunks/3epg9dcs2yc44.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
-  "./_next/static/chunks/3m1ey3ae31zl2.js",
-  "./_next/static/chunks/3oi-jlsa2k466.css",
-  "./_next/static/chunks/3v6q-ojfkoa61.js",
+  "./_next/static/chunks/41uk0p_stmmti.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-  "./_next/static/jVbjUXS_RjpaOpW4P1DFg/_buildManifest.js",
-  "./_next/static/jVbjUXS_RjpaOpW4P1DFg/_clientMiddlewareManifest.js",
-  "./_next/static/jVbjUXS_RjpaOpW4P1DFg/_ssgManifest.js",
   "./_not-found/__next._not-found.__PAGE__.txt",
   "./_not-found/__next._tree.txt",
   "./_not-found/index.txt",
@@ -85,16 +83,16 @@ const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=7',
-  './assistant.css?v=7',
+  './styles.css?v=8',
+  './assistant.css?v=8',
   './pwa.css?v=2',
   './resume-modal.css?v=3',
-  './faq-navigator.css?v=2',
+  './faq-navigator.css?v=3',
   './robot-stage.css?v=10',
   './script.js?v=8',
   './assistant.js?v=16',
-  './chat-fallback.js?v=2',
-  './portfolio-knowledge.json?v=3',
+  './chat-fallback.js?v=3',
+  './portfolio-knowledge.json?v=4',
   './pwa.js?v=2',
   './interactions/assistant.mjs',
   './interactions/case-study.mjs',
@@ -126,17 +124,45 @@ const CORE_PRECACHE = [
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
-  './projects/case-study.css?v=13',
-  './projects/case-study.css?v=4',
-  './projects/case-study.css?v=6',
-  './projects/case-study.css?v=8',
-  './projects/case-study.css?v=9',
+  './projects/case-study.css?v=14',
   './projects/case-study-data.js?v=10',
   './projects/case-study.js?v=7',
   './projects/case-study-render.mjs',
 ];
 
 const ASSET_PRECACHE = [
+  "./assets/ai-development-showcase-800.webp",
+  "./assets/apex-agency-hero-800.webp",
+  "./assets/apex-final-design-800.webp",
+  "./assets/apex-wireframes-800.webp",
+  "./assets/design-dev-hero-800.webp",
+  "./assets/design-to-development-800.webp",
+  "./assets/fylemystyle-showcase-800.webp",
+  "./assets/fylemystyle-wireframes-800.webp",
+  "./assets/graphic-design-showcase-800.webp",
+  "./assets/live-website-showcase-800.webp",
+  "./assets/logo-brand-applications-800.webp",
+  "./assets/logo-sketches-showcase-800.webp",
+  "./assets/projects/chronoville/header-800.webp",
+  "./assets/projects/chronoville/wireframes-800.webp",
+  "./assets/projects/free420/header-800.webp",
+  "./assets/projects/free420/wireframes-800.webp",
+  "./assets/projects/helpella/header-800.webp",
+  "./assets/projects/helpella/wireframes-800.webp",
+  "./assets/projects/macro-tech-titan/header-800.webp",
+  "./assets/projects/macro-tech-titan/wireframes-800.webp",
+  "./assets/projects/motopacker/header-800.webp",
+  "./assets/projects/motopacker/wireframes-800.webp",
+  "./assets/projects/questboard/header-800.webp",
+  "./assets/projects/questboard/wireframes-800.webp",
+  "./assets/projects/verde-springs/header-800.webp",
+  "./assets/projects/verde-springs/wireframes-800.webp",
+  "./assets/projects/vionix/header-800.webp",
+  "./assets/projects/vionix/wireframes-800.webp",
+  "./assets/therapy-showcase-800.webp",
+  "./assets/therapy-wireframes-800.webp",
+  "./assets/video-editing-hero-800.webp",
+  "./assets/video-editing-showcase-800.webp",
   './favicon.ico?v=2',
   './assets/favicon-16x16.png?v=2',
   './assets/favicon-32x32.png?v=2',
@@ -148,7 +174,7 @@ const ASSET_PRECACHE = [
   './assets/pwa-icon-maskable-512.png',
   './assets/orbitron.woff2',
   './assets/lato-bold.woff2',
-  './assets/lato-medium.ttf',
+  './assets/lato-medium.woff2',
   './assets/poppins-regular.woff2',
   './assets/poppins-medium.woff2',
   './assets/poppins-medium-italic.woff2',
@@ -158,9 +184,10 @@ const ASSET_PRECACHE = [
   './assets/hero-mask.svg',
   './assets/hero-glow-top.svg',
   './assets/hero-glow-bottom.svg',
-  './assets/hero-designer.png',
-  './assets/hero-planet.png',
-  './assets/hero-texture.png',
+  './assets/hero-designer.webp',
+  './assets/hero-planet.webp',
+  './assets/hero-texture.webp',
+  './assets/hero-texture-small.webp',
   './assets/background-orb.svg',
   './assets/background-orb-top.svg',
   './assets/background-orb-small.svg',
@@ -173,12 +200,6 @@ const ASSET_PRECACHE = [
   './assets/social-instagram%20old.svg',
   './assets/social-linkedin.svg',
   './assets/social-email.png',
-  './assets/highlight-sketches.webp?v=2',
-  './assets/highlight-therapy.webp',
-  './assets/highlight-video-editing.webp',
-  './assets/highlight-apex.webp',
-  './assets/highlight-fyle-my-style.webp',
-  './assets/highlight-development-workspace.webp',
   './assets/logo-stylistic.webp',
   './assets/logo-travelmedvault.webp',
   './assets/logo-primepet-looks.webp',
@@ -205,6 +226,9 @@ const ASSET_PRECACHE = [
   './assets/projects/macro-tech-titan/logo-banner.webp',
   './assets/projects/vionix/logo.jpg',
   './assets/projects/chronoville/logo.png',
+  './assets/video-grade-before.webp',
+  './assets/video-grade-after.webp',
+  // scripts/static-files.mjs adds the 800px copy of every showcase picture (*-800.webp).
 ];
 
 const OFFLINE_FALLBACK_HTML = `<!doctype html>
@@ -224,8 +248,8 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
 <body>
   <div class="card">
     <h1>You're currently offline</h1>
-    <p>This page wasn't cached yet, but you can return to the cached portfolio and explore projects offline.</p>
-    <a href="./">Back to Portfolio</a>
+    <p>This page wasn't cached yet, but you can return to the portfolio and explore the projects offline.</p>
+    <a href="/">Back to Portfolio</a>
   </div>
 </body>
 </html>`;
@@ -302,13 +326,16 @@ async function handleNavigation(request) {
       if (slashMatch) return slashMatch;
     }
 
-    const rootUrl = new URL('./', self.registration.scope).href;
-    const homeFallback =
-      (await core.match(rootUrl)) ||
-      (await core.match(`${rootUrl}index.html`)) ||
-      (await core.match('./'));
-    if (homeFallback) return homeFallback;
+    // The home page, also when opened with a query string (?utm_source=…).
+    const rootUrl = new URL('./', self.registration.scope);
+    if (reqUrl.pathname === rootUrl.pathname || reqUrl.pathname === `${rootUrl.pathname}index.html`) {
+      const home = await core.match(rootUrl.href);
+      if (home) return home;
+    }
+    const samePage = await core.match(request, { ignoreSearch: true });
+    if (samePage) return samePage;
 
+    // Any other address: say so. Showing the home page there would break its relative links.
     return new Response(OFFLINE_FALLBACK_HTML, {
       status: 200,
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
@@ -343,6 +370,14 @@ async function handleStaticAsset(request) {
 
   const networkResponse = await networkFetch;
   if (networkResponse) return networkResponse;
+
+  // Offline: showcase pictures come in two sizes, so use whichever one is stored.
+  const { pathname } = reqUrl;
+  const otherSize = pathname.endsWith('-800.webp')
+    ? pathname.replace(/-800\.webp$/, '.jpg')
+    : pathname.replace(/\.jpg$/, '-800.webp');
+  const stored = otherSize !== pathname && (await cache.match(otherSize, { ignoreSearch: true }));
+  if (stored) return stored;
 
   return new Response('', { status: 504, statusText: 'Offline' });
 }
