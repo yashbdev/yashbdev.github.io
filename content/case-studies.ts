@@ -43,7 +43,7 @@ function projectStudy(project: UiUxProject, index: number) {
   const { hero, wireframes, finalDesign } = project.images;
   const features = project.featureGroups
     ? project.featureGroups.flatMap((group) => group.items.map((title) => ({ title, description: group.title })))
-    : (project.features ?? []).map((title) => ({ title, description: project.featureLabel ?? "" }));
+    : (project.features ?? []).map((title, i) => ({ title, description: project.featureDescriptions?.[i] ?? project.featureLabel ?? "" }));
 
   return {
     // The three original UI/UX studies are featured projects 01–03.
@@ -60,7 +60,7 @@ function projectStudy(project: UiUxProject, index: number) {
     heroAlt: hero?.alt ?? project.logo.alt,
     overview: project.overview,
     challenge: project.objective,
-    solution: project.cardDescription,
+    solution: project.solution ?? project.cardDescription,
     features,
     approach: {
       pillars: project.approachPillars ?? template.approach.pillars.map(({ heading }) => ({ heading, text: PENDING })),
@@ -71,6 +71,7 @@ function projectStudy(project: UiUxProject, index: number) {
       ...slot(wireframes, "Wireframes to be added."),
     },
     finalDesign: slot(finalDesign, "Final design screens to be added."),
+    ...(project.tryLive ? { tryLive: project.tryLive } : {}),
     cta: template.cta,
     // The template's headings, in its order: role, challenges, decisions, learnings.
     reviewSections: (["role", "challenges", "decisions", "learnings"] as const).map((key, i) => {

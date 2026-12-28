@@ -45,6 +45,7 @@ const CORE_PRECACHE = [
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
+  './projects/case-study.css?v=14',
   './projects/case-study.css?v=13',
   './projects/case-study.css?v=4',
   './projects/case-study.css?v=5',

@@ -38,10 +38,16 @@ export type UiUxProject = {
   metaThirdLabel?: string;
   /** Replaces the four closing-section headings: role, challenges, decisions, learnings. */
   reviewHeadings?: [string, string, string, string];
+  /** Overrides the text of the Solution card (defaults to cardDescription). */
+  solution?: string;
+  /** One line per entry of `features`, shown on its card instead of `featureLabel`. */
+  featureDescriptions?: string[];
   /** Marks every feature card; use to separate implemented work from planned work. */
   featureLabel?: string;
   /** Text for the three Design Approach cards, replacing the "To be added." placeholders. */
   approachPillars?: { heading: string; text: string }[];
+  /** "Try it" panel under the hero. Without `url` the button shows but is disabled. */
+  tryLive?: { heading: string; description: string; label: string; badge: string; url?: string };
   /** Extra closing sections, shown after the four standard ones. */
   extraSections?: { heading: string; items: string[] }[];
   images: {

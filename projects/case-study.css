@@ -1294,3 +1294,59 @@ html:has(.cs-lightbox[open]) {
 .cs-lightbox-body img[src*="/assets/projects/"][src*="/logo"] { background: var(--logo-plate, #070a0f); }
 .cs-lead-list { margin: 0; padding-left: 1.2em; }
 .cs-lead-list li::marker { color: var(--cs-cyan); }
+
+/* "Try it" panel under the hero (used by CHRONOVILLE) */
+.cs-try-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 40px);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(0, 229, 255, 0.1), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(139, 92, 246, 0.14), transparent 55%),
+    var(--cs-surface);
+  text-align: center;
+}
+.cs-try-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--cs-border-cyan);
+  border-radius: 99px;
+  background: var(--cs-chip-bg);
+  color: var(--cs-chip-text);
+  font: 500 12px/1.3 var(--cs-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cs-try-dot { width: 7px; height: 7px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
+.cs-try-card h2 { margin: 0; font: 500 clamp(22px, 3vw, 32px)/1.25 var(--cs-display); color: #fff; }
+.cs-try-text { margin: 0; max-width: 56ch; color: #bfd0e2; font: 400 clamp(14.5px, 1.3vw, 17px)/1.6 var(--cs-ui); }
+.cs-try-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #00e5ff, #8b5cf6);
+  color: #07101a;
+  font: 600 15.5px/1 var(--cs-ui);
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 229, 255, 0.2);
+  transition: transform 220ms var(--cs-ease), box-shadow 220ms var(--cs-ease), filter 220ms var(--cs-ease);
+}
+.cs-try-btn::after { content: "\2197"; margin-left: 8px; }
+.cs-try-btn:not(.is-disabled):hover, .cs-try-btn:not(.is-disabled):focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.5), 0 12px 36px rgba(0, 229, 255, 0.35), 0 0 44px rgba(139, 92, 246, 0.35);
+}
+.cs-try-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.cs-try-btn.is-disabled { opacity: 0.55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .cs-try-btn { transition: none; } }
