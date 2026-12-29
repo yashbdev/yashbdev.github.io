@@ -425,23 +425,14 @@ export function mountAssistant(scope) {
       }, 200);
     }
 
-    // Besides this site, only these verified work profiles become links.
-    const WORK_PROFILES = [
-      'https://www.youtube.com/@BharatCapitalClub',
-      'https://www.youtube.com/@futurestackacademy',
-      'https://www.instagram.com/solariotechglobal/',
-      'https://www.instagram.com/bccofficial26/',
-    ];
-
-    /** Writes a reply as text, turning https links to this site or those profiles into real links. Never parses HTML. */
+    /** Writes a reply as text, turning https links to this site into real links. Never parses HTML. */
     function setReplyText(bubble, text) {
       let done = 0;
       for (const match of text.matchAll(/https:\/\/[^\s<>"'`()\[\]{}]+/g)) {
         const address = match[0].replace(/[.,;:!?*_।]+$/, '');
         let url;
         try { url = new URL(address); } catch { continue; }
-        const trusted = url.hostname === 'yashbdev.github.io' || WORK_PROFILES.includes(`${url.origin}${url.pathname.replace(/\/?$/, url.hostname === 'www.instagram.com' ? '/' : '')}`);
-        if (url.protocol !== 'https:' || !trusted || url.port || url.username || url.password) continue;
+        if (url.hostname !== 'yashbdev.github.io' || url.port || url.username || url.password) continue;
         const link = document.createElement('a');
         link.href = url.href;
         link.target = '_blank';
@@ -695,7 +686,7 @@ export function mountAssistant(scope) {
       try {
         const { portfolioFallback, rateLimitMessage } = await import('../chat-fallback.js');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=7', { signal }).then(response => {
+        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=6', { signal }).then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });

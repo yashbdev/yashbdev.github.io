@@ -225,10 +225,10 @@ export function renderCaseStudy(project) {
   };
   const VIDEO_KINDS = { youtube: 'YouTube', shorts: 'Shorts', instagram: 'Instagram' };
 
-  function renderFeaturedVideos(videos, number, profiles = []) {
+  function renderFeaturedVideos(videos, number) {
     const icon = (platform, size) =>
       `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${PLATFORM_ICONS[platform]}</svg>`;
-    const filters = [['all', 'All Videos'], ['youtube', 'YouTube Videos'], ['shorts', 'YouTube Shorts'], ['instagram', 'Instagram Reels']];
+    const filters = [['all', 'All Videos'], ['youtube', 'YouTube'], ['shorts', 'Shorts'], ['instagram', 'Instagram']];
 
     const cards = videos.map((video) => {
       const title = escapeHtml(video.title);
@@ -273,21 +273,17 @@ export function renderCaseStudy(project) {
         <noscript><style>.cs-fv-filters, .cs-fv button .cs-video-play { display: none; }</style></noscript>
         <div class="cs-section-head-stack">
           <h2 id="cs-featured-title"><span class="cs-section-num">${number}.</span>Featured Video Projects</h2>
-          <p class="cs-section-subtitle">Selected works: long-form videos, Shorts and Reels I have edited, on the channels that published them.</p>
+          <p class="cs-section-subtitle">Long-form videos, Shorts and Reels I have edited, on the channels that published them.</p>
         </div>
         <div class="cs-fv-filters" role="group" aria-label="Filter videos by platform">
-          ${filters.map(([kind, label]) => `<button class="cs-fv-filter" type="button" data-fv-filter="${kind}" aria-pressed="${kind === 'all'}">${label}</button>`).join('')}
+          ${filters.map(([kind, label]) => {
+            const count = kind === 'all' ? videos.length : videos.filter((video) => video.kind === kind).length;
+            return `<button class="cs-fv-filter" type="button" data-fv-filter="${kind}" aria-pressed="${kind === 'all'}">${label}<span class="cs-fv-count">${count}</span></button>`;
+          }).join('')}
         </div>
-        <p class="cs-fv-status" role="status" data-fv-status>Showing selected works: All Videos</p>
+        <p class="cs-fv-status" role="status" data-fv-status>Showing ${videos.length} of ${videos.length} videos</p>
         <ul class="cs-fv-grid" role="list">${cards}
         </ul>
-        ${profiles.length ? `
-        <div class="cs-fv-more">
-          <h3>View More of My Work</h3>
-          <ul role="list">${profiles.map((profile) => `
-            <li><a href="${escapeHtml(profile.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${profile.name}, ${profile.type} (opens in a new tab)`)}"><span>${escapeHtml(profile.name)}</span><small>${escapeHtml(profile.type)}</small></a></li>`).join('')}
-          </ul>
-        </div>` : ''}
       </section>
     `;
   }
@@ -297,7 +293,7 @@ export function renderCaseStudy(project) {
     let next = 5;
     const num = () => String(next++).padStart(2, '0');
 
-    const featuredHtml = project.featuredVideos?.length ? renderFeaturedVideos(project.featuredVideos, num(), project.workProfiles) : '';
+    const featuredHtml = project.featuredVideos?.length ? renderFeaturedVideos(project.featuredVideos, num()) : '';
 
     const videosHtml = project.videos?.length
       ? `
