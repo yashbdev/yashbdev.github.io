@@ -12,7 +12,7 @@
       "end": "Present"
     },
     "education": null,
-    "developmentExperience": "Yash is expanding his skills in AI-assisted web development, HTML, CSS, JavaScript fundamentals, and modern AI-powered development tools through hands-on projects. The 5+ years of professional experience are in design.",
+    "developmentExperience": "Yash is still learning HTML, CSS and JavaScript, and is expanding into AI-assisted web development and modern AI-powered development tools through hands-on projects. The 5+ years of professional experience are in design.",
     "primaryRole": "UI/UX Designer",
     "approximateCompletedProjects": 28,
     "softSkills": [
@@ -84,15 +84,15 @@
       "description": "Video editing, motion graphics, color grading, audio synchronization, and short-form social storytelling using Premiere Pro, After Effects, Photoshop, and Illustrator.",
       "role": "Video Editor & Motion Designer",
       "tools": ["Adobe Premiere Pro", "Adobe After Effects", "Adobe Photoshop", "Adobe Illustrator"],
-      "status": "Portfolio showcase presented as still preview boards. There are no playable videos on the page.",
+      "status": "The Featured Video Projects section has 10 videos Yash edited: 2 YouTube videos, 2 YouTube Shorts and 6 Instagram Reels, published by Bharat Capital Club, FutureStack, @solariotechglobal and @bccofficial26. Nine play on the page; one Reel opens on Instagram. The color grading images are stills.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/video-editing/"
     },
     {
       "name": "Design & Development Workspace",
       "category": "Design & AI-Assisted Development",
-      "description": "Combines 5+ years of design experience with hands-on web development (HTML, CSS, JavaScript learning, React exploring, GitHub Pages, Cloudflare Workers, EmailJS, PWA) and AI-assisted tools (Codex, Claude Code, Antigravity, Gemini AI, ChatGPT).",
+      "description": "Combines 5+ years of design experience with hands-on web development (HTML, CSS and JavaScript, which Yash is still learning; React exploring, GitHub Pages, Cloudflare Workers, EmailJS, PWA) and AI-assisted tools (Codex, Claude Code, Antigravity, Gemini AI, ChatGPT).",
       "role": "UI/UX Designer & Web Learner",
-      "tools": ["Figma", "VS Code", "HTML", "CSS", "JavaScript", "React", "Codex", "Claude Code", "Antigravity", "Gemini AI", "ChatGPT"],
+      "tools": ["Figma", "VS Code", "HTML (learning)", "CSS (learning)", "JavaScript (learning)", "React", "Codex", "Claude Code", "Antigravity", "Gemini AI", "ChatGPT"],
       "status": "This portfolio website is live. AI-assisted development is a newer skill for Yash.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/design-development/"
     },

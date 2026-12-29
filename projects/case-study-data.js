@@ -25,7 +25,7 @@ window.PORTFOLIO_CASE_STUDIES = {
         {
           icon: 'compass',
           title: 'Adaptability',
-          description: 'Moving smoothly between visual design systems in Figma and structured HTML, CSS, and JS implementation.',
+          description: 'Connecting visual design systems in Figma with HTML, CSS, and JS, which I am learning through real builds.',
         },
         {
           icon: 'sparkles',
@@ -71,8 +71,8 @@ window.PORTFOLIO_CASE_STUDIES = {
         note: 'Hands-On & Active Learning',
         items: [
           { name: 'VS Code', icon: '../../assets/tool-vscode.svg', badge: 'Practical' },
-          { name: 'HTML', svgKey: 'html', badge: 'Practical' },
-          { name: 'CSS', svgKey: 'css', badge: 'Practical' },
+          { name: 'HTML', svgKey: 'html', badge: 'Learning' },
+          { name: 'CSS', svgKey: 'css', badge: 'Learning' },
           { name: 'JavaScript', svgKey: 'js', badge: 'Learning' },
           { name: 'React', icon: '../../assets/tool-react.svg', badge: 'Exploring' },
           { name: 'Git & GitHub', svgKey: 'git', badge: 'Practical' },
@@ -278,7 +278,7 @@ window.PORTFOLIO_CASE_STUDIES = {
     reviewSections: [
       {
         "heading": "About These Previews",
-        "text": "The images on this page are stills. They show composition, color direction, and visual tone."
+        "text": "The color grading images on this page are stills. They show composition, color direction, and visual tone."
       },
       {
         "heading": "Editing Decisions",

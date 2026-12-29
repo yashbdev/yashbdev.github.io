@@ -84,9 +84,9 @@ const PROJECT_SUMMARIES = {
     hinglish: 'Logo & Brand Identity mein STYLISTIC, TravelMedVault, PrimePet Looks aur TROPHY QR ke sketches aur conceptual mockups hain.',
   },
   'video-editing': {
-    en: 'Video Editing & Motion Graphics shows still preview boards for editing, color grading, and motion workflows (there are no playable videos on the page).',
-    hi: 'Video Editing & Motion Graphics में स्थिर प्रीव्यू बोर्ड हैं; पेज पर प्ले होने वाला वीडियो नहीं है।',
-    hinglish: 'Video Editing & Motion Graphics mein still preview boards hain; page par playable video nahi hai.',
+    en: 'Video Editing & Motion Graphics has 10 videos Yash edited in its Featured Video Projects section (2 YouTube videos, 2 Shorts and 6 Instagram Reels), plus still previews of color grading and motion workflows.',
+    hi: 'Video Editing & Motion Graphics के Featured Video Projects सेक्शन में यश के एडिट किए 10 वीडियो हैं (2 YouTube वीडियो, 2 Shorts और 6 Instagram Reels), साथ में color grading और motion के स्थिर प्रीव्यू।',
+    hinglish: 'Video Editing & Motion Graphics ke Featured Video Projects section mein Yash ke edit kiye 10 videos hain (2 YouTube videos, 2 Shorts aur 6 Instagram Reels), saath mein color grading aur motion ke still previews.',
   },
   'design-development': {
     en: 'Design & Development Workspace highlights how Yash combines 5+ years of design experience with newer AI-assisted web development skills.',
@@ -289,11 +289,11 @@ export function portfolioFallback(question, knowledge) {
       `Yash ne lagbhag ${total} projects mein kaam kiya hai. Is portfolio mein ${projects.length} case studies hain.`), 'explore-work');
   }
 
-  if (/\b(coding|developer|development|programming|react|javascript|vibe)\b|कोडिंग|डेवलपमेंट/.test(q) && !/\bprojects?\b/.test(q)) {
+  if (/\b(coding|developer|development|programming|react|javascript|html5?|css3?|vibe)\b|कोडिंग|डेवलपमेंट/.test(q) && !/\bprojects?\b/.test(q)) {
     return answer(text(
-      `Yash’s ${owner.professionalDesignExperience} of professional experience are in design. Yash is expanding into AI-assisted web development, HTML, CSS, JavaScript, and React through hands-on projects still in development, such as VIONIX and CHRONOVILLE.`,
-      `यश का ${years} साल का पेशेवर अनुभव डिज़ाइन में है। वे VIONIX और CHRONOVILLE जैसे सक्रिय विकास वाले प्रोजेक्ट्स के ज़रिए AI-assisted development सीख रहे हैं।`,
-      `Yash ka ${years} saal ka professional experience design mein hai. Woh VIONIX aur CHRONOVILLE jaise projects (abhi active development mein) se AI-assisted development seekh rahe hain.`));
+      `Yash’s ${owner.professionalDesignExperience} of professional experience are in design. Yash is still learning HTML, CSS and JavaScript, and is expanding into AI-assisted web development and React through hands-on projects still in development, such as VIONIX and CHRONOVILLE.`,
+      `यश का ${years} साल का पेशेवर अनुभव डिज़ाइन में है। वे अभी HTML, CSS और JavaScript सीख रहे हैं, और VIONIX व CHRONOVILLE जैसे सक्रिय विकास वाले प्रोजेक्ट्स के ज़रिए AI-assisted development भी।`,
+      `Yash ka ${years} saal ka professional experience design mein hai. Woh abhi HTML, CSS aur JavaScript seekh rahe hain, aur VIONIX aur CHRONOVILLE jaise projects (abhi active development mein) se AI-assisted development bhi.`));
   }
 
   if (EXPERIENCE.test(q)) {
