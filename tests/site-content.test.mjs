@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { renderCaseStudy } from '../projects/case-study-render.mjs';
+import { featuredVideos, parseVideoUrl, prepareVideos } from '../projects/featured-videos.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const scope = { window: {} };
@@ -167,4 +168,36 @@ test('the corrected résumé replaces the earlier copy everywhere', () => {
   assert.match(String(read('interactions/resume.mjs')), /Yash-Bhardwaj-Resume-2026\.pdf\?v=2'/);
   assert.match(String(read('components/home-content.tsx')), /Yash-Bhardwaj-Resume-2026\.pdf\?v=2" download=/);
   assert.match(String(read('sw.js')), /js\|css\|pdf/);
+});
+
+test('the ten featured videos are listed once, with working links and official players only', () => {
+  const videos = prepareVideos(featuredVideos);
+  assert.deepEqual(videos.map(({ id }) => id), [
+    'ONniYrOgSHg', 'YCy9EsJEpKY', 'AXYyip0VQeo', 'nQKCIfk2kk0',
+    'DeYkO8rptk_', 'DeTVllpx62p', 'Dd8cGESJy60', 'DeDs0XLphFf', 'Dd8-RY8hajX', 'DbGCdBOhmhl',
+  ]);
+  const html = renderCaseStudy({ ...studies['video-editing'], featuredVideos: videos });
+  assert.equal(html.match(/data-fv-kind="youtube"/g).length, 2);
+  assert.equal(html.match(/data-fv-kind="shorts"/g).length, 2);
+  assert.equal(html.match(/data-fv-kind="instagram"/g).length, 6);
+  assert.equal(html.match(/cs-video-card is-landscape/g).length, 2);
+  assert.equal(html.match(/data-fv-play="/g).length, 9);
+  for (const { url } of videos) assert.ok(html.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), url);
+  // Nothing plays or loads a player until a visitor presses play, and no stand-in pictures are used.
+  assert.doesNotMatch(html, /<iframe|<video|\sautoplay[\s>]/);
+  assert.equal(html.match(/<img loading="lazy" decoding="async" src="https:\/\/i\.ytimg\.com\/vi_webp\//g).length, 4);
+  assert.equal(html.match(/data-fv-cover/g).length, 4);
+  assert.doesNotMatch(html, /cdninstagram|fbcdn/);
+});
+
+test('a repeated or unknown video address stops the build', () => {
+  const video = { url: 'https://www.youtube.com/watch?v=YCy9EsJEpKY', title: 'A', channel: 'B' };
+  for (const url of ['https://youtu.be/YCy9EsJEpKY?si=x', 'https://www.youtube.com/shorts/YCy9EsJEpKY', 'https://m.youtube.com/watch?v=YCy9EsJEpKY&t=3s']) {
+    assert.throws(() => prepareVideos([video, { ...video, url }]), /Duplicate video/, url);
+  }
+  assert.equal(parseVideoUrl('https://www.instagram.com/reels/DeYkO8rptk_/?igsh=x').id, 'DeYkO8rptk_');
+  for (const url of ['https://example.com/watch?v=YCy9EsJEpKY', 'http://www.youtube.com/watch?v=YCy9EsJEpKY', 'https://www.youtube.com/@FutureStack', 'https://www.instagram.com/bccofficial26/']) {
+    assert.throws(() => parseVideoUrl(url), /Not a YouTube or Instagram video/, url);
+  }
+  assert.throws(() => prepareVideos([{ ...video, title: '' }]), /Title or channel missing/);
 });

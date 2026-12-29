@@ -67,3 +67,13 @@ test('project status is accurate and never a phase count', () => {
   assert.match(ask('What features does VIONIX have?'), /Not yet implemented: AI Video Generation, Live Video Understanding/);
   assert.match(ask('What features does CHRONOVILLE have?'), /some of these may be unfinished/i);
 });
+
+test('backup answers describe the playable videos and the skills still being learned', () => {
+  for (const question of ['Tell me about the video editing project', 'video editing project ke baare mein batao']) {
+    assert.match(ask(question), /10 videos/, question);
+    assert.doesNotMatch(ask(question), /no playable|nahi hai/i, question);
+  }
+  for (const question of ['Do you know HTML?', 'Does Yash know CSS?', 'JavaScript skills?']) {
+    assert.match(ask(question), /still learning HTML, CSS and JavaScript/, question);
+  }
+});

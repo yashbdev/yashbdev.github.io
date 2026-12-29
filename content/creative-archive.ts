@@ -5,6 +5,7 @@
  * links, edit this file only. A category marked `placeholder: true` stays out of search results.
  */
 
+import { featuredVideos } from "../projects/featured-videos.mjs";
 import { devProjects } from "./dev-projects";
 import { projectAsset, uiUxProjects } from "./ui-ux-projects";
 
@@ -154,6 +155,12 @@ export const archiveCategories: ArchiveCategory[] = [
         height: 941,
         href: "projects/video-editing/",
         linkLabel: "View Project: Video Editing & Motion Graphics",
+      },
+      featured: {
+        title: "Featured Video Projects",
+        projects: [
+          { title: "Featured Video Projects", href: "projects/video-editing/#featured-videos", cta: `Watch ${featuredVideos.length} Videos`, summary: "YouTube videos, Shorts and Instagram Reels." },
+        ],
       },
       sections: [
         { title: "About My Work", text: "I create engaging video content by combining creative storytelling, smooth transitions, motion graphics and precise editing." },
