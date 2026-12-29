@@ -326,7 +326,9 @@ export function portfolioFallback(question, knowledge) {
       `Yash ${start} se ${company} mein kaam kar rahe hain.`));
   }
 
-  if (/\b(?:where\b.*\b(?:yash|he|you)\b|location|based|city|kah[ae]n?\b.*\b(?:rehte|se))\b|कहाँ.*(?:रहते|से)/.test(q)) {
+  // "Where can I see Yash's videos?" asks for the work, not for his home town.
+  const wantsToSeeWork = /\b(?:see|watch|view|find|check|try|dekh\w*)\b|देख/.test(q);
+  if (!wantsToSeeWork && /\b(?:where\b.*\b(?:yash|he|you)\b|location|based|city|kah[ae]n?\b.*\b(?:rehte|se))\b|कहाँ.*(?:रहते|से)/.test(q)) {
     return answer(text(`Yash is based in ${contact.location}.`, `यश ${contact.location} से हैं।`, `Yash ${contact.location} se hain.`));
   }
 
