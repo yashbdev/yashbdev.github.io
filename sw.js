@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v69';
+const CACHE_VERSION = 'yb-portfolio-next-v70';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,20 +6,20 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_buildManifest.js",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_clientMiddlewareManifest.js",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_ssgManifest.js",
+  "./_next/static/7944ThO0oHEhpfvnBpAck/_buildManifest.js",
+  "./_next/static/7944ThO0oHEhpfvnBpAck/_clientMiddlewareManifest.js",
+  "./_next/static/7944ThO0oHEhpfvnBpAck/_ssgManifest.js",
   "./_next/static/chunks/0cz1d0mv5g_q7.js",
+  "./_next/static/chunks/0xrafot4juv9e.js",
   "./_next/static/chunks/12zzghlqdi8c5.js",
-  "./_next/static/chunks/195nx8gnj3yht.js",
-  "./_next/static/chunks/1jxe6zj3ldqxt.js",
-  "./_next/static/chunks/25y469p_9kpic.css",
+  "./_next/static/chunks/1_fp490xgmf9-.js",
+  "./_next/static/chunks/1_oh3sdf8diez.js",
+  "./_next/static/chunks/22wxmfuf-r4yt.js",
   "./_next/static/chunks/29fxa1gbpd88_.js",
-  "./_next/static/chunks/2scafqgg0-w87.js",
+  "./_next/static/chunks/38szjmn1dn67q.css",
   "./_next/static/chunks/3ecpogktuq5yl.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
   "./_next/static/chunks/41uk0p_stmmti.js",
-  "./_next/static/chunks/41w977ad12ca4.js",
   "./_next/static/chunks/42by27kj3p1ym.js",
   "./_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
   "./_not-found/__next._not-found.__PAGE__.txt",
@@ -83,16 +83,16 @@ const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=10',
-  './assistant.css?v=10',
+  './styles.css?v=8',
+  './assistant.css?v=9',
   './pwa.css?v=2',
   './resume-modal.css?v=3',
   './faq-navigator.css?v=3',
   './robot-stage.css?v=11',
   './script.js?v=8',
   './assistant.js?v=16',
-  './chat-fallback.js?v=5',
-  './portfolio-knowledge.json?v=6',
+  './chat-fallback.js?v=4',
+  './portfolio-knowledge.json?v=5',
   './pwa.js?v=2',
   './interactions/assistant.mjs',
   './interactions/case-study.mjs',
@@ -124,7 +124,7 @@ const CORE_PRECACHE = [
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
-  './projects/case-study.css?v=16',
+  './projects/case-study.css?v=15',
   './projects/case-study-data.js?v=10',
   './projects/case-study.js?v=7',
   './projects/case-study-render.mjs',
@@ -301,7 +301,6 @@ function isCacheableSameOrigin(requestUrl) {
   // Never cache API endpoints, env files, server internals, crawler metadata, or large video files.
   if (
     pathname.includes('/api/') ||
-    pathname.startsWith('/chronoville/') ||
     pathname.endsWith('/.env') ||
     pathname.endsWith('/server.mjs') ||
     pathname.includes('/lib/') ||

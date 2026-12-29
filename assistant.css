@@ -505,12 +505,6 @@
   white-space: pre-line;
 }
 
-.ai-bubble a {
-  color: #7fe9ff;
-  text-decoration: underline;
-  overflow-wrap: anywhere;
-}
-
 .ai-msg.is-user .ai-bubble {
   border: 1px solid rgba(0, 229, 255, 0.4);
   border-bottom-right-radius: 4px;
@@ -927,5 +921,44 @@
   .ai-dynamic-suggestions,
   .ai-chip {
     transition: none !important;
+  }
+}
+
+/* Phones and touch tablets: one robot size, whole face on screen, never shrunk or pushed off the edge.
+   The drawing is 50px tall inside a 48px wide tap area; --ai-flight-scale keeps the landed size as before. */
+@media (max-width: 700px), (max-width: 1100px) and (pointer: coarse) {
+  .ai-companion {
+    --ai-flight-scale: 1.29;
+  }
+
+  .ai-companion,
+  .ai-companion.is-mobile-top:not(.is-open) {
+    right: max(5px, env(safe-area-inset-right));
+  }
+
+  .ai-launcher {
+    width: 48px;
+    height: 58px;
+    padding: 0;
+  }
+
+  .ai-robot-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72px;
+    height: 77px;
+    transform: translate(-50%, -50%);
+  }
+
+  .ai-companion.is-tucked:not(.is-open) .ai-launcher:not(:focus-visible) {
+    transform: none;
+  }
+}
+
+/* A lane for the robot beside the home page's text and controls on phones and touch tablets. */
+@media (max-width: 700px), (max-width: 1100px) and (pointer: coarse) {
+  .site {
+    padding-right: 34px;
   }
 }

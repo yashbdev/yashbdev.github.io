@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/25y469p_9kpic.css","style"]
-:HL["styles.css?v=10","style"]
-:HL["assistant.css?v=10","style"]
+:HL["/_next/static/chunks/38szjmn1dn67q.css","style"]
+:HL["styles.css?v=8","style"]
+:HL["assistant.css?v=9","style"]
 :HL["pwa.css?v=2","style"]
 :HL["resume-modal.css?v=3","style"]
 :HL["faq-navigator.css?v=3","style"]
@@ -25,4 +25,4 @@
 :HL["assets/icon-email.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"(home)","h":112,"c":"$Q2"}]]
-0:{"b":"0gONOoyzjFwMOQcLzDWBG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7944ThO0oHEhpfvnBpAck","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
