@@ -339,6 +339,15 @@ export function portfolioFallback(question, knowledge) {
       `Yash ke portfolio mein ye tools listed hain: ${tools.join(', ')}.`), 'tools');
   }
 
+  // Graphic design as a whole, and the kinds of work in its gallery.
+  if (/\bgraphic\s*design\w*|\bthumbnails?\b|\bsocial\s*media\s*(?:design|creative|graphic|post)s?\b|\bdesign\s*(?:portfolio|gallery)\b|ग्राफ|थंबनेल/.test(q)) {
+    const gallery = 'https://yashbdev.github.io/archive/graphic/gallery/';
+    return answer(text(
+      `Yes, graphic design is one of Yash’s skills. Selected works in logo design, brand identity, social media design and thumbnail design: ${gallery}`,
+      `हाँ, ग्राफ़िक डिज़ाइन यश की स्किल्स में है। लोगो डिज़ाइन, ब्रांड आइडेंटिटी, सोशल मीडिया डिज़ाइन और थंबनेल डिज़ाइन के चुनिंदा काम: ${gallery}`,
+      `Haan, graphic design Yash ki skills mein hai. Logo design, brand identity, social media design aur thumbnail design ke selected works: ${gallery}`), 'explore-work');
+  }
+
   // "Does Yash do logo design?" is about the service; the case study is the example.
   const service = sharedHits.map(({ slug, project }) => ({ project, skill: skills.find(({ name }) => name === SERVICE_SKILLS[slug]) }))
     .find(({ skill }) => skill);
