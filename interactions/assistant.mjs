@@ -274,7 +274,6 @@ export function mountAssistant(scope) {
     let welcomeTimer = null;
     let starterHideTimer = null;
     let overlapTimer = null;
-    let topDockReady = false;
     let welcomeReady = false;
     let viewportFrame = 0;
     let lockedPageY = null;
@@ -661,7 +660,7 @@ export function mountAssistant(scope) {
       try {
         const { portfolioFallback, rateLimitMessage } = await import('../chat-fallback.js');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=5', { signal }).then(response => {
+        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=4', { signal }).then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });
@@ -881,39 +880,26 @@ export function mountAssistant(scope) {
       }, 3000);
     }
 
-    // The robot moves between the contact links and the corner. It glides there instead of jumping.
-    const setTopDock = (topPx) => {
-      const docked = topPx !== null;
-      const changes = docked !== root.classList.contains('is-mobile-top');
-      const glide = changes && topDockReady && !isOpen && !root.classList.contains('is-stage-active') &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const before = glide ? launcherBtn.getBoundingClientRect().top : 0;
-      if (docked) root.style.setProperty('--ai-mobile-top', `${topPx}px`);
-      else root.style.removeProperty('--ai-mobile-top');
-      root.classList.toggle('is-mobile-top', docked);
-      if (!glide) return;
-      const distance = before - launcherBtn.getBoundingClientRect().top;
-      // 'backwards' holds the starting place until the animation is under way.
-      launcherBtn.animate?.([{ translate: `0 ${distance}px` }, { translate: '0 0' }],
-        { duration: 560, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'backwards' });
-    };
-
     const syncMobileTopDock = () => {
-      // Two thresholds, so small scrolls around one point do not send it back and forth.
-      const limit = root.classList.contains('is-mobile-top') ? 120 : 80;
+      if (isOpen || !window.matchMedia('(max-width: 700px)').matches || window.scrollY > 120) {
+        root.classList.remove('is-mobile-top');
+        root.style.removeProperty('--ai-mobile-top');
+        return;
+      }
       const contactLinks = document.querySelector('address.contact-links');
-      if (isOpen || !contactLinks || !window.matchMedia('(max-width: 700px)').matches || window.scrollY > limit) {
-        setTopDock(null);
+      if (!contactLinks) {
+        root.classList.remove('is-mobile-top');
         return;
       }
       const rect = contactLinks.getBoundingClientRect();
       const launcherH = launcherBtn.offsetHeight || 66;
-      setTopDock(Math.max(12, Math.round(rect.top + (rect.height - launcherH) / 2)));
+      const topPx = Math.max(12, Math.round(rect.top + (rect.height - launcherH) / 2));
+      root.style.setProperty('--ai-mobile-top', `${topPx}px`);
+      root.classList.add('is-mobile-top');
     };
     listen(window, 'scroll', syncMobileTopDock, { passive: true });
     listen(window, 'resize', syncMobileTopDock);
     syncMobileTopDock();
-    topDockReady = true;
 
     // Checked a few times a second while scrolling, and once more when it stops.
     const scheduleOverlap = () => {

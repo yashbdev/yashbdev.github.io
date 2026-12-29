@@ -26,16 +26,16 @@ f:"ViewportBoundary"
         .nf-secondary:hover { border-color: #00d9ff; transform: translateY(-1px); }
         @media (prefers-reduced-motion: reduce) { .nf-btn, .nf-btn:hover { transition: none; transform: none; } }
       6:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/_next/static/chunks/0xrafot4juv9e.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/22wxmfuf-r4yt.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",[["$","script","script-0",{"src":"/_next/static/chunks/1bfhgfulak986.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/198hsfwxttln0.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
 8:[["children",{"s":{"n":"slug","t":"d","k":"video-editing","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L9"]}],"p":false,"v":null},"c":"$Qa"}]]
 7:[["children",{"s":"projects","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q8"}]]
-0:{"P":null,"c":["","projects","video-editing",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","a",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","a",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7944ThO0oHEhpfvnBpAck"}
+0:{"P":null,"c":["","projects","video-editing",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","style",null,{"children":"$5"}],["$","main",null,{"className":"nf-card","children":[["$","p",null,{"className":"nf-code","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"The page you are looking for may have moved or no longer exists. Head back to explore the portfolio or browse the Creative Archive."}],["$","div",null,{"className":"nf-actions","children":[["$","a",null,{"className":"nf-btn nf-primary","href":"/","children":"Back to Portfolio"}],["$","a",null,{"className":"nf-btn nf-secondary","href":"/#projects-title","children":"Creative Archive"}]]}]]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"LhAu3iqf2LFbO6cN-u7Fv"}
 :HL["../case-study.css?v=15","style"]
 :HL["../../pwa.css?v=2","style"]
 6:C
 9:["$","html",null,{"lang":"en","data-theme":"$undefined","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]}]
 16:T517,{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yashbdev.github.io/projects/video-editing/#case-study","name":"Video Editing & Motion Graphics — Production & Creative Editing","headline":"Turning raw footage into compelling visual stories.","description":"Engaging video editing, motion graphics, cinematic color grading, audio synchronization, and social media storytelling built in Adobe Premiere Pro and After Effects.","url":"https://yashbdev.github.io/projects/video-editing/","image":"https://yashbdev.github.io/assets/video-editing-hero.jpg","genre":"Video Production & Creative Editing","keywords":["Yash Bhardwaj","Video Editing","Motion Graphics","Color Grading","Adobe Premiere Pro","Adobe After Effects","Short-Form Content"],"author":{"@type":"Person","@id":"https://yashbdev.github.io/#person","name":"Yash Bhardwaj","url":"https://yashbdev.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://yashbdev.github.io/#website","url":"https://yashbdev.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Bhardwaj Portfolio","item":"https://yashbdev.github.io/"},{"@type":"ListItem","position":2,"name":"Video Editing & Motion Graphics","item":"https://yashbdev.github.io/projects/video-editing/"}]}]}17:["$","style",null,{"children":".cs-reveal { opacity: 1; transform: none; }"}]
-18:Ta6d7,
+18:Ta3b9,
     <header class="cs-topbar">
       <div class="cs-container cs-topbar-inner">
         <a class="cs-back-btn" href="../../#projects-title" data-back-to-portfolio>
@@ -385,7 +385,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
                   aria-label="Play video: Devi ko khush rkho nhi to devi k 9 roop niklege sab sath main!, 0:31"
                 >
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-DeYkO8rptk_.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
                   </span>
@@ -401,7 +401,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
               <li class="cs-video-card is-portrait" data-fv-kind="instagram">
                 <a class="cs-video-thumb" href="https://www.instagram.com/reel/DeTVllpx62p/" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram: Swagat nhi krogy hmaara? (opens in a new tab)">
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-DeTVllpx62p.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
                   </span>
@@ -427,7 +427,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
                   aria-label="Play video: Sorry baapu Happy Birthday baapu!, 0:10"
                 >
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-Dd8cGESJy60.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
                   </span>
@@ -453,7 +453,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
                   aria-label="Play video: I used to waste 3 hours every single day manually replying to comments just to keep up., 0:37"
                 >
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-DeDs0XLphFf.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
                   </span>
@@ -479,7 +479,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
                   aria-label="Play video: 🚨 STOP ENTERING REVERSALS TOO EARLY., 1:31"
                 >
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-Dd8-RY8hajX.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
                   </span>
@@ -505,7 +505,7 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
                   aria-label="Play video: Top5Movies Every Forex Trader Must Watch, 0:53"
                 >
                   <span class="cs-fv-blank" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></span>
-                  <img loading="lazy" decoding="async" src="../../assets/videos/reel-DbGCdBOhmhl.webp" alt="" width="1080" height="1920" data-fv-cover>
+                  
                   <span class="cs-video-play" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
                   </span>
@@ -614,8 +614,8 @@ a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb"
       </div>
     </dialog>
   b:[[[["$","link","../case-study.css?v=15",{"rel":"stylesheet","href":"../case-study.css?v=15","precedence":"portfolio"}],["$","link","../../pwa.css?v=2",{"rel":"stylesheet","href":"../../pwa.css?v=2","precedence":"portfolio"}]],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}]],["$","noscript",null,{"children":"$17"}],["$","div",null,{"className":"cs-page","data-case-study":"video-editing","data-static-case-study":"","style":"$undefined","dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]
-1a:"/_next/static/chunks/0xrafot4juv9e.js"
-1b:"/_next/static/chunks/22wxmfuf-r4yt.js"
+1a:"/_next/static/chunks/1bfhgfulak986.js"
+1b:"/_next/static/chunks/198hsfwxttln0.js"
 1c:"PortfolioInteractions"
 1d:I[26519,["$1a","$1b"],"$1c"]
 19:["$","$L1d","video-editing",{"page":"case-study"}]
