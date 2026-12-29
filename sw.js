@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'yb-portfolio-next-v69';
+const CACHE_VERSION = 'yb-portfolio-next-v71';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 
@@ -6,16 +6,16 @@ const CORE_PRECACHE = [
   "./projects/case-study.js?v=8",
   "./__next.!KGhvbWUp.__PAGE__.txt",
   "./__next._tree.txt",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_buildManifest.js",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_clientMiddlewareManifest.js",
-  "./_next/static/0gONOoyzjFwMOQcLzDWBG/_ssgManifest.js",
+  "./_next/static/-D0GvAa5gV3QIurlr6qgV/_buildManifest.js",
+  "./_next/static/-D0GvAa5gV3QIurlr6qgV/_clientMiddlewareManifest.js",
+  "./_next/static/-D0GvAa5gV3QIurlr6qgV/_ssgManifest.js",
   "./_next/static/chunks/0cz1d0mv5g_q7.js",
   "./_next/static/chunks/12zzghlqdi8c5.js",
   "./_next/static/chunks/195nx8gnj3yht.js",
   "./_next/static/chunks/1jxe6zj3ldqxt.js",
-  "./_next/static/chunks/25y469p_9kpic.css",
   "./_next/static/chunks/29fxa1gbpd88_.js",
   "./_next/static/chunks/2scafqgg0-w87.js",
+  "./_next/static/chunks/3boqfco_hnfue.css",
   "./_next/static/chunks/3ecpogktuq5yl.js",
   "./_next/static/chunks/3kcejs_-z-sp_.js",
   "./_next/static/chunks/41uk0p_stmmti.js",
