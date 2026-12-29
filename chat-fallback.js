@@ -1,6 +1,9 @@
+// Romanised Hindi words that are not also everyday English words.
+const HINGLISH = /\b(?:kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaha|kaun|kaunsa|kaunsi|konsa|kitna|kitne|kitni|namaste|shukriya|bhai|yaar|aap|apka|apna|apne|tum|mujhe|mera|mere|meri|hume|humko|unka|unki|unke|uska|uski|uske|iska|iske|inka|yeh|woh|ko|ke|ki|ka|se|mein|hai|hain|tha|hoon|hoga|haan|nahi|nahin|koi|kuch|aur|lekin|liye|baare|wala|wali|wale|abhi|sirf|saath|sath|theek|thik|accha|acha|paise|kharcha|kaam|chahiye|karo|karna|karta|karte|karti|kiya|kiye|banaya|banaye|banwana|banata|banate|milega|milegi|sakta|sakte|sakti|sakun|bata|batao|btao|batado|bataiye|dikha|dikhao|dikhaiye|dekh|dekhna|dekhne|chahta|chahti)\b/i;
+
 export function getLanguage(text) {
   if (/\p{Script=Devanagari}/u.test(text)) return 'hi';
-  if (/\b(kya|kaise|kaisa|namaste|shukriya|bhai|yaar|btao|batao|chahiye|kitna|kitne|kahan|kaha|hoga|kharcha|karta|karte|kaam|aap|tum|mein|dikhao|kaun|mujhe|haan|nahi|hai|hain|karo|karna|banwana)\b/i.test(text)) return 'hinglish';
+  if (HINGLISH.test(text)) return 'hinglish';
   return 'en';
 }
 
@@ -128,7 +131,7 @@ const PROJECT_NAMES = {
 const SHARED_NAMES = {
   therapy: /\btherapy\b/g,
   'logo-design': /\b(?:logos?(?:\s*(?:&|and)\s*brand(?:ing)?(?:\s*identity)?|\s*designs?)?|brand(?:ing|\s*identity))\b/g,
-  'video-editing': /\b(?:videos?\s*edit(?:ing|s|or)?(?:\s*(?:&|and)\s*motion(?:\s*graphics)?)?|motion\s*graphics|videos?)\b/g,
+  'video-editing': /\b(?:videos?\s*edit(?:ing|s|or)?(?:\s*(?:&|and)\s*motion(?:\s*graphics)?)?|motion\s*graphics|videos?|reels?|youtube(?:\s*(?:videos?|shorts))?|shorts)\b|वीडियो|रील(?:्स)?/g,
   'design-development': /\bdesign\s*(?:&|and)\s*dev(?:elopment)?(?:\s*workspace)?\b/g,
 };
 
@@ -332,9 +335,11 @@ export function portfolioFallback(question, knowledge) {
     .find(({ skill }) => skill);
   if (service) {
     const { skill, project } = service;
-    return answer(text(`Yes, ${skill.name.toLowerCase()} is one of Yash’s skills: ${skill.details} See the ${project.name} case study for examples.`,
-      `हाँ, ${skill.name} यश की स्किल्स में है। उदाहरण के लिए ${project.name} केस स्टडी देखें।`,
-      `Haan, ${skill.name} Yash ki skills mein hai. Examples ke liye ${project.name} case study dekho.`), 'explore-work');
+    const videos = getSlug(project) === 'video-editing';
+    return answer(text(
+      `Yes, ${skill.name.toLowerCase()} is one of Yash’s skills: ${skill.details} ${videos ? `The ${project.name} case study has 10 videos he edited: 2 YouTube videos, 2 Shorts and 6 Instagram Reels.` : `See the ${project.name} case study for examples.`}`,
+      `हाँ, ${skill.name} यश की स्किल्स में है। ${videos ? `${project.name} केस स्टडी में उनके एडिट किए 10 वीडियो हैं: 2 YouTube वीडियो, 2 Shorts और 6 Instagram Reels।` : `उदाहरण के लिए ${project.name} केस स्टडी देखें।`}`,
+      `Haan, ${skill.name} Yash ki skills mein hai. ${videos ? `${project.name} case study mein unke edit kiye 10 videos hain: 2 YouTube videos, 2 Shorts aur 6 Instagram Reels.` : `Examples ke liye ${project.name} case study dekho.`}`), 'explore-work');
   }
 
   if (/\bskills?\b|\bservices?\b|कौशल/.test(q)) {
@@ -364,9 +369,9 @@ export function portfolioFallback(question, knowledge) {
   }
   if (/\b(projects?|case stud(?:y|ies)|portfolio)\b|प्रोजेक्ट/.test(q)) {
     return answer(text(
-      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, MotoPacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing, the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
-      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing, Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE, सक्रिय विकास में) शामिल हैं।',
-      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing, Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE, abhi active development mein) shaamil hain.'), 'explore-work');
+      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, MotoPacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing (10 featured videos), the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
+      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing (10 featured videos), Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE, सक्रिय विकास में) शामिल हैं।',
+      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing (10 featured videos), Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE, abhi active development mein) shaamil hain.'), 'explore-work');
   }
   if (/\b(who is yash|about yash|yash kaun)\b|यश कौन/.test(q)) {
     return answer(text(
