@@ -61,9 +61,9 @@ test('the chatbot knows every published project, with the same tools and status 
     assert.ok(source.includes(`tools: "${project.tools.join(', ')}"`), name);
   }
   assert.match(knowledge.projects.find(({ name }) => name === 'CHRONOVILLE').status,
-    /^Project Status: Under Active Development\. Live Demo: Coming Soon/);
+    /^Project Status: Under Active Development\. Public live demo: https:\/\/yashbdev\.github\.io\/chronoville\//);
   assert.match(source, /"Project status: Under Active Development\."/);
-  assert.match(source, /"Live demo: Coming Soon\."/);
+  assert.match(source, /"Live demo: Publicly available\."/);
 });
 
 test('the employer name is the same everywhere', () => {
@@ -118,7 +118,8 @@ test('the built pages are complete', { skip: !existsSync(new URL('../out/index.h
   }
   const chronoville = plainText(read('out/projects/chronoville/index.html'));
   assert.match(chronoville, /Project status: Under Active Development/);
-  assert.match(chronoville, /Live Demo — Coming Soon/);
+  assert.match(read('out/projects/chronoville/index.html'), /<a class="cs-try-btn" href="https:\/\/yashbdev\.github\.io\/chronoville\/" target="_blank" rel="noopener noreferrer"><span>Launch Live Simulation</);
+  assert.doesNotMatch(chronoville, /Coming Soon/i);
 });
 
 test('search engines can find every finished page', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {

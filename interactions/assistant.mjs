@@ -425,6 +425,25 @@ export function mountAssistant(scope) {
       }, 200);
     }
 
+    /** Writes a reply as text, turning https links to this site into real links. Never parses HTML. */
+    function setReplyText(bubble, text) {
+      let done = 0;
+      for (const match of text.matchAll(/https:\/\/[^\s<>"'`()\[\]{}]+/g)) {
+        const address = match[0].replace(/[.,;:!?*_।]+$/, '');
+        let url;
+        try { url = new URL(address); } catch { continue; }
+        if (url.hostname !== 'yashbdev.github.io' || url.port || url.username || url.password) continue;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = address;
+        bubble.append(text.slice(done, match.index), link);
+        done = match.index + address.length;
+      }
+      bubble.append(text.slice(done));
+    }
+
     function appendMessage(role, text, options = {}) {
       const { suggestedLinks = [], suggestions = [], isError = false } = options;
 
@@ -433,7 +452,8 @@ export function mountAssistant(scope) {
 
       const bubble = document.createElement('div');
       bubble.className = 'ai-bubble';
-      bubble.textContent = text;
+      if (role === 'assistant') setReplyText(bubble, String(text));
+      else bubble.textContent = text;
       wrapper.appendChild(bubble);
 
       if (role === 'assistant' && suggestedLinks.length > 0) {
@@ -586,6 +606,11 @@ export function mountAssistant(scope) {
       const dock = root.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = launcherBtn;
       // The robot does not fill its button, so a small margin is ignored.
+      // Phones and touch tablets: the robot keeps one size while it follows the page.
+      if (window.matchMedia('(max-width: 700px), (max-width: 1100px) and (pointer: coarse)').matches) {
+        root.classList.remove('is-tucked');
+        return;
+      }
       root.classList.toggle('is-tucked', coversContent({
         left: dock.right - width + 6, right: dock.right - 4, top: dock.bottom - height + 6, bottom: dock.bottom - 4,
       }));
@@ -661,7 +686,7 @@ export function mountAssistant(scope) {
       try {
         const { portfolioFallback, rateLimitMessage } = await import('../chat-fallback.js');
         if (seconds) notice = rateLimitMessage(message, seconds);
-        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=5', { signal }).then(response => {
+        fallbackKnowledge ??= fetch('/portfolio-knowledge.json?v=6', { signal }).then(response => {
           if (!response.ok) throw new Error('Portfolio facts unavailable');
           return response.json();
         });
@@ -908,7 +933,10 @@ export function mountAssistant(scope) {
       }
       const rect = contactLinks.getBoundingClientRect();
       const launcherH = launcherBtn.offsetHeight || 66;
-      setTopDock(Math.max(12, Math.round(rect.top + (rect.height - launcherH) / 2)));
+      // Under 390px the contact row reaches the robot's side of the screen, so it starts just below the row.
+      // The button's empty top edge may overlap the row's lower padding; the drawn robot stays clear.
+      const startPx = window.innerWidth < 390 ? rect.bottom - 10 : rect.top + (rect.height - launcherH) / 2;
+      setTopDock(Math.max(12, Math.round(startPx)));
     };
     listen(window, 'scroll', syncMobileTopDock, { passive: true });
     listen(window, 'resize', syncMobileTopDock);

@@ -46,7 +46,8 @@ test('chat-fallback.js returns short natural CHRONOVILLE answer with its status 
   assert.ok(!res.reply.includes('localhost'));
   assert.match(res.reply, /CHRONOVILLE/);
   assert.match(res.reply, /Under Active Development/);
-  assert.match(res.reply, /Coming Soon/i);
+  assert.match(res.reply, /yashbdev\.github\.io\/chronoville\//);
+  assert.doesNotMatch(res.reply, /coming soon/i);
   assert.match(res.reply, /may be unfinished/i);
   assert.ok(res.reply.length < 300);
 });
@@ -132,7 +133,7 @@ test('Gemini is always told to state the VIONIX and CHRONOVILLE status', async (
   assert.equal(result.payload.mode, 'gemini');
   assert.match(instructions, /mentions VIONIX or CHRONOVILLE, always state its current status/);
   assert.match(instructions, /VIONIX is under development and testing and is not publicly released/);
-  assert.match(instructions, /CHRONOVILLE is under active development, with its public demo coming soon/);
+  assert.match(instructions, /CHRONOVILLE is under active development, with a public live demo at https:\/\/yashbdev\.github\.io\/chronoville\//);
 });
 
 test('every offline answer about VIONIX and CHRONOVILLE states its development status', () => {
@@ -152,7 +153,7 @@ test('every offline answer about VIONIX and CHRONOVILLE states its development s
     const { reply } = portfolioFallback(question, knowledge);
     assert.match(reply, /CHRONOVILLE/, question);
     assert.match(reply, /under active development|active development|सक्रिय विकास/i, `${question} -> ${reply}`);
-    assert.match(reply, /coming soon/i, `${question} -> ${reply}`);
+    assert.doesNotMatch(reply, /coming soon/i, `${question} -> ${reply}`);
     assert.doesNotMatch(reply, /localhost|\d+\/12/i, question);
   }
 });

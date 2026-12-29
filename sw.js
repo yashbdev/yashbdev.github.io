@@ -6,16 +6,16 @@ const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=8',
-  './assistant.css?v=9',
+  './styles.css?v=10',
+  './assistant.css?v=10',
   './pwa.css?v=2',
   './resume-modal.css?v=3',
   './faq-navigator.css?v=3',
   './robot-stage.css?v=11',
   './script.js?v=8',
   './assistant.js?v=16',
-  './chat-fallback.js?v=4',
-  './portfolio-knowledge.json?v=5',
+  './chat-fallback.js?v=5',
+  './portfolio-knowledge.json?v=6',
   './pwa.js?v=2',
   './interactions/assistant.mjs',
   './interactions/case-study.mjs',
@@ -47,7 +47,7 @@ const CORE_PRECACHE = [
   './archive/graphic/',
   './archive/video/',
   './archive/development/',
-  './projects/case-study.css?v=15',
+  './projects/case-study.css?v=16',
   './projects/case-study-data.js?v=10',
   './projects/case-study.js?v=7',
   './projects/case-study-render.mjs',
@@ -186,6 +186,7 @@ function isCacheableSameOrigin(requestUrl) {
   // Never cache API endpoints, env files, server internals, crawler metadata, or large video files.
   if (
     pathname.includes('/api/') ||
+    pathname.startsWith('/chronoville/') ||
     pathname.endsWith('/.env') ||
     pathname.endsWith('/server.mjs') ||
     pathname.includes('/lib/') ||

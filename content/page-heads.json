@@ -62,8 +62,8 @@
       }
     ],
     "styles": [
-      "styles.css?v=8",
-      "assistant.css?v=9",
+      "styles.css?v=10",
+      "assistant.css?v=10",
       "pwa.css?v=2",
       "resume-modal.css?v=3",
       "faq-navigator.css?v=3",
@@ -330,7 +330,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -444,7 +444,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -564,7 +564,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -679,7 +679,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -805,7 +805,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {
@@ -919,7 +919,7 @@
       }
     ],
     "styles": [
-      "../case-study.css?v=15",
+      "../case-study.css?v=16",
       "../../pwa.css?v=2"
     ],
     "schema": {

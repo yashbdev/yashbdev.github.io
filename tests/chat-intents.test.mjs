@@ -60,7 +60,7 @@ test('project status is accurate and never a phase count', () => {
   for (const question of ['What is CHRONOVILLE?', 'Is the CHRONOVILLE demo live?', 'How many phases of CHRONOVILLE are complete?',
     'chronoville ka status kya hai', 'क्या CHRONOVILLE लाइव है?']) {
     assert.match(ask(question), /Under Active Development/, question);
-    assert.match(ask(question), /Coming Soon/, question);
+    assert.match(ask(question), /yashbdev\.github\.io\/chronoville\//, question);
     assert.doesNotMatch(ask(question), /\d+\s*(?:of|\/)\s*12|phases? complete|\d+ ?%/i, question);
   }
   assert.match(ask('Is VIONIX released on the Play Store?'), /Not publicly released/);

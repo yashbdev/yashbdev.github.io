@@ -219,7 +219,7 @@
         "Alternate Timelines",
         "Live Simulation Dashboard"
       ],
-      "status": "Project Status: Under Active Development. Live Demo: Coming Soon (no public link yet). Not production-ready. Some described features may be partially implemented or still in development, and advanced world controls remain under development.",
+      "status": "Project Status: Under Active Development. Public live demo: https://yashbdev.github.io/chronoville/ (opens the simulation). Not production-ready. Some described features may be partially implemented or still in development, and advanced world controls remain under development.",
       "caseStudyUrl": "https://yashbdev.github.io/projects/chronoville/"
     }
   ],

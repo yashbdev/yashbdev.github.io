@@ -319,3 +319,13 @@
   .ca-card, .ca-sheet, .ca-project { transition: none; }
   .ca-page-body { animation: none; }
 }
+
+/* Phones: centred headings and hero. Descriptions and lists stay left-aligned. */
+@media (max-width: 700px) {
+  .ca-panel-head { grid-template-columns: 1fr 1fr; text-align: center; }
+  .ca-panel-head > :first-child { justify-self: end; }
+  .ca-panel-head > :nth-child(2) { justify-self: start; }
+  .ca-panel-intro { text-align: left; }
+  .ca-panel-focus { justify-content: center; }
+  .ca-featured h2, .ca-about h2 { text-align: center; }
+}
