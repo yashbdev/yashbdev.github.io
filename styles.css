@@ -1055,3 +1055,19 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .footer-links a:focus-visible {
   color: var(--cyan);
 }
+
+/* Phones: centred headings, introduction and footer. The hero card keeps its own alignment. */
+@media (max-width: 700px) {
+  .socials { margin-inline-start: auto; }
+  .contact-links { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 12px; }
+  .contact-links a { flex: none; gap: 6px; white-space: nowrap; }
+  .about h2, .about p, .contact-content h2 { text-align: center; }
+  .site-footer, .footer-links { justify-content: center; text-align: center; }
+}
+
+/* Narrowest phones: tighter spacing and smaller contact icons keep the row on one line. */
+@media (max-width: 340px) {
+  .contact-links { gap: 8px; }
+  .contact-links a { gap: 3px; }
+  .contact-links img, .contact-links a:last-child img { width: 12px; }
+}

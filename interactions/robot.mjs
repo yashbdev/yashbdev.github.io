@@ -17,7 +17,6 @@ export function mountRobotStage(scope) {
     hideSpeechBubble();
     resetGaze();
     setPinned(false);
-    clearTimeout(calmTimer);
     delete stageEl.dataset.robotStageInit;
     delete stageEl.dataset.stageMood;
     stageEl.style.removeProperty('--stage-energy');
@@ -63,18 +62,6 @@ export function mountRobotStage(scope) {
   let lastAppliedStageTransform = '';
   let isSettled = false;
   let isPinned = false;
-  const FLIGHT_MS = 700;
-  let flightP = 0;
-  let flightGoal = 0;
-  let flightClock = 0;
-  let scrollSpeed = 0;
-  let lastScrollY = window.scrollY;
-  let lastScrollAt = 0;
-  let calmTimer = null;
-  const MAX_FLIGHT_PX_PER_MS = 1.8;
-  let lagging = false;
-  let movedAt = 0;
-  let sent = null;
   let hasWelcomedThisArrival = false;
   let stageInViewport = true;
   let currentBubbleText = '';
@@ -281,50 +268,6 @@ export function mountRobotStage(scope) {
     companion.style.setProperty('--ai-pin-top', '0px');
     companion.classList.add('is-pinned');
     companion.style.setProperty('--ai-pin-top', `${wanted - companion.getBoundingClientRect().top}px`);
-  }
-
-  // Touch screens: scrolling only decides where the robot should be. The flight itself runs on a timer,
-  // so stopping or reversing a scroll never leaves it half grown. It starts once the page is nearly still,
-  // so the robot never chases a panel that is being flung past.
-  function noteScroll() {
-    const now = performance.now();
-    const y = window.scrollY;
-    scrollSpeed = Math.abs(y - lastScrollY) / clamp(now - lastScrollAt, 8, 100);
-    lastScrollY = y;
-    lastScrollAt = now;
-    clearTimeout(calmTimer);
-    calmTimer = setTimeout(() => {
-      scrollSpeed = 0;
-      scheduleSync();
-    }, 140);
-  }
-
-  function advanceFlight(scrollP) {
-    // Landed, and scrolled completely out of sight: there is no flight to watch, so reappear in the corner.
-    const panel = targetEl.getBoundingClientRect();
-    if (isPinned && scrollP <= 0.35 && (panel.top > window.innerHeight + 80 || panel.bottom < -80)) {
-      flightGoal = 0;
-      flightP = 0;
-      flightClock = 0;
-      // Straight to the corner: an eased change from the far-off panel would sweep it across the screen.
-      setPinned(false);
-      launcherEl.style.transition = 'none';
-      launcherEl.style.transform = '';
-      lastAppliedStageTransform = 'docked';
-      sent = null;
-      void launcherEl.offsetWidth;
-      launcherEl.style.transition = '';
-      launcherEl.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
-      return 0;
-    }
-    if (scrollSpeed < 0.35) flightGoal = scrollP >= 0.6 ? 1 : scrollP <= 0.35 ? 0 : flightGoal;
-    const goal = flightGoal;
-    const now = performance.now();
-    const step = (flightClock ? Math.min(now - flightClock, 50) : 16) / FLIGHT_MS;
-    flightP = goal > flightP ? Math.min(goal, flightP + step) : Math.max(goal, flightP - step);
-    flightClock = flightP === goal ? 0 : now;
-    if (flightClock) scheduleSync();
-    return flightP;
   }
 
   function setStageMood(mood) {
@@ -656,28 +599,18 @@ export function mountRobotStage(scope) {
     if (!stageRect.width || !stageRect.height) return;
 
     let rawP = computeScrollProgress(stageRect, vh);
-    const timed = !isFinePointer() && !prefersReducedMotion();
     if (prefersReducedMotion()) {
       rawP = rawP >= 0.65 ? 1 : 0;
-    } else if (timed) {
-      rawP = advanceFlight(rawP);
-    }
-
-    // A landed robot has scrolled with the page since it was last placed, so note where it is before unpinning.
-    if (timed && isPinned && launcherEl) {
-      const drawn = launcherEl.getBoundingClientRect();
-      sent = { x: drawn.left + drawn.width / 2, y: drawn.top + drawn.height / 2 };
     }
 
     // Decided before measuring, so the flight below always starts from where the robot really is.
-    setPinned(rawP >= 0.96 && (!timed || (flightGoal === 1 && !lagging)) && !isFinePointer() && !companion.classList.contains('is-open'));
+    setPinned(rawP >= 0.96 && !isFinePointer() && !companion.classList.contains('is-open'));
 
     const targetRect = targetEl.getBoundingClientRect();
     const dockRect = dockEl.getBoundingClientRect();
     if (!dockRect.width || !dockRect.height) return;
 
-    const energy = rawP.toFixed(3);
-    if (stageEl.style.getPropertyValue('--stage-energy') !== energy) stageEl.style.setProperty('--stage-energy', energy);
+    stageEl.style.setProperty('--stage-energy', rawP.toFixed(3));
     const wasSettled = isSettled;
     isSettled = rawP >= 0.96;
 
@@ -718,8 +651,6 @@ export function mountRobotStage(scope) {
     }
 
     if (rawP <= 0.001) {
-      lagging = false;
-      sent = null;
       launcherEl.classList.remove('is-scroll-moving');
       if (lastAppliedStageTransform !== 'docked') {
         launcherEl.style.transform = '';
@@ -734,9 +665,7 @@ export function mountRobotStage(scope) {
     const startCenterX = dockRect.left + dockRect.width / 2;
     const startCenterY = dockRect.top + dockRect.height / 2;
     const targetCenterX = targetRect.left + targetRect.width / 2;
-    let targetCenterY = targetRect.top + targetRect.height / 2;
-    // A panel left far behind by a fast scroll must not stretch the flight across several screens.
-    if (timed && !isPinned) targetCenterY = clamp(targetCenterY, -vh * 0.2, vh * 1.2);
+    const targetCenterY = targetRect.top + targetRect.height / 2;
 
     const dx = targetCenterX - startCenterX;
     const dy = targetCenterY - startCenterY;
@@ -745,8 +674,7 @@ export function mountRobotStage(scope) {
     const minStageDim = Math.min(stageRect.width, stageRect.height);
     const maxScale = isMobile ? 1.65 : 2.5;
     const fitRatio = isMobile ? 0.44 : 0.54;
-    const targetScale = parseFloat(getComputedStyle(companion).getPropertyValue('--ai-flight-scale')) ||
-      clamp((minStageDim * fitRatio) / dockRect.height, 1.35, maxScale);
+    const targetScale = clamp((minStageDim * fitRatio) / dockRect.height, 1.35, maxScale);
 
     const t = easeInOutCubic(rawP);
     const scaleT = easeInOutQuad(rawP);
@@ -769,27 +697,6 @@ export function mountRobotStage(scope) {
       const arc = Math.sin(rawP * Math.PI);
       const leanDir = dx < 0 ? -1 : 1;
       tilt = leanDir * 3.5 * arc;
-    }
-
-    lagging = false;
-    if (timed && !isPinned) {
-      // Limit how far the flight may move in one frame. Worked from the positions sent so far, not from the
-      // drawn robot, which may be carrying another animation such as the corner glide.
-      const now = performance.now();
-      const reach = MAX_FLIGHT_PX_PER_MS * clamp(now - movedAt, 8, 34);
-      const fromX = sent ? sent.x : startCenterX;
-      const fromY = sent ? sent.y : startCenterY;
-      const gapX = startCenterX + x - fromX;
-      const gapY = startCenterY + y - fromY;
-      const gap = Math.hypot(gapX, gapY);
-      movedAt = now;
-      if (gap > reach) {
-        x = fromX + (gapX * reach) / gap - startCenterX;
-        y = fromY + (gapY * reach) / gap - startCenterY;
-        lagging = true;
-        scheduleSync();
-      }
-      sent = { x: startCenterX + x, y: startCenterY + y };
     }
 
     const baseScale = 1 + (targetScale - 1) * scaleT;
@@ -955,7 +862,6 @@ export function mountRobotStage(scope) {
     populateCosmicStars();
 
     listen(window, 'scroll', scheduleSync, { passive: true });
-    listen(window, 'scroll', noteScroll, { passive: true });
     listen(window, 'resize', () => {
       setPinned(false);
       scheduleSync();

@@ -1551,3 +1551,15 @@ a.cs-try-btn::after { content: "\2197"; margin-left: 8px; }
 .cs-try-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .cs-try-btn.is-disabled { opacity: 0.55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .cs-try-btn { transition: none; } }
+
+/* Phones: centred headings, hero and buttons. Descriptions stay left-aligned. */
+@media (max-width: 700px) {
+  .cs-hero-head { justify-content: center; text-align: center; }
+  .cs-hero-head > div { flex: 1 1 100%; }
+  .cs-section h2 { text-align: center; }
+  .cs-section-heading { justify-content: center; text-align: center; }
+  .cs-section-head-stack { flex: 1 1 100%; }
+  .cs-section-subtitle { text-align: left; }
+  .cs-cta-card p, .cs-try-card .cs-try-text { justify-self: stretch; text-align: left; }
+  .cs-fv-filters, .cs-live-action-row { justify-content: center; }
+}

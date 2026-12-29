@@ -32,9 +32,9 @@ const PROJECT_SUMMARIES = {
     hinglish: 'VIONIX Android aur iOS ke liye AI personal assistant mobile app hai, jo abhi active development aur testing mein hai (abhi publicly released nahi hai). Chat, live voice, image generation, vision, OCR, device commands, reminders aur memory implemented hain; AI Video Generation aur Live Video Understanding abhi planned hain.',
   },
   chronoville: {
-    en: 'CHRONOVILLE is an interactive 3D AI life simulator for the web, set in a virtual city of AI-powered residents. Project status: Under Active Development, so some described features may be unfinished. Live demo: Coming Soon.',
-    hi: 'CHRONOVILLE एक इंटरैक्टिव 3D AI लाइफ सिम्युलेटर वेब ऐप है, जिसमें AI निवासियों वाला एक वर्चुअल शहर है। प्रोजेक्ट स्टेटस: Under Active Development, इसलिए कुछ फ़ीचर अभी अधूरे हो सकते हैं। लाइव डेमो: Coming Soon।',
-    hinglish: 'CHRONOVILLE ek interactive 3D AI life simulator web app hai, jisme AI residents wala virtual city hai. Project status: Under Active Development, isliye kuch features abhi unfinished ho sakte hain. Live demo: Coming Soon.',
+    en: 'CHRONOVILLE is an interactive 3D AI life simulator for the web, set in a virtual city of AI-powered residents. Project status: Under Active Development, so some described features may be unfinished. Live demo: https://yashbdev.github.io/chronoville/',
+    hi: 'CHRONOVILLE एक इंटरैक्टिव 3D AI लाइफ सिम्युलेटर वेब ऐप है, जिसमें AI निवासियों वाला एक वर्चुअल शहर है। प्रोजेक्ट स्टेटस: Under Active Development, इसलिए कुछ फ़ीचर अभी अधूरे हो सकते हैं। लाइव डेमो: https://yashbdev.github.io/chronoville/',
+    hinglish: 'CHRONOVILLE ek interactive 3D AI life simulator web app hai, jisme AI residents wala virtual city hai. Project status: Under Active Development, isliye kuch features abhi unfinished ho sakte hain. Live demo: https://yashbdev.github.io/chronoville/',
   },
   therapy: {
     en: 'THERAPY is a dark-mode wellness app UI/UX case study in Figma featuring a health dashboard, Stress Response & Coping check-in, and Body Impact Explorer.',
@@ -106,9 +106,9 @@ const STATUS_NOTES = {
     hinglish: 'VIONIX abhi active development aur testing mein hai aur publicly released nahi hai.',
   },
   chronoville: {
-    en: 'CHRONOVILLE is under active development, and its live demo is coming soon.',
-    hi: 'CHRONOVILLE अभी सक्रिय विकास में है और इसका लाइव डेमो Coming Soon है।',
-    hinglish: 'CHRONOVILLE abhi active development mein hai aur iska live demo coming soon hai.',
+    en: 'CHRONOVILLE is under active development, and a public live demo is available.',
+    hi: 'CHRONOVILLE अभी सक्रिय विकास में है और इसका लाइव डेमो पब्लिक है।',
+    hinglish: 'CHRONOVILLE abhi active development mein hai aur iska live demo publicly available hai.',
   },
 };
 
