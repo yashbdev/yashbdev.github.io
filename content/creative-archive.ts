@@ -5,9 +5,15 @@
  * links, edit this file only. A category marked `placeholder: true` stays out of search results.
  */
 
-import { featuredVideos } from "../projects/featured-videos.mjs";
+import { featuredVideos, prepareVideos } from "../projects/featured-videos.mjs";
 import { devProjects } from "./dev-projects";
 import { projectAsset, uiUxProjects } from "./ui-ux-projects";
+
+const videos: { kind: string; platform: string; cover: string; url: string; title: string }[] = prepareVideos(featuredVideos);
+const videosOf = (kind: string) => videos.filter((video) => video.kind === kind);
+
+/** The featured video. Its 16:9 picture sits inside a 4:3 file, so the banner trims only the black bars. */
+const bannerVideo = videosOf("youtube")[0];
 
 export type ArchiveIcon = "ui-ux" | "graphic" | "video" | "development";
 
@@ -36,6 +42,15 @@ export type ArchiveShowcase = {
   video?: string;
   /** Cards shown under the picture, before the text sections. */
   featured?: { title: string; projects: ArchiveProject[] };
+  /** One large card, linked as a whole to the video gallery. */
+  videoCard?: {
+    title: string;
+    href: string;
+    cta: string;
+    total: string;
+    banner: { src: string; href: string; title: string };
+    kinds: { icon: "youtube" | "shorts" | "instagram"; count: string }[];
+  };
   sections: { title: string; text?: string; items?: string[] }[];
 };
 
@@ -156,10 +171,16 @@ export const archiveCategories: ArchiveCategory[] = [
         href: "projects/video-editing/",
         linkLabel: "View Project: Video Editing & Motion Graphics",
       },
-      featured: {
+      videoCard: {
         title: "Featured Video Projects",
-        projects: [
-          { title: "Featured Video Projects", href: "projects/video-editing/#featured-videos", cta: `Watch ${featuredVideos.length} Videos`, summary: "YouTube videos, Shorts and Instagram Reels." },
+        href: "projects/video-editing/#featured-videos",
+        cta: "Explore All Videos",
+        total: `${videos.length} Videos`,
+        banner: { src: bannerVideo.cover, href: bannerVideo.url, title: bannerVideo.title },
+        kinds: [
+          { icon: "youtube", count: `${videosOf("youtube").length} Videos` },
+          { icon: "shorts", count: `${videosOf("shorts").length} Videos` },
+          { icon: "instagram", count: `${videosOf("instagram").length} Reels` },
         ],
       },
       sections: [
