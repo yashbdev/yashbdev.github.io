@@ -14,7 +14,7 @@ const CORE_PRECACHE = [
   './robot-stage.css?v=11',
   './script.js?v=8',
   './assistant.js?v=16',
-  './chat-fallback.js?v=6',
+  './chat-fallback.js?v=7',
   './portfolio-knowledge.json?v=7',
   './pwa.js?v=2',
   './interactions/assistant.mjs',

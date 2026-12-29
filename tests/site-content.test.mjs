@@ -214,9 +214,17 @@ test('featured videos are presented as selected works, with the verified profile
   ]);
   const { portfolioFallback } = await import('../chat-fallback.js');
   const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
-  for (const question of ['Do you edit videos?', 'How many videos have you edited?', 'video editing karte ho kya?', 'रील्स दिखाइए']) {
+  for (const question of ['Where can I see more of the videos Yash has edited?', 'Where can I watch his reels?', 'Yash ke videos kahan dekh sakte hain?', 'यश के वीडियो कहाँ देख सकते हैं?', 'Do you edit videos?', 'How many videos have you edited?', 'video editing karte ho kya?', 'रील्स दिखाइए']) {
     const { reply } = portfolioFallback(question, knowledge);
     for (const { url } of workProfiles) assert.ok(reply.includes(url), `${question}: ${url} missing in ${reply}`);
     assert.doesNotMatch(reply, /\b(?:10|ten)\s+(?:videos|वीडियो)|\d+\s+(?:YouTube|Shorts|Instagram|Reels)/i, question);
+  }
+});
+
+test('location questions still get the location', async () => {
+  const { portfolioFallback } = await import('../chat-fallback.js');
+  const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
+  for (const question of ['Where is Yash based?', 'Where are you from?', 'Yash kahan rehte hain?', 'यश कहाँ से हैं?']) {
+    assert.match(portfolioFallback(question, knowledge).reply, /Mohali/, question);
   }
 });
