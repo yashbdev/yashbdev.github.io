@@ -186,7 +186,8 @@ test('the ten featured videos are listed once, with working links and official p
   // Nothing plays or loads a player until a visitor presses play, and no stand-in pictures are used.
   assert.doesNotMatch(html, /<iframe|<video|\sautoplay[\s>]/);
   assert.equal(html.match(/<img loading="lazy" decoding="async" src="https:\/\/i\.ytimg\.com\/vi_webp\//g).length, 4);
-  assert.equal(html.match(/data-fv-cover/g).length, 4);
+  assert.equal(html.match(/data-fv-cover/g).length, 10);
+  for (const { cover, kind } of videos) if (kind === 'instagram') assert.ok(existsSync(new URL(cover.replace('../../', '../'), import.meta.url)), cover);
   assert.doesNotMatch(html, /cdninstagram|fbcdn/);
 });
 

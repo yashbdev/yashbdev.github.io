@@ -7,8 +7,8 @@
  *   channel   the account that published it.
  *   duration  optional, as "m:ss".
  *   embed     false when the owner or platform blocks embedding: the card then opens the original.
- *   cover     optional 9:16 picture you supply for an Instagram reel ("assets/videos/name.webp").
- *             Instagram does not offer lasting cover links, so without one the card shows no picture.
+ *   cover     9:16 picture for an Instagram reel ("assets/videos/name.webp"): the reel's own cover, saved
+ *             here because Instagram's picture links expire. Without one the card shows no picture.
  *   artwork   optional YouTube artwork name, for a video without the usual one.
  */
 export const featuredVideos = [
@@ -39,36 +39,42 @@ export const featuredVideos = [
   },
   {
     url: 'https://www.instagram.com/reel/DeYkO8rptk_/',
+    cover: 'assets/videos/reel-DeYkO8rptk_.webp',
     title: 'Devi ko khush rkho nhi to devi k 9 roop niklege sab sath main!',
     channel: '@solariotechglobal',
     duration: '0:31',
   },
   {
     url: 'https://www.instagram.com/reel/DeTVllpx62p/',
+    cover: 'assets/videos/reel-DeTVllpx62p.webp',
     title: 'Swagat nhi krogy hmaara?',
     channel: '@solariotechglobal',
     embed: false,
   },
   {
     url: 'https://www.instagram.com/reel/Dd8cGESJy60/',
+    cover: 'assets/videos/reel-Dd8cGESJy60.webp',
     title: 'Sorry baapu Happy Birthday baapu!',
     channel: '@solariotechglobal',
     duration: '0:10',
   },
   {
     url: 'https://www.instagram.com/reel/DeDs0XLphFf/',
+    cover: 'assets/videos/reel-DeDs0XLphFf.webp',
     title: 'I used to waste 3 hours every single day manually replying to comments just to keep up.',
     channel: '@solariotechglobal',
     duration: '0:37',
   },
   {
     url: 'https://www.instagram.com/reel/Dd8-RY8hajX/',
+    cover: 'assets/videos/reel-Dd8-RY8hajX.webp',
     title: '🚨 STOP ENTERING REVERSALS TOO EARLY.',
     channel: '@bccofficial26',
     duration: '1:31',
   },
   {
     url: 'https://www.instagram.com/reel/DbGCdBOhmhl/',
+    cover: 'assets/videos/reel-DbGCdBOhmhl.webp',
     title: 'Top5Movies Every Forex Trader Must Watch',
     channel: '@bccofficial26',
     duration: '0:53',

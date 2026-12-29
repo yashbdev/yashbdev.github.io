@@ -63,7 +63,7 @@
     ],
     "styles": [
       "styles.css?v=8",
-      "assistant.css?v=8",
+      "assistant.css?v=9",
       "pwa.css?v=2",
       "resume-modal.css?v=3",
       "faq-navigator.css?v=3",

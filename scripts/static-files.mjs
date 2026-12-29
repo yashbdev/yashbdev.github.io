@@ -61,7 +61,7 @@ function trackedAssets() {
 }
 
 /** The 800px copies of the showcase pictures: stored up front, so every page has its images offline. */
-const smallImages = () => trackedAssets().filter((path) => path.endsWith("-800.webp"));
+const smallImages = () => trackedAssets().filter((path) => path.endsWith("-800.webp") || path.startsWith("assets/videos/"));
 
 async function exportWorker(directory, extraFiles = []) {
   let worker = await readFile("sw.js", "utf8");
@@ -74,7 +74,7 @@ async function exportWorker(directory, extraFiles = []) {
     throw new Error("The legacy service worker structure changed");
   }
   worker = worker
-    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v65';")
+    .replace(/const CACHE_VERSION = 'yb-portfolio-v\d+';/, "const CACHE_VERSION = 'yb-portfolio-next-v67';")
     .replace("const CORE_PRECACHE = [", `const CORE_PRECACHE = [\n  ${extras.map((path) => JSON.stringify(path)).join(",\n  ")},`)
     .replace("const ASSET_PRECACHE = [", `const ASSET_PRECACHE = [\n  ${smallImages().map((path) => JSON.stringify(`./${path}`)).join(",\n  ")},`)
     .replace(

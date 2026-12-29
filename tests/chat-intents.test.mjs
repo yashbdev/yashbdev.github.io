@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { portfolioFallback } from '../chat-fallback.js';
+import { getLanguage, portfolioFallback } from '../chat-fallback.js';
 
 const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
 const ask = (question) => portfolioFallback(question, knowledge)?.reply ?? '';
@@ -76,4 +76,25 @@ test('backup answers describe the playable videos and the skills still being lea
   for (const question of ['Do you know HTML?', 'Does Yash know CSS?', 'JavaScript skills?']) {
     assert.match(ask(question), /still learning HTML, CSS and JavaScript/, question);
   }
+});
+
+test('every way of asking to watch videos mentions all ten, in the same language', () => {
+  for (const [question, expected] of [
+    ['Are there videos I can watch?', /10 videos/], ['Show me your reels', /10 videos/],
+    ['Can I see his YouTube videos?', /10 videos/], ['Do you edit videos?', /10 videos/],
+    ['koi video dikha sakte ho?', /10 videos hain/], ['reels dekhne hain', /10 videos hain/],
+    ['video editing karte ho kya?', /10 videos hain/],
+    ['क्या कोई वीडियो देख सकते हैं?', /10 वीडियो/], ['रील्स दिखाइए', /10 वीडियो/],
+  ]) assert.match(ask(question), expected, question);
+  assert.match(ask('Show me all projects'), /10 featured videos/);
+});
+
+test('the reply language follows the question', () => {
+  for (const question of ['Who is he and what does he do?', 'I need to contact him', 'Show me the main work', 'Do you make logos?']) {
+    assert.equal(getLanguage(question), 'en', question);
+  }
+  for (const question of ['unka experience batao', 'logo design ka kaam dekhna tha', 'contact kese karu, email do yaar', 'kaunse tools use karte hain']) {
+    assert.equal(getLanguage(question), 'hinglish', question);
+  }
+  assert.equal(getLanguage('उनका अनुभव कितना है?'), 'hi');
 });
