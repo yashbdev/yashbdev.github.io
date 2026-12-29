@@ -6,6 +6,7 @@
  */
 
 import { featuredVideos, prepareVideos, workProfiles } from "../projects/featured-videos.mjs";
+import { designGallery } from "./design-gallery";
 import { devProjects } from "./dev-projects";
 import { projectAsset, uiUxProjects } from "./ui-ux-projects";
 
@@ -43,6 +44,8 @@ export type ArchiveShowcase = {
   /** Cards shown under the picture, before the text sections. */
   featured?: { title: string; projects: ArchiveProject[] };
   /** One large card, linked as a whole to the video gallery. */
+  /** One large card in place of the linked picture: the picture is its banner and it opens a gallery. */
+  designCard?: { title: string; note: string; cta: string; href: string };
   /** "View More of My Work": where the rest of the work is published. */
   profiles?: { type: string; name: string; url: string }[];
   videoCard?: {
@@ -142,6 +145,7 @@ export const archiveCategories: ArchiveCategory[] = [
         href: "projects/logo-design/",
         linkLabel: "View Project: Logo & Brand Identity",
       },
+      designCard: { title: "Featured Design Projects", note: "Selected Works", cta: "Explore Design Portfolio", href: designGallery.path },
       sections: [
         { title: "About My Work", text: "I create clean, impactful and visually engaging designs that combine creativity with clear communication." },
         { title: "What I Design", items: ["Logo Design & Branding", "Social Media Creatives", "Marketing & Promotional Graphics", "Visual Identity Design"] },

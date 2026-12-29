@@ -125,7 +125,7 @@ test('the built pages are complete', { skip: !existsSync(new URL('../out/index.h
 test('search engines can find every finished page', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {
   const sitemap = read('out/sitemap.xml');
   const listed = [...sitemap.matchAll(/<loc>https:\/\/yashbdev\.github\.io\/([^<]*)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(listed.length, 19);
+  assert.equal(listed.length, 20);
   for (const path of listed) {
     const html = read(`out/${path}index.html`);
     assert.match(html, new RegExp(`<link rel="canonical" href="https://yashbdev\\.github\\.io/${path}"`), path);
@@ -226,5 +226,25 @@ test('location questions still get the location', async () => {
   const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
   for (const question of ['Where is Yash based?', 'Where are you from?', 'Yash kahan rehte hain?', 'यश कहाँ से हैं?']) {
     assert.match(portfolioFallback(question, knowledge).reply, /Mohali/, question);
+  }
+});
+
+test('the graphic design gallery shows the four selected works, with nothing to click but the way back', { skip: !existsSync(new URL('../out/index.html', import.meta.url)) && 'no build in out/' }, () => {
+  const html = read('out/archive/graphic/gallery/index.html');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.deepEqual([...main.matchAll(/<figcaption>([^<]+)<\/figcaption>/g)].map((match) => match[1]), ['Logo Design', 'Brand Identity', 'Social Media Design', 'Thumbnail Design']);
+  assert.equal((main.match(/<a\b/g) ?? []).length, 1);
+  assert.doesNotMatch(main, /<button/);
+  for (const [, file] of main.matchAll(/(?:src|srcSet|srcset)="\/(assets\/[^"]+)"/g)) assert.ok(existsSync(new URL(`../out/${file}`, import.meta.url)), file);
+  const category = read('out/archive/graphic/index.html');
+  assert.match(category, /Featured Design Projects/);
+  assert.match(category, /href="\/archive\/graphic\/gallery\/"/);
+});
+
+test('offline chat answers graphic design questions with the gallery', async () => {
+  const { portfolioFallback } = await import('../chat-fallback.js');
+  const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
+  for (const question of ['Do you do graphic design?', 'Do you design thumbnails?', 'graphic design karte ho?', 'क्या आप ग्राफ़िक डिज़ाइन करते हैं?', 'social media design']) {
+    assert.match(portfolioFallback(question, knowledge)?.reply ?? '', /archive\/graphic\/gallery\//, question);
   }
 });

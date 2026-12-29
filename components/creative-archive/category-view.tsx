@@ -33,7 +33,23 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
         </header>
         {showcase ? (
           <>
-            {showcase.video ? (
+            {showcase.designCard ? (
+              <section className="ca-reel" aria-labelledby="ca-design-title">
+                <div className="ca-reel-card">
+                  <div className="ca-reel-head">
+                    <h2 id="ca-design-title">{showcase.designCard.title}</h2>
+                    <span className="ca-reel-total">{showcase.designCard.note}</span>
+                  </div>
+                  <div className="ca-reel-art">
+                    <picture>
+                      <source type="image/webp" media="(max-width: 860px) and (max-resolution: 2dppx)" srcSet={`/${showcase.image.src.replace(/\.jpg$/, "-800.webp")}`} />
+                      <img src={`/${showcase.image.src}`} alt={showcase.image.alt} width={showcase.image.width} height={showcase.image.height} fetchPriority="high" />
+                    </picture>
+                  </div>
+                  <a className="ca-reel-cta project-case-study-link" href={`/${showcase.designCard.href}`}>{showcase.designCard.cta} <span aria-hidden="true">↗</span></a>
+                </div>
+              </section>
+            ) : showcase.video ? (
               <div className="ca-showcase">
                 <video src={`/${showcase.video}`} poster={`/${showcase.image.src}`} width={showcase.image.width} height={showcase.image.height} aria-label={showcase.image.alt} controls playsInline preload="metadata" />
               </div>

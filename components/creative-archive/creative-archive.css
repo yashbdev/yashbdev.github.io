@@ -298,6 +298,29 @@
   .ca-reel-card:hover, .ca-reel-banner:hover svg { transform: none; }
 }
 
+/* The banner of the design card: the whole picture, and part of the card's one link. */
+.ca-reel-art { border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 14px; overflow: hidden; }
+.ca-reel-art img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+.ca-reel-card:hover .ca-reel-art img { transform: scale(1.02); }
+
+/* ---- Design gallery: two columns, one on phones. Display only. ---- */
+.ca-gallery-head { margin: 8px 0 28px; text-align: center; }
+.ca-gallery-head h1 { margin: 0; font: 500 clamp(24px, 5vw, 42px)/1.15 var(--display); text-transform: uppercase; color: #fff; }
+.ca-gallery-head p { margin: 8px 0 0; color: var(--accent); font: 500 14px/1.4 var(--ui); }
+.ca-gallery { list-style: none; margin: 0; padding: 0 0 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; }
+.ca-gallery figure { margin: 0; display: grid; gap: 12px; }
+/* One frame shape for every card; a picture of another shape is shown whole inside it. */
+.ca-gallery-art { display: block; aspect-ratio: 16 / 9; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 16px; overflow: hidden; background: #0d0f13; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+.ca-gallery-art picture, .ca-gallery-art img { display: block; width: 100%; height: 100%; }
+.ca-gallery-art img { object-fit: contain; }
+.ca-gallery li:hover .ca-gallery-art { border-color: var(--accent); box-shadow: 0 0 34px color-mix(in srgb, var(--accent) 24%, transparent); transform: translateY(-3px); }
+.ca-gallery figcaption { text-align: center; color: #fff; font: 500 15px/1.4 var(--ui); }
+@media (max-width: 700px) { .ca-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ca-reel-art img, .ca-gallery-art { transition: none; }
+  .ca-reel-card:hover .ca-reel-art img, .ca-gallery li:hover .ca-gallery-art { transform: none; }
+}
+
 /* ---- View More of My Work ---- */
 .ca-more { padding: 0 0 36px; }
 .ca-more h2 { margin: 0 0 18px; font: 500 16px/1.5 var(--display); text-transform: uppercase; color: #fff; }
