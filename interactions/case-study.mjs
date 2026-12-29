@@ -262,8 +262,7 @@ export function mountCaseStudy(scope) {
         const kind = button.dataset.fvFilter;
         filterBtns.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
         cards.forEach((card) => { card.hidden = kind !== 'all' && card.dataset.fvKind !== kind; });
-        const shown = cards.filter((card) => !card.hidden).length;
-        status.textContent = `Showing ${shown} of ${cards.length} videos`;
+        status.textContent = `Showing selected works: ${button.textContent}`;
       });
     });
 
