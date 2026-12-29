@@ -81,6 +81,14 @@ export const featuredVideos = [
   },
 ];
 
+/** The channels and profiles the videos above were published on, confirmed from the videos themselves. */
+export const workProfiles = [
+  { platform: 'YouTube', type: 'YouTube channel', name: 'Bharat Capital Club', url: 'https://www.youtube.com/@BharatCapitalClub' },
+  { platform: 'YouTube', type: 'YouTube channel', name: 'FutureStack', url: 'https://www.youtube.com/@futurestackacademy' },
+  { platform: 'Instagram', type: 'Instagram profile', name: 'Solario Tech', url: 'https://www.instagram.com/solariotechglobal/' },
+  { platform: 'Instagram', type: 'Instagram profile', name: 'Bharat Capital Club Official', url: 'https://www.instagram.com/bccofficial26/' },
+];
+
 /** Platform, id, shape, player and artwork of a video address. Stops the build on any other address. */
 export function parseVideoUrl(address) {
   const url = new URL(address);

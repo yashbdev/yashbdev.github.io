@@ -5,7 +5,7 @@
  * links, edit this file only. A category marked `placeholder: true` stays out of search results.
  */
 
-import { featuredVideos, prepareVideos } from "../projects/featured-videos.mjs";
+import { featuredVideos, prepareVideos, workProfiles } from "../projects/featured-videos.mjs";
 import { devProjects } from "./dev-projects";
 import { projectAsset, uiUxProjects } from "./ui-ux-projects";
 
@@ -43,13 +43,15 @@ export type ArchiveShowcase = {
   /** Cards shown under the picture, before the text sections. */
   featured?: { title: string; projects: ArchiveProject[] };
   /** One large card, linked as a whole to the video gallery. */
+  /** "View More of My Work": where the rest of the work is published. */
+  profiles?: { type: string; name: string; url: string }[];
   videoCard?: {
     title: string;
     href: string;
     cta: string;
-    total: string;
+    note: string;
     banner: { src: string; href: string; title: string };
-    kinds: { icon: "youtube" | "shorts" | "instagram"; count: string }[];
+    kinds: { icon: "youtube" | "shorts" | "instagram"; label: string }[];
   };
   sections: { title: string; text?: string; items?: string[] }[];
 };
@@ -174,15 +176,16 @@ export const archiveCategories: ArchiveCategory[] = [
       videoCard: {
         title: "Featured Video Projects",
         href: "projects/video-editing/#featured-videos",
-        cta: "Explore All Videos",
-        total: `${videos.length} Videos`,
+        cta: "Explore Video Portfolio",
+        note: "Selected Works",
         banner: { src: bannerVideo.cover, href: bannerVideo.url, title: bannerVideo.title },
         kinds: [
-          { icon: "youtube", count: `${videosOf("youtube").length} Videos` },
-          { icon: "shorts", count: `${videosOf("shorts").length} Videos` },
-          { icon: "instagram", count: `${videosOf("instagram").length} Reels` },
+          { icon: "youtube", label: "YouTube Videos" },
+          { icon: "shorts", label: "YouTube Shorts" },
+          { icon: "instagram", label: "Instagram Reels" },
         ],
       },
+      profiles: workProfiles,
       sections: [
         { title: "About My Work", text: "I create engaging video content by combining creative storytelling, smooth transitions, motion graphics and precise editing." },
         { title: "What I Edit", items: ["Social Media Reels & Shorts", "Promotional Videos", "Motion Graphics", "Educational Videos", "AI-Generated Video Content"] },

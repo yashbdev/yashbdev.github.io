@@ -70,7 +70,7 @@ test('project status is accurate and never a phase count', () => {
 
 test('backup answers describe the playable videos and the skills still being learned', () => {
   for (const question of ['Tell me about the video editing project', 'video editing project ke baare mein batao']) {
-    assert.match(ask(question), /10 videos/, question);
+    assert.match(ask(question), /selected works/, question);
     assert.doesNotMatch(ask(question), /no playable|nahi hai/i, question);
   }
   for (const question of ['Do you know HTML?', 'Does Yash know CSS?', 'JavaScript skills?']) {
@@ -80,13 +80,13 @@ test('backup answers describe the playable videos and the skills still being lea
 
 test('every way of asking to watch videos mentions all ten, in the same language', () => {
   for (const [question, expected] of [
-    ['Are there videos I can watch?', /10 videos/], ['Show me your reels', /10 videos/],
-    ['Can I see his YouTube videos?', /10 videos/], ['Do you edit videos?', /10 videos/],
-    ['koi video dikha sakte ho?', /10 videos hain/], ['reels dekhne hain', /10 videos hain/],
-    ['video editing karte ho kya?', /10 videos hain/],
-    ['क्या कोई वीडियो देख सकते हैं?', /10 वीडियो/], ['रील्स दिखाइए', /10 वीडियो/],
+    ['Are there videos I can watch?', /selected works/], ['Show me your reels', /selected works/],
+    ['Can I see his YouTube videos?', /selected works/], ['Do you edit videos?', /selected works/],
+    ['koi video dikha sakte ho?', /selected works hain/], ['reels dekhne hain', /selected works hain/],
+    ['video editing karte ho kya?', /selected works hain/],
+    ['क्या कोई वीडियो देख सकते हैं?', /चुनिंदा काम/], ['रील्स दिखाइए', /चुनिंदा काम/],
   ]) assert.match(ask(question), expected, question);
-  assert.match(ask('Show me all projects'), /10 featured videos/);
+  assert.match(ask('Show me all projects'), /selected works/);
 });
 
 test('the reply language follows the question', () => {

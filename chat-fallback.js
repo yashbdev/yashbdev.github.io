@@ -25,6 +25,13 @@ export function rateLimitMessage(message, seconds) {
   return `AI chat has reached a usage limit. Please try again in about ${amount} ${unit[0]}${amount === 1 ? '' : 's'}.`;
 }
 
+// The videos shown are selected works, so no total is ever stated.
+const VIDEO_WORK = {
+  en: 'The videos on this portfolio are selected works. Yash has edited all the videos published on the YouTube channels and Instagram profiles linked to them.\n\nSee more work:\nBharat Capital Club: https://www.youtube.com/@BharatCapitalClub\nFutureStack: https://www.youtube.com/@futurestackacademy\nSolario Tech: https://www.instagram.com/solariotechglobal/\nBharat Capital Club Official: https://www.instagram.com/bccofficial26/',
+  hi: 'इस पोर्टफोलियो के वीडियो चुनिंदा काम हैं। इनसे जुड़े YouTube चैनलों और Instagram प्रोफ़ाइलों पर प्रकाशित सभी वीडियो यश ने एडिट किए हैं।\n\nऔर काम यहाँ देखें:\nBharat Capital Club: https://www.youtube.com/@BharatCapitalClub\nFutureStack: https://www.youtube.com/@futurestackacademy\nSolario Tech: https://www.instagram.com/solariotechglobal/\nBharat Capital Club Official: https://www.instagram.com/bccofficial26/',
+  hinglish: 'Is portfolio ke videos selected works hain. Inse jude YouTube channels aur Instagram profiles par publish hue saare videos Yash ne edit kiye hain.\n\nAur kaam yahan dekhein:\nBharat Capital Club: https://www.youtube.com/@BharatCapitalClub\nFutureStack: https://www.youtube.com/@futurestackacademy\nSolario Tech: https://www.instagram.com/solariotechglobal/\nBharat Capital Club Official: https://www.instagram.com/bccofficial26/',
+};
+
 const PROJECT_SUMMARIES = {
   vionix: {
     en: 'VIONIX is an AI personal assistant mobile app for Android and iOS, currently in active development and testing (not publicly released yet). Implemented features include chat, live voice, image generation, vision, OCR, device commands, reminders, and memory; AI Video Generation and Live Video Understanding are planned and not yet implemented.',
@@ -87,9 +94,9 @@ const PROJECT_SUMMARIES = {
     hinglish: 'Logo & Brand Identity mein STYLISTIC, TravelMedVault, PrimePet Looks aur TROPHY QR ke sketches aur conceptual mockups hain.',
   },
   'video-editing': {
-    en: 'Video Editing & Motion Graphics has 10 videos Yash edited in its Featured Video Projects section (2 YouTube videos, 2 Shorts and 6 Instagram Reels), plus still previews of color grading and motion workflows.',
-    hi: 'Video Editing & Motion Graphics के Featured Video Projects सेक्शन में यश के एडिट किए 10 वीडियो हैं (2 YouTube वीडियो, 2 Shorts और 6 Instagram Reels), साथ में color grading और motion के स्थिर प्रीव्यू।',
-    hinglish: 'Video Editing & Motion Graphics ke Featured Video Projects section mein Yash ke edit kiye 10 videos hain (2 YouTube videos, 2 Shorts aur 6 Instagram Reels), saath mein color grading aur motion ke still previews.',
+    en: `Video Editing & Motion Graphics: ${VIDEO_WORK.en}`,
+    hi: `Video Editing & Motion Graphics: ${VIDEO_WORK.hi}`,
+    hinglish: `Video Editing & Motion Graphics: ${VIDEO_WORK.hinglish}`,
   },
   'design-development': {
     en: 'Design & Development Workspace highlights how Yash combines 5+ years of design experience with newer AI-assisted web development skills.',
@@ -337,9 +344,9 @@ export function portfolioFallback(question, knowledge) {
     const { skill, project } = service;
     const videos = getSlug(project) === 'video-editing';
     return answer(text(
-      `Yes, ${skill.name.toLowerCase()} is one of Yash’s skills: ${skill.details} ${videos ? `The ${project.name} case study has 10 videos he edited: 2 YouTube videos, 2 Shorts and 6 Instagram Reels.` : `See the ${project.name} case study for examples.`}`,
-      `हाँ, ${skill.name} यश की स्किल्स में है। ${videos ? `${project.name} केस स्टडी में उनके एडिट किए 10 वीडियो हैं: 2 YouTube वीडियो, 2 Shorts और 6 Instagram Reels।` : `उदाहरण के लिए ${project.name} केस स्टडी देखें।`}`,
-      `Haan, ${skill.name} Yash ki skills mein hai. ${videos ? `${project.name} case study mein unke edit kiye 10 videos hain: 2 YouTube videos, 2 Shorts aur 6 Instagram Reels.` : `Examples ke liye ${project.name} case study dekho.`}`), 'explore-work');
+      `Yes, ${skill.name.toLowerCase()} is one of Yash’s skills: ${skill.details} ${videos ? VIDEO_WORK.en : `See the ${project.name} case study for examples.`}`,
+      `हाँ, ${skill.name} यश की स्किल्स में है। ${videos ? VIDEO_WORK.hi : `उदाहरण के लिए ${project.name} केस स्टडी देखें।`}`,
+      `Haan, ${skill.name} Yash ki skills mein hai. ${videos ? VIDEO_WORK.hinglish : `Examples ke liye ${project.name} case study dekho.`}`), 'explore-work');
   }
 
   if (/\bskills?\b|\bservices?\b|कौशल/.test(q)) {
@@ -369,9 +376,9 @@ export function portfolioFallback(question, knowledge) {
   }
   if (/\b(projects?|case stud(?:y|ies)|portfolio)\b|प्रोजेक्ट/.test(q)) {
     return answer(text(
-      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, MotoPacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing (10 featured videos), the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
-      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing (10 featured videos), Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE, सक्रिय विकास में) शामिल हैं।',
-      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing (10 featured videos), Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE, abhi active development mein) shaamil hain.'), 'explore-work');
+      'Yash’s portfolio covers UI/UX case studies (Therapy, Apex Agency, FyleMyStyle, HelpElla, MotoPacker, Free420, Verde Springs, QuestBoard, MTT), Logo & Brand Identity, Video Editing (selected works), the Design & Development Workspace, and two AI-assisted development projects in progress (VIONIX and CHRONOVILLE).',
+      'यश के पोर्टफोलियो में 9 UI/UX केस स्टडी, Logo & Brand Identity, Video Editing (selected works), Design & Development Workspace और AI-assisted development प्रोजेक्ट्स (VIONIX व CHRONOVILLE, सक्रिय विकास में) शामिल हैं।',
+      'Yash ke portfolio mein 9 UI/UX case studies, Logo & Brand Identity, Video Editing (selected works), Design & Development Workspace aur AI-assisted development projects (VIONIX aur CHRONOVILLE, abhi active development mein) shaamil hain.'), 'explore-work');
   }
   if (/\b(who is yash|about yash|yash kaun)\b|यश कौन/.test(q)) {
     return answer(text(

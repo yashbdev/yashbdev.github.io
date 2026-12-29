@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { renderCaseStudy } from "../projects/case-study-render.mjs";
-import { featuredVideos, prepareVideos } from "../projects/featured-videos.mjs";
+import { featuredVideos, prepareVideos, workProfiles } from "../projects/featured-videos.mjs";
 import type { ProjectSlug } from "./page-heads";
 import { caseStudyProjects, devProjects } from "./dev-projects";
 import { withImageSizes } from "./image-markup";
@@ -86,7 +86,7 @@ export function caseStudyMarkup(slug: ProjectSlug) {
     ? projectStudy(caseStudyProjects[index], index) as unknown as CaseStudies[ProjectSlug]
     : scope.window.PORTFOLIO_CASE_STUDIES?.[slug];
   if (!study) throw new Error(`Missing case study data for ${slug}`);
-  const html = renderCaseStudy(slug === "video-editing" ? { ...study, featuredVideos: prepareVideos(featuredVideos) } : study);
+  const html = renderCaseStudy(slug === "video-editing" ? { ...study, featuredVideos: prepareVideos(featuredVideos), workProfiles } : study);
   // A missing field is printed as "undefined" by the template; stop the build instead of publishing it.
   if (/>\s*undefined\s*<|="undefined"/.test(html)) throw new Error(`Case study ${slug} has a missing field`);
   return withImageSizes(html, slug);

@@ -41,7 +41,7 @@ function briefHead(project: UiUxProject) {
       "twitter:image:alt": ogAlt,
     },
     links: template.links,
-    styles: ["../case-study.css?v=16", "../../pwa.css?v=2"],
+    styles: ["../case-study.css?v=17", "../../pwa.css?v=2"],
     schema: {
       "@context": "https://schema.org",
       "@graph": [

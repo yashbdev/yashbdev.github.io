@@ -4,8 +4,6 @@ import { ArchiveIconSvg } from "./archive-icons";
 import { CategoryBack } from "./category-back";
 import "./creative-archive.css";
 
-const KIND_NAMES = { youtube: "YouTube", shorts: "Shorts", instagram: "Instagram" };
-
 const KIND_ICONS = {
   youtube: <><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9l5 3-5 3z" /></>,
   shorts: <><rect x="6" y="2.5" width="12" height="19" rx="4" /><path d="M10 9l5 3-5 3z" /></>,
@@ -54,7 +52,7 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
                 <div className="ca-reel-card">
                   <div className="ca-reel-head">
                     <h2 id="ca-reel-title">{showcase.videoCard.title}</h2>
-                    <span className="ca-reel-total">{showcase.videoCard.total}</span>
+                    <span className="ca-reel-total">{showcase.videoCard.note}</span>
                   </div>
                   <a className="ca-reel-banner" href={showcase.videoCard.banner.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch on YouTube (opens in a new tab): ${showcase.videoCard.banner.title}`}>
                     <img src={showcase.videoCard.banner.src} alt="" width={640} height={480} decoding="async" />
@@ -63,13 +61,29 @@ export function CategoryView({ category }: { category: ArchiveCategory }) {
                   <ul className="ca-reel-kinds">
                     {showcase.videoCard.kinds.map((kind) => (
                       <li className="ca-reel-kind" key={kind.icon}>
-                        <svg viewBox="0 0 24 24" role="img" aria-label={KIND_NAMES[kind.icon]}>{KIND_ICONS[kind.icon]}</svg>
-                        <span>{kind.count}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">{KIND_ICONS[kind.icon]}</svg>
+                        <span>{kind.label}</span>
                       </li>
                     ))}
                   </ul>
                   <a className="ca-reel-cta project-case-study-link" href={`/${showcase.videoCard.href}`}>{showcase.videoCard.cta} <span aria-hidden="true">↗</span></a>
                 </div>
+              </section>
+            )}
+            {showcase.profiles && (
+              <section className="ca-more" aria-labelledby="ca-more-title">
+                <h2 id="ca-more-title">View More of My Work</h2>
+                <ul>
+                  {showcase.profiles.map((profile) => (
+                    <li key={profile.url}>
+                      <a href={profile.url} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name}, ${profile.type} (opens in a new tab)`}>
+                        <span className="ca-more-name">{profile.name}</span>
+                        <span className="ca-more-type">{profile.type}</span>
+                        <span className="ca-more-go" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
             {showcase.featured && (

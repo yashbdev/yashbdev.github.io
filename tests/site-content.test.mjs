@@ -203,3 +203,20 @@ test('a repeated or unknown video address stops the build', () => {
   }
   assert.throws(() => prepareVideos([{ ...video, title: '' }]), /Title or channel missing/);
 });
+
+test('featured videos are presented as selected works, with the verified profiles and no total', async () => {
+  const { workProfiles } = await import('../projects/featured-videos.mjs');
+  assert.deepEqual(workProfiles.map((profile) => profile.url), [
+    'https://www.youtube.com/@BharatCapitalClub',
+    'https://www.youtube.com/@futurestackacademy',
+    'https://www.instagram.com/solariotechglobal/',
+    'https://www.instagram.com/bccofficial26/',
+  ]);
+  const { portfolioFallback } = await import('../chat-fallback.js');
+  const knowledge = JSON.parse(readFileSync(new URL('../portfolio-knowledge.json', import.meta.url), 'utf8'));
+  for (const question of ['Do you edit videos?', 'How many videos have you edited?', 'video editing karte ho kya?', 'रील्स दिखाइए']) {
+    const { reply } = portfolioFallback(question, knowledge);
+    for (const { url } of workProfiles) assert.ok(reply.includes(url), `${question}: ${url} missing in ${reply}`);
+    assert.doesNotMatch(reply, /\b(?:10|ten)\s+(?:videos|वीडियो)|\d+\s+(?:YouTube|Shorts|Instagram|Reels)/i, question);
+  }
+});
