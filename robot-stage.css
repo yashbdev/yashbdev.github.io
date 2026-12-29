@@ -560,13 +560,6 @@
   position: relative;
 }
 
-/* Landed on a touch screen: scroll with the panel rather than being repositioned on every scroll. */
-.ai-companion.is-pinned:not(.is-open) {
-  position: absolute;
-  top: var(--ai-pin-top);
-  bottom: auto;
-}
-
 .ai-launcher.is-scroll-moving {
   transform-origin: center center;
   will-change: transform;

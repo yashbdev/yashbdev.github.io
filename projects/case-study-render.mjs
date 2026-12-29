@@ -219,81 +219,10 @@ export function renderCaseStudy(project) {
     `;
   }
 
-  const PLATFORM_ICONS = {
-    YouTube: '<path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.200V8.8l5.7 3.200-5.7 3.200z"/>',
-    Instagram: '<g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/>',
-  };
-  const VIDEO_KINDS = { youtube: 'YouTube', shorts: 'Shorts', instagram: 'Instagram' };
-
-  function renderFeaturedVideos(videos, number) {
-    const icon = (platform, size) =>
-      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${PLATFORM_ICONS[platform]}</svg>`;
-    const filters = [['all', 'All Videos'], ['youtube', 'YouTube'], ['shorts', 'Shorts'], ['instagram', 'Instagram']];
-
-    const cards = videos.map((video) => {
-      const title = escapeHtml(video.title);
-      const url = escapeHtml(video.url);
-      const face = `
-                  <span class="cs-fv-blank" aria-hidden="true">${icon(video.platform, 44)}</span>
-                  ${video.cover ? `<img loading="lazy" decoding="async" src="${escapeHtml(video.cover)}" alt="" width="${video.vertical ? 1080 : 1280}" height="${video.vertical ? 1920 : 720}" data-fv-cover>` : ''}
-                  <span class="cs-video-play" aria-hidden="true">
-                    ${video.embed
-                      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>'
-                      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>'}
-                  </span>
-                  ${video.duration ? `<span class="cs-video-duration" aria-hidden="true">${escapeHtml(video.duration)}</span>` : ''}`;
-      return `
-              <li class="cs-video-card ${video.vertical ? 'is-portrait' : 'is-landscape'}" data-fv-kind="${video.kind}">
-                ${video.embed
-                  ? `<button
-                  class="cs-video-thumb"
-                  type="button"
-                  data-fv-play="${escapeHtml(video.player)}"
-                  data-fv-title="${title}"
-                  data-fv-url="${url}"
-                  data-fv-platform="${video.platform}"
-                  data-fv-shape="${video.platform === 'Instagram' ? 'instagram' : video.vertical ? 'portrait' : 'landscape'}"
-                  aria-haspopup="dialog"
-                  aria-label="Play video: ${title}${video.duration ? `, ${escapeHtml(video.duration)}` : ''}"
-                >${face}
-                </button>`
-                  : `<a class="cs-video-thumb" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Watch on ${video.platform}: ${title} (opens in a new tab)">${face}
-                </a>`}
-                <div class="cs-logo-meta">
-                  <span class="cs-logo-tag cs-fv-tag">${icon(video.platform, 16)}${VIDEO_KINDS[video.kind]}</span>
-                  <h3>${title}</h3>
-                  <p>${escapeHtml(video.channel)}</p>
-                  <a class="cs-fv-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Watch on ${video.platform}: ${title} (opens in a new tab)">Watch on ${video.platform} <span aria-hidden="true">↗</span></a>
-                </div>
-              </li>`;
-    }).join('');
-
-    return `
-      <section class="cs-section cs-reveal cs-fv" id="featured-videos" aria-labelledby="cs-featured-title" data-featured-videos>
-        <noscript><style>.cs-fv-filters, .cs-fv button .cs-video-play { display: none; }</style></noscript>
-        <div class="cs-section-head-stack">
-          <h2 id="cs-featured-title"><span class="cs-section-num">${number}.</span>Featured Video Projects</h2>
-          <p class="cs-section-subtitle">Long-form videos, Shorts and Reels I have edited, on the channels that published them.</p>
-        </div>
-        <div class="cs-fv-filters" role="group" aria-label="Filter videos by platform">
-          ${filters.map(([kind, label]) => {
-            const count = kind === 'all' ? videos.length : videos.filter((video) => video.kind === kind).length;
-            return `<button class="cs-fv-filter" type="button" data-fv-filter="${kind}" aria-pressed="${kind === 'all'}">${label}<span class="cs-fv-count">${count}</span></button>`;
-          }).join('')}
-        </div>
-        <p class="cs-fv-status" role="status" data-fv-status>Showing ${videos.length} of ${videos.length} videos</p>
-        <ul class="cs-fv-grid" role="list">${cards}
-        </ul>
-      </section>
-    `;
-  }
-
   function renderVideoSections() {
     // Sections 05 onwards depend on what has been supplied, so they number themselves.
     let next = 5;
     const num = () => String(next++).padStart(2, '0');
-
-    const featuredHtml = project.featuredVideos?.length ? renderFeaturedVideos(project.featuredVideos, num()) : '';
 
     const videosHtml = project.videos?.length
       ? `
@@ -466,7 +395,6 @@ export function renderCaseStudy(project) {
         </div>
       </section>
 
-      ${featuredHtml}
       ${videosHtml}
       ${beforeAfterHtml}
       ${editStylesHtml}
@@ -833,26 +761,6 @@ export function renderCaseStudy(project) {
         <div class="cs-video-stage">
           <video controls playsinline preload="metadata" data-video-player></video>
           <p class="cs-video-error" role="alert" data-video-error hidden></p>
-        </div>
-      </div>
-    </dialog>`
-        : ''
-    }
-
-    ${
-      project.featuredVideos?.length
-        ? `<dialog class="cs-lightbox cs-video-lightbox cs-embed-lightbox" aria-labelledby="cs-embed-title" data-embed-lightbox>
-      <div class="cs-lightbox-shell">
-        <div class="cs-lightbox-bar">
-          <span class="cs-lightbox-title" id="cs-embed-title" data-embed-title></span>
-          <div class="cs-zoom-controls">
-            <a class="cs-tool-btn cs-embed-original" target="_blank" rel="noopener noreferrer" data-embed-original>Watch the original</a>
-            <button class="cs-tool-btn" type="button" data-embed-fullscreen hidden>Full screen</button>
-            <button class="cs-tool-btn" type="button" data-embed-close aria-label="Close video player">Close ×</button>
-          </div>
-        </div>
-        <div class="cs-video-stage" data-embed-stage>
-          <p class="cs-video-error" role="alert" data-embed-message hidden>You are offline. This video plays from the internet, so reconnect to watch it.</p>
         </div>
       </div>
     </dialog>`

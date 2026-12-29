@@ -16,7 +16,6 @@ export function mountRobotStage(scope) {
   onDispose(() => {
     hideSpeechBubble();
     resetGaze();
-    setPinned(false);
     delete stageEl.dataset.robotStageInit;
     delete stageEl.dataset.stageMood;
     stageEl.style.removeProperty('--stage-energy');
@@ -61,7 +60,6 @@ export function mountRobotStage(scope) {
 
   let lastAppliedStageTransform = '';
   let isSettled = false;
-  let isPinned = false;
   let hasWelcomedThisArrival = false;
   let stageInViewport = true;
   let currentBubbleText = '';
@@ -252,22 +250,6 @@ export function mountRobotStage(scope) {
     headGroupEl = companion.querySelector('.ai-robot-head');
     eyesGazeEl = companion.querySelector('.ai-robot-eyes-gaze');
     return Boolean(dockEl && launcherEl);
-  }
-
-  // Touch screens scroll on their own thread, so a fixed robot moved by script trails behind the panel.
-  // Once landed it joins the page at the same spot and scrolls with the panel instead.
-  function setPinned(pin) {
-    if (!companion || pin === isPinned) return;
-    isPinned = pin;
-    if (!pin) {
-      companion.classList.remove('is-pinned');
-      companion.style.removeProperty('--ai-pin-top');
-      return;
-    }
-    const wanted = companion.getBoundingClientRect().top;
-    companion.style.setProperty('--ai-pin-top', '0px');
-    companion.classList.add('is-pinned');
-    companion.style.setProperty('--ai-pin-top', `${wanted - companion.getBoundingClientRect().top}px`);
   }
 
   function setStageMood(mood) {
@@ -596,19 +578,15 @@ export function mountRobotStage(scope) {
 
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     const stageRect = stageEl.getBoundingClientRect();
-    if (!stageRect.width || !stageRect.height) return;
+    const targetRect = targetEl.getBoundingClientRect();
+    const dockRect = dockEl.getBoundingClientRect();
+
+    if (!dockRect.width || !dockRect.height || !stageRect.width || !stageRect.height) return;
 
     let rawP = computeScrollProgress(stageRect, vh);
     if (prefersReducedMotion()) {
       rawP = rawP >= 0.65 ? 1 : 0;
     }
-
-    // Decided before measuring, so the flight below always starts from where the robot really is.
-    setPinned(rawP >= 0.96 && !isFinePointer() && !companion.classList.contains('is-open'));
-
-    const targetRect = targetEl.getBoundingClientRect();
-    const dockRect = dockEl.getBoundingClientRect();
-    if (!dockRect.width || !dockRect.height) return;
 
     stageEl.style.setProperty('--stage-energy', rawP.toFixed(3));
     const wasSettled = isSettled;
@@ -862,10 +840,7 @@ export function mountRobotStage(scope) {
     populateCosmicStars();
 
     listen(window, 'scroll', scheduleSync, { passive: true });
-    listen(window, 'resize', () => {
-      setPinned(false);
-      scheduleSync();
-    }, { passive: true });
+    listen(window, 'resize', scheduleSync, { passive: true });
     listen(window, 'hashchange', scheduleSync);
     listen(window, 'load', scheduleSync);
     listen(document, 'visibilitychange', scheduleSync);
